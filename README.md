@@ -9,7 +9,7 @@ The package was designed for the Husarion Panther with a Livox MID-360. The laye
 
 ## How It Works
 
-For a lidar, a hole is something missing: there are no points in it, or the points are too low. The layer therefore checks every ray against a model, not the points against a threshold. Behind the last ground point before a drop (the *lip*), it assumes the worst terrain the robot can still drive: a step down of `max_step_down`, then a slope of `max_slope`. If a ray reaches further than it could over that terrain, it went below it. That ray is *evidence* of a drop. Evidence is accumulated over consecutive frames in a log-odds grid. A cell becomes LETHAL after two frames with evidence and is cleared only when the lidar sees ground there again.
+For a lidar, a hole is something missing: there are no points in it, or the points are too low. The layer therefore checks every ray against a model, not the points against a threshold. Behind the last ground point before a drop (the *lip*), it assumes the *passability floor*: the lowest terrain the robot can still drive, a step down of `max_step_down` followed by a slope of `max_slope`. If a ray reaches further than it could over that terrain, it went below it. That ray is *evidence* of a drop. Evidence is accumulated over consecutive frames in a log-odds grid. A cell becomes LETHAL after two frames with evidence and is cleared only when the lidar sees ground there again.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {
@@ -65,9 +65,8 @@ flowchart TB
     subgraph core["Core library, no ROS"]
         detector["Detector<br/>one call per frame"]
         prep["FramePreprocessor<br/>motion correction, gravity alignment, self filter"]
-        test["ColumnTest<br/>azimuth columns, ray test against the worst passable terrain"]
+        test["Column processing<br/>azimuth columns, lip search,<br/>DropEvidenceFinder, PassabilityFloor"]
         grid["EvidenceGrid<br/>log-odds, memory by distance, coverage, edge margin"]
-        spec["Parameters + ParameterSpec<br/>names, defaults, ranges, validation"]
         detector --> prep --> test --> grid
     end
 
@@ -78,7 +77,7 @@ flowchart TB
 
 | Part | Contains | Must not contain |
 |---|---|---|
-| Core library | Every decision about terrain: the ray test, evidence thresholds, log-odds fusion, memory, coverage, which cells are edges, unknown or ground. Parameter names, defaults and ranges in one table (`ParameterSpec`). | `rclcpp`, messages, TF, threads, logging to ROS. Inputs are plain structs: points with time, IMU samples, robot poses. |
+| Core library | Every decision about terrain: the ray test, evidence thresholds, log-odds fusion, memory, coverage, which cells are edges, unknown or ground. Settings come in as plain structs, e.g. `DropEvidenceFinderParams`. | `rclcpp`, messages, TF, threads, logging to ROS, generated parameter code. Inputs are plain structs: points with time, IMU samples, robot poses. |
 | ROS adapter | Functions shared by both entry points: message to core type conversion, TF lookups, declaring parameters from `ParameterSpec` (so sliders get their ranges from the core), passing changed values to `Detector`, debug publishers. | Any `if` about terrain. A condition on points or cells belongs to the core. |
 | `NegativeObstacleLayer` | Nav2 plumbing: subscriptions, `updateBounds` and `updateCosts` copying `EvidenceGrid` cell states to costs, `current_` flag, `isClearable() = false`. | Algorithm code. |
 | `negative_obstacle_node` | The same subscriptions, a timer publishing the grid as `nav_msgs/OccupancyGrid`. No Nav2 at runtime. | Algorithm code. |
@@ -111,7 +110,7 @@ It also needs TF from the cloud frame to `robot_base_frame` and from `robot_base
 Published only when `publish_debug` is `true`. Names are relative to the costmap node, e.g. `/panther/local_costmap/local_costmap/negative_obstacle_layer/evidence`.
 
 - `~/<layer_name>/ground` [*sensor_msgs/PointCloud2*]: Points classified as ground in the latest frame.
-- `~/<layer_name>/evidence` [*sensor_msgs/PointCloud2*]: Drop evidence in the latest frame: the part of each ray that went below the worst passable terrain.
+- `~/<layer_name>/evidence` [*sensor_msgs/PointCloud2*]: Drop evidence in the latest frame: the part of each ray that went below the passability floor.
 - `~/<layer_name>/log_odds` [*nav_msgs/OccupancyGrid*]: The layer's log-odds grid scaled to 0–100; cells that have fallen out of memory or were never seen are `-1`.
 - `~/<layer_name>/coverage` [*nav_msgs/OccupancyGrid*]: Ground hits per cell over the last `coverage_window` frames in the stop zone; a cell with no hits where hits were expected is marked `100`.
 - `diagnostics` [*diagnostic_msgs/DiagnosticArray*]: Frame processing time (mean and 95th percentile) and the time since the last point cloud.
@@ -175,8 +174,8 @@ Sensor model:
 - `range_noise` [*float*, default: **0.02**, slider: **0.005–0.10**]: Standard deviation of the lidar range in **[m]**. Take it from the datasheet or from a recording of flat ground.
 - `noise_margin` [*float*, default: **3.0**, slider: **1.0–6.0**]: How many standard deviations a ray must exceed the expected range to count as evidence.
 - `column_width` [*float*, default: **1.0**, slider: **0.25–3.0**]: Width in **[deg]** of an azimuth column. Points are tested in order of distance inside each column.
-- `min_evidence_length` [*float*, default: **0.10**, slider: **0.0–0.5**]: Shortest horizontal length in **[m]** of a ray segment below the worst passable terrain. Works far from the robot, where rays are shallow.
-- `min_evidence_depth` [*float*, default: **0.03**, slider: **0.0–0.3**]: Smallest depth in **[m]** of the ray end below the worst passable terrain. Works close to the robot, where rays are steep. Evidence must pass the length **or** the depth threshold.
+- `min_evidence_length` [*float*, default: **0.10**, slider: **0.0–0.5**]: Shortest horizontal length in **[m]** of a ray segment below the passability floor. Works far from the robot, where rays are shallow.
+- `min_evidence_depth` [*float*, default: **0.03**, slider: **0.0–0.3**]: Smallest depth in **[m]** of the ray end below the passability floor. Works close to the robot, where rays are steep. Evidence must pass the length **or** the depth threshold.
 
 Fusion over time (log-odds, starting values for tuning on recordings):
 
@@ -268,4 +267,4 @@ colcon build --symlink-install --packages-select negative_obstacle_layer --cmake
 colcon test --packages-select negative_obstacle_layer && colcon test-result --verbose
 ```
 
-The core library has no ROS dependency and is tested on synthetic columns (steps of 0.2 and 1 m, slopes of 15° and 25°, ditches, a puddle with no returns). Test names follow the requirement they cover, e.g. `Zalozenie07_KrawedzZnikaTylkoPoGruncie`. An integration test plays a short recording through `negative_obstacle_node` and through the layer and compares the grids.
+The core library has no ROS dependency and is tested on synthetic columns (steps of 0.2 and 1 m, slopes of 15° and 25°, ditches, a puddle with no returns). Test names follow the requirement they cover, e.g. `Requirement04PassableSlopeGivesNoEvidence` for point 4 of the requirements. An integration test plays a short recording through `negative_obstacle_node` and through the layer and compares the grids.

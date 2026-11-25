@@ -1,0 +1,60 @@
+cmake_minimum_required(VERSION 3.11)
+project(negative_obstacle_layer)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic -Wshadow -Wold-style-cast)
+endif()
+
+set(PACKAGE_DEPENDENCIES ament_cmake)
+
+foreach(PACKAGE IN ITEMS ${PACKAGE_DEPENDENCIES})
+  find_package(${PACKAGE} REQUIRED)
+endforeach()
+
+# Core library: the detection algorithm without ROS
+add_library(
+  ${PROJECT_NAME}_core SHARED
+  src/core/column_point.cpp src/core/drop_evidence_finder.cpp
+  src/core/passability_floor.cpp)
+target_compile_features(${PROJECT_NAME}_core PUBLIC cxx_std_17)
+target_include_directories(
+  ${PROJECT_NAME}_core
+  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+         $<INSTALL_INTERFACE:include>)
+
+install(
+  TARGETS ${PROJECT_NAME}_core
+  EXPORT export_${PROJECT_NAME}
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin)
+
+install(DIRECTORY include/ DESTINATION include)
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+
+  ament_add_gtest(${PROJECT_NAME}_test_column_point
+                  test/core/test_column_point.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_column_point ${PROJECT_NAME}_core)
+
+  ament_add_gtest(${PROJECT_NAME}_test_passability_floor
+                  test/core/test_passability_floor.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_passability_floor
+                        ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_passability_floor
+                             PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_drop_evidence_finder
+                  test/core/test_drop_evidence_finder.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_drop_evidence_finder
+                        ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_drop_evidence_finder
+                             PRIVATE test)
+endif()
+
+ament_export_include_directories(include)
+ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
+ament_export_dependencies(${PACKAGE_DEPENDENCIES})
+
+ament_package()
