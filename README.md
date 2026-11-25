@@ -1,6 +1,6 @@
 # negative_obstacle_layer
 
-A Nav2 costmap layer that marks holes, ditches and drop-offs (negative obstacles) seen by a single 3D lidar. It writes them into the local costmap, so the controller stops before the edge instead of driving over it.
+A Nav2 costmap layer that marks holes, ditches and drop-offs (negative obstacles) seen by a single 3D lidar. It writes them into the local costmap, so the controller stops before the edge instead of driving over it. The same detector also runs as a standalone node, which is used for development and tests on recordings.
 
 > [!NOTE]
 > Design stage. This README describes the planned interface: there is no code yet. Requirements: `zalozenia.md` (version 0.4). Method and math: `metoda.pdf` (version 0.3). Both live in `specs/2026-11-21-negatywne-przeszkody-lidar/` of the agent-space repository. Parameter names and default values may still change during the architecture review.
@@ -39,6 +39,58 @@ The heavy work runs in the point cloud callback. The costmap update loop only me
 
 What the layer does not do: it cannot tell a drop from a passable slope beyond `D_max` (2.36 m on the Panther, flat ground). It also does not see a ditch hidden in tall grass and does not tell a puddle or wet asphalt from a hole. Cells without returns stay *unknown*, never *free*. Positive obstacles stay with STVL, and the global costmap does not use this layer.
 
+## Architecture
+
+All logic lives in plain C++ structures without ROS. The Nav2 layer and a standalone node are two thin wrappers around the same structures, so a rosbag played into the node gives the same result as the layer inside Nav2.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {
+  "fontFamily": "Poppins, Barlow, sans-serif",
+  "primaryColor": "#FFFFFF", "primaryTextColor": "#201F24",
+  "primaryBorderColor": "#D0112B", "lineColor": "#2F303B",
+  "secondaryColor": "#EFEFEF", "tertiaryColor": "#EFEFEF"
+}}}%%
+flowchart TB
+    subgraph entry["Entry points (thin wrappers)"]
+        layer["NegativeObstacleLayer<br/>Nav2 costmap plugin"]
+        node["negative_obstacle_node<br/>standalone node for development and tests"]
+    end
+
+    subgraph adapter["ROS adapter (shared helper functions)"]
+        conv["Message conversion:<br/>PointCloud2, Imu, TF → core types"]
+        params["Parameter declaration with slider ranges<br/>and runtime updates"]
+        debug["Debug publishers:<br/>ground, evidence, log-odds, coverage"]
+    end
+
+    subgraph core["Core library, no ROS"]
+        detector["Detector<br/>one call per frame"]
+        prep["FramePreprocessor<br/>motion correction, gravity alignment, self filter"]
+        test["ColumnTest<br/>azimuth columns, ray test against the worst passable terrain"]
+        grid["EvidenceGrid<br/>log-odds, memory by distance, coverage, edge margin"]
+        spec["Parameters + ParameterSpec<br/>names, defaults, ranges, validation"]
+        detector --> prep --> test --> grid
+    end
+
+    layer --> adapter
+    node --> adapter
+    adapter --> core
+```
+
+| Part | Contains | Must not contain |
+|---|---|---|
+| Core library | Every decision about terrain: the ray test, evidence thresholds, log-odds fusion, memory, coverage, which cells are edges, unknown or ground. Parameter names, defaults and ranges in one table (`ParameterSpec`). | `rclcpp`, messages, TF, threads, logging to ROS. Inputs are plain structs: points with time, IMU samples, robot poses. |
+| ROS adapter | Functions shared by both entry points: message to core type conversion, TF lookups, declaring parameters from `ParameterSpec` (so sliders get their ranges from the core), passing changed values to `Detector`, debug publishers. | Any `if` about terrain. A condition on points or cells belongs to the core. |
+| `NegativeObstacleLayer` | Nav2 plumbing: subscriptions, `updateBounds` and `updateCosts` copying `EvidenceGrid` cell states to costs, `current_` flag, `isClearable() = false`. | Algorithm code. |
+| `negative_obstacle_node` | The same subscriptions, a timer publishing the grid as `nav_msgs/OccupancyGrid`. No Nav2 at runtime. | Algorithm code. |
+
+What this gives:
+
+- **Development without Nav2.** After a rebuild only the node restarts. The recording keeps playing, RViz stays open, Nav2 is not involved.
+- **One source of truth.** Both entry points call the same `Detector`, and parameter ranges come from the same table. A test plays one recording through the node and through the layer and checks that the grids match cell by cell.
+- **Fast tests.** The core is tested with gtest on synthetic columns in milliseconds, without ROS or simulation. The same core can later run in an offline tool that scores recordings.
+
+Rule for review: if a wrapper grows logic, it moves to the core.
+
 ## Plugins
 
 ### NegativeObstacleLayer
@@ -68,14 +120,49 @@ The costmap result itself goes out on the usual Nav2 topic (`local_costmap/costm
 
 #### Parameters
 
-All parameters are prefixed with the layer name from the costmap `plugins` list, e.g. `negative_obstacle_layer.max_step_down`. Parameters with a `slider` range can be changed at runtime and take effect from the next frame (see [Tuning with Sliders](#tuning-with-sliders)).
+All parameters are prefixed with the layer name from the costmap `plugins` list, e.g. `negative_obstacle_layer.max_step_down`. Algorithm parameters are shared with the node: see [Shared Parameters](#shared-parameters). Own parameters of the layer:
+
+- `enabled` [*bool*, default: **true**]: Whether the layer writes to the costmap.
+- `combination_method` [*int*, default: **1**]: How the layer merges into the costmap, as in other Nav2 layers: `0` overwrite, `1` maximum. Keep `1`.
+
+The grid size, resolution, `global_frame`, `robot_base_frame` and footprint come from the costmap.
+
+## ROS Nodes
+
+### negative_obstacle_node
+
+Standalone instance of the same core for development and tests: rosbag in, grid and debug topics out. It does not need Nav2 running. During development it runs next to a recording played in a loop (`just bag`) and RViz (`just rviz`).
+
+#### Subscribers
+
+- `<pointcloud_topic>` [*sensor_msgs/PointCloud2*]: As in the layer.
+- `<imu_topic>` [*sensor_msgs/Imu*]: As in the layer.
+
+#### Publishers
+
+- `~/costmap` [*nav_msgs/OccupancyGrid*]: Result in `global_frame`: `100` edge or edge margin, `0` ground, `-1` unknown. With `unknown_stop_zone_lethal` set, cells without ground hits in the stop zone are `100`.
+- `~/ground`, `~/evidence`, `~/log_odds`, `~/coverage`, `diagnostics`: The same debug topics as the layer, when `publish_debug` is `true`.
+
+#### Parameters
+
+Algorithm parameters: see [Shared Parameters](#shared-parameters), without a prefix. Own parameters of the node, which the layer gets from the costmap:
+
+- `global_frame` [*string*, default: **odom**]: Frame of the grid.
+- `robot_base_frame` [*string*, default: **base_link**]: Robot frame.
+- `footprint` [*string*, default: **Panther footprint**]: Robot outline as in Nav2, e.g. `"[[0.5, 0.4], [0.5, -0.4], [-0.5, -0.4], [-0.5, 0.4]]"`; used by the self filter.
+- `grid_size` [*float*, default: **6.0**]: Side in **[m]** of the square grid centred on the robot.
+- `resolution` [*float*, default: **0.05**]: Cell size in **[m]**.
+- `publish_rate` [*float*, default: **5.0**]: Rate in **[Hz]** of `~/costmap`, the same as the local costmap update rate in HONP.
+
+## Shared Parameters
+
+Used by both the layer and the node. They are declared from one table in the core, with the same names, defaults and slider ranges. Parameters with a `slider` range can be changed at runtime and take effect from the next frame (see [Tuning with Sliders](#tuning-with-sliders)).
 
 Inputs:
 
-- `enabled` [*bool*, default: **true**]: Whether the layer writes to the costmap.
 - `pointcloud_topic` [*string*, default: **lidar/livox/points**]: Input point cloud topic.
 - `imu_topic` [*string*, default: **imu/data**]: Input IMU topic.
-- `expected_update_rate` [*float*, default: **0.2**]: Maximum time in **[s]** between point clouds. Beyond it the layer reports itself as not current.
+- `expected_update_rate` [*float*, default: **0.2**]: Maximum time in **[s]** between point clouds. Beyond it the layer reports itself as not current and the node publishes an empty grid.
 - `self_filter_padding` [*float*, default: **0.05**]: Margin in **[m]** around the robot footprint; points inside are dropped as hits on the robot itself.
 
 What the robot can drive (from the robot's design with payload, not tuned on data):
@@ -109,7 +196,6 @@ Coverage and unknown cells:
 Output:
 
 - `edge_margin` [*float*, default: **0.30**, slider: **0.0–0.6**]: Margin in **[m]** added as LETHAL on the robot's side of an edge. It is here and not in the inflation layer, because it applies only to drops.
-- `combination_method` [*int*, default: **1**]: How the layer merges into the costmap, as in other Nav2 layers: `0` overwrite, `1` maximum. Keep `1`.
 - `publish_debug` [*bool*, default: **true**]: Publish the debug topics.
 
 ## Configuration Files
@@ -139,18 +225,24 @@ local_costmap:
 Tunable parameters are declared with ranges, so `rqt_reconfigure` shows them as sliders. A new value applies to the next frame, without rebuilding or restarting. During development the recording keeps playing in a loop and the effect shows up in RViz right away:
 
 ```bash
-just nego-bag wal_korona   # recording from the depot world in a loop
-just nego-dev              # costmap node with this layer + RViz (planned)
-just nego-suwaki           # rqt_reconfigure; pick the costmap node in the list on the left
+just bag <path_to_rosbag>                              # recording in a loop, with its own clock
+ros2 run negative_obstacle_layer negative_obstacle_node  # the detector (planned)
+just rviz                                              # package view in RViz
+just sliders                                           # rqt_reconfigure; pick negative_obstacle_node on the left
 ```
 
 Without the `just` recipes, run `ros2 run rqt_reconfigure rqt_reconfigure` directly. A value can also be set from the terminal:
 
 ```bash
-ros2 param set /local_costmap/local_costmap negative_obstacle_layer.min_evidence_depth 0.05
+ros2 param set /negative_obstacle_node min_evidence_depth 0.05
 ```
 
-Tuned values are saved with `ros2 param dump /local_costmap/local_costmap > tuned.yaml` and moved to the configuration file by hand. `max_step_down` and `max_slope` have no sliders on purpose: they describe the robot, not the data.
+Tuned values are saved with `ros2 param dump /negative_obstacle_node > tuned.yaml` and moved to the configuration file by hand. In Nav2 the same parameters carry the layer prefix, e.g. `negative_obstacle_layer.min_evidence_depth` on `/local_costmap/local_costmap`. `max_step_down` and `max_slope` have no sliders on purpose: they describe the robot, not the data.
+
+## Development Tools
+
+- [`justfile`](./justfile): `just bag <path> [rate]` plays a rosbag in a loop with its own clock, `just rviz` opens the package view, `just sliders` opens `rqt_reconfigure`.
+- [`rviz/negative_obstacle.rviz`](./rviz/negative_obstacle.rviz): RViz view with the lidar cloud coloured by height, robot model, odometry and local costmap. Frames and topics are set for the Panther (`panther/odom`, `/panther/lidar/livox/points`); change them for another robot.
 
 ## Build from Source
 
@@ -176,4 +268,4 @@ colcon build --symlink-install --packages-select negative_obstacle_layer --cmake
 colcon test --packages-select negative_obstacle_layer && colcon test-result --verbose
 ```
 
-The core algorithm has no ROS dependency and is tested on synthetic columns (steps of 0.2 and 1 m, slopes of 15° and 25°, ditches, a puddle with no returns). Test names follow the requirement they cover, e.g. `Zalozenie07_KrawedzZnikaTylkoPoGruncie`.
+The core library has no ROS dependency and is tested on synthetic columns (steps of 0.2 and 1 m, slopes of 15° and 25°, ditches, a puddle with no returns). Test names follow the requirement they cover, e.g. `Zalozenie07_KrawedzZnikaTylkoPoGruncie`. An integration test plays a short recording through `negative_obstacle_node` and through the layer and compares the grids.
