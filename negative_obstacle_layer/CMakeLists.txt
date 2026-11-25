@@ -5,7 +5,7 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic -Wshadow -Wold-style-cast)
 endif()
 
-set(PACKAGE_DEPENDENCIES ament_cmake)
+set(PACKAGE_DEPENDENCIES ament_cmake generate_parameter_library rclcpp)
 
 foreach(PACKAGE IN ITEMS ${PACKAGE_DEPENDENCIES})
   find_package(${PACKAGE} REQUIRED)
@@ -22,8 +22,17 @@ target_include_directories(
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
          $<INSTALL_INTERFACE:include>)
 
+# ROS adapter: parameters and conversions shared by the Nav2 layer and the node
+generate_parameter_library(${PROJECT_NAME}_parameters
+                           src/negative_obstacle_layer_parameters.yaml)
+
+add_library(${PROJECT_NAME}_ros SHARED src/params_conversion.cpp)
+target_link_libraries(${PROJECT_NAME}_ros ${PROJECT_NAME}_core
+                      ${PROJECT_NAME}_parameters)
+ament_target_dependencies(${PROJECT_NAME}_ros rclcpp)
+
 install(
-  TARGETS ${PROJECT_NAME}_core
+  TARGETS ${PROJECT_NAME}_core ${PROJECT_NAME}_parameters ${PROJECT_NAME}_ros
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
@@ -51,6 +60,11 @@ if(BUILD_TESTING)
                         ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_drop_evidence_finder
                              PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_params_conversion
+                  test/test_params_conversion.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_params_conversion
+                        ${PROJECT_NAME}_ros)
 endif()
 
 ament_export_include_directories(include)
