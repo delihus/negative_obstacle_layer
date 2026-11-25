@@ -1,0 +1,48 @@
+---
+name: Release Project
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version, must match the release candidate (format `X.X.X`).
+        required: true
+      date:
+        description: Release date stamp, must match the release candidate (format `YYYYMMDD`).
+        required: true
+      release_name:
+        description: Release name, version first is recommended (e.g. `0.1.0-alpha`).
+        required: true
+      prerelease:
+        type: boolean
+        default: false
+        description: Mark the release as a prerelease.
+
+env:
+  RC_BRANCH_NAME: ${{ inputs.version }}-${{ inputs.date }}
+
+jobs:
+  variables:
+    runs-on: ubuntu-24.04
+    outputs:
+      RC_BRANCH_NAME: ${{ steps.variables.outputs.RC_BRANCH_NAME }}
+    steps:
+      - name: Set variables
+        id: variables
+        run: |
+          echo "RC_BRANCH_NAME=$RC_BRANCH_NAME" >> $GITHUB_OUTPUT
+
+  release_repository:
+    name: Release repository
+    needs: variables
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/release-repository.yaml
+    with:
+      release_candidate: ${{ needs.variables.outputs.RC_BRANCH_NAME }}
+      version: ${{ inputs.version }}
+      release_name: ${{ inputs.release_name }}
+      automatic_mode: true
+      prerelease: ${{ inputs.prerelease }}
+    secrets: inherit

@@ -1,0 +1,52 @@
+---
+name: Release Candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release candidate version (format `X.X.X`, e.g. `0.1.0`).
+        required: true
+      date:
+        description: Release candidate date stamp (format `YYYYMMDD`, e.g. `20261201`).
+        required: true
+
+env:
+  RC_BRANCH_NAME: ${{ inputs.version }}-${{ inputs.date }}
+
+jobs:
+  check_inputs:
+    name: Check inputs
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check version and date format
+        env:
+          VERSION: ${{ inputs.version }}
+          DATE: ${{ inputs.date }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version must have the format X.X.X, got '$VERSION'."
+            exit 1
+          fi
+          if [[ ! "$DATE" =~ ^[0-9]{8}$ ]]; then
+            echo "Date must have the format YYYYMMDD, got '$DATE'."
+            exit 1
+          fi
+
+  unit_tests:
+    name: Unit tests
+    needs: check_inputs
+    uses: ./.github/workflows/run-unit-tests.yaml
+
+  create_branch:
+    name: Create release candidate branch
+    needs: unit_tests
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Push release candidate branch
+        run: git push origin "HEAD:refs/heads/${RC_BRANCH_NAME}"
