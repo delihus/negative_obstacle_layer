@@ -1,0 +1,38 @@
+negative_obstacle_layer:
+  max_step_down:
+    type: double
+    default_value: 0.10
+    description: "Highest step down in [m] the robot drives over. From the robot's design, not tuned on data."
+    read_only: true
+    validation: { bounds<>: [0.0, 1.0] }
+
+  max_slope:
+    type: double
+    default_value: 20.0
+    description: "Steepest slope in [deg] the robot drives down, from the horizontal. From the robot's design, not tuned on data."
+    read_only: true
+    validation: { bounds<>: [0.0, 60.0] }
+
+  range_noise:
+    type: double
+    default_value: 0.02
+    description: "Standard deviation of the lidar range in [m]."
+    validation: { bounds<>: [0.005, 0.10] }
+
+  noise_margin:
+    type: double
+    default_value: 3.0
+    description: "How many standard deviations a ray must exceed the expected range to count as evidence."
+    validation: { bounds<>: [1.0, 6.0] }
+
+  min_evidence_length:
+    type: double
+    default_value: 0.10
+    description: "Shortest horizontal length in [m] of a ray segment below the passability floor."
+    validation: { bounds<>: [0.0, 0.5] }
+
+  min_evidence_depth:
+    type: double
+    default_value: 0.03
+    description: "Smallest depth in [m] of the ray end below the passability floor."
+    validation: { bounds<>: [0.0, 0.3] }

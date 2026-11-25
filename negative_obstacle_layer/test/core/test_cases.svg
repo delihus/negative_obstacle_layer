@@ -1,0 +1,453 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1650" viewBox="0 0 1310 1650" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
+<rect width="1310" height="1650" fill="#FFFFFF"/>
+<text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">Core test cases on the simple robot (rho and z in metres, lidar at 0, 0)</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Red dashed: passability floor behind the lip.  Black: terrain.  Lilac: ray.  Arrows: length and depth of the drop evidence (thresholds 1 m and 0.5 m).</text>
+<rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">test_passability_floor.cpp</text>
+<text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Where rays go below the floor; HeightAt on the step and the slope</text>
+<line x1="140.0" y1="150.0" x2="140.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="180.0" y1="150.0" x2="180.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="220.0" y1="150.0" x2="220.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="260.0" y1="150.0" x2="260.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="300.0" y1="150.0" x2="300.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="340.0" y1="150.0" x2="340.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="380.0" y1="150.0" x2="380.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="420.0" y1="150.0" x2="420.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="460.0" y1="150.0" x2="460.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="500.0" y1="150.0" x2="500.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="540.0" y1="150.0" x2="540.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="580.0" y1="150.0" x2="580.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="190.0" x2="608.0" y2="190.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="230.0" x2="608.0" y2="230.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="270.0" x2="608.0" y2="270.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="310.0" x2="608.0" y2="310.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="350.0" x2="608.0" y2="350.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="390.0" x2="608.0" y2="390.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="430.0" x2="608.0" y2="430.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="470.0" x2="608.0" y2="470.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="510.0" x2="608.0" y2="510.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="100.0" y1="150.0" x2="616.0" y2="150.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="64.0" y1="150.0" x2="64.0" y2="534.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="140.0" y1="150.0" x2="140.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="140.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="180.0" y1="150.0" x2="180.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="180.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="220.0" y1="150.0" x2="220.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="220.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="260.0" y1="150.0" x2="260.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="260.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="300.0" y1="150.0" x2="300.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="300.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="340.0" y1="150.0" x2="340.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="340.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="380.0" y1="150.0" x2="380.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="380.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="420.0" y1="150.0" x2="420.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="420.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="460.0" y1="150.0" x2="460.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="460.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="500.0" y1="150.0" x2="500.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="500.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="540.0" y1="150.0" x2="540.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="540.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="580.0" y1="150.0" x2="580.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="580.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="58.0" y="194.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="58.0" y="234.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="58.0" y="274.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="58.0" y="314.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="58.0" y="354.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="58.0" y="394.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="58.0" y="434.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="58.0" y="474.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="58.0" y="514.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="616.0" y="168.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="71.0" y="534.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="64.0,310.0 220.0,310.0 220.0,534.0 64.0,534.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<line x1="64.0" y1="310.0" x2="220.0" y2="310.0" stroke="#201F24" stroke-width="3"/>
+<polyline points="220.0,310.0 220.0,350.0 300.0,350.0 604.0,502.0" fill="none" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="100.0" cy="150.0" r="6" fill="#201F24"/>
+<circle cx="220.0" cy="310.0" r="5" fill="#D0112B"/>
+<text x="228.0" y="302.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">lip (3, −4)</text>
+<line x1="100.0" y1="150.0" x2="284.0" y2="380.0" stroke="#718CFD" stroke-width="2"/>
+<text x="290.0" y="384.0" font-size="12" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">1.25</text>
+<line x1="100.0" y1="150.0" x2="540.0" y2="480.0" stroke="#718CFD" stroke-width="2"/>
+<text x="546.0" y="498.0" font-size="12" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">0.75</text>
+<line x1="100.0" y1="150.0" x2="604.0" y2="351.6" stroke="#718CFD" stroke-width="2"/>
+<text x="610.0" y="343.6" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">0.4</text>
+<circle cx="260.0" cy="350.0" r="5" fill="#718CFD"/>
+<circle cx="500.0" cy="450.0" r="5" fill="#718CFD"/>
+<rect x="256.0" y="346.0" width="8" height="8" fill="#201F24"/>
+<rect x="296.0" y="346.0" width="8" height="8" fill="#201F24"/>
+<rect x="376.0" y="386.0" width="8" height="8" fill="#201F24"/>
+<text x="76.0" y="426.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">SteepRayDescendsOnStep: ray 1.25, below at 4</text>
+<text x="76.0" y="442.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">ShallowRayDescendsOnSlope: ray 0.75, below at 10, z = −7.5</text>
+<text x="76.0" y="458.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">RayNotSteeperThanSlope: ray 0.4, never below</text>
+<text x="76.0" y="474.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">StepThenSlope (squares): HeightAt 4 and 5 = −5, 7 = −6</text>
+<rect x="676" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">Scanned terrains (test_drop_evidence_finder.cpp)</text>
+<text x="690.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Points every 10 cm from 3.5 to 10 m; each point is checked as the end of its own ray</text>
+<line x1="780.0" y1="150.0" x2="780.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="820.0" y1="150.0" x2="820.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="860.0" y1="150.0" x2="860.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="900.0" y1="150.0" x2="900.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="940.0" y1="150.0" x2="940.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="980.0" y1="150.0" x2="980.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1020.0" y1="150.0" x2="1020.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1060.0" y1="150.0" x2="1060.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1100.0" y1="150.0" x2="1100.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1140.0" y1="150.0" x2="1140.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1180.0" y1="150.0" x2="1180.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1220.0" y1="150.0" x2="1220.0" y2="530.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="190.0" x2="1248.0" y2="190.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="230.0" x2="1248.0" y2="230.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="270.0" x2="1248.0" y2="270.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="310.0" x2="1248.0" y2="310.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="350.0" x2="1248.0" y2="350.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="390.0" x2="1248.0" y2="390.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="430.0" x2="1248.0" y2="430.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="470.0" x2="1248.0" y2="470.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="510.0" x2="1248.0" y2="510.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="740.0" y1="150.0" x2="1256.0" y2="150.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="704.0" y1="150.0" x2="704.0" y2="534.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="780.0" y1="150.0" x2="780.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="780.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="820.0" y1="150.0" x2="820.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="820.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="860.0" y1="150.0" x2="860.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="860.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="900.0" y1="150.0" x2="900.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="900.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="940.0" y1="150.0" x2="940.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="940.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="980.0" y1="150.0" x2="980.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="980.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="1020.0" y1="150.0" x2="1020.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1020.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="1060.0" y1="150.0" x2="1060.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1060.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="1100.0" y1="150.0" x2="1100.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1100.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="1140.0" y1="150.0" x2="1140.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1140.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="1180.0" y1="150.0" x2="1180.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1180.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="1220.0" y1="150.0" x2="1220.0" y2="150.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1220.0" y="143.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="698.0" y="194.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="698.0" y="234.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="698.0" y="274.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="698.0" y="314.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="698.0" y="354.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="698.0" y="394.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="698.0" y="434.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="698.0" y="474.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="698.0" y="514.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="1256.0" y="168.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="711.0" y="534.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="704.0,310.0 860.0,310.0 860.0,534.0 704.0,534.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<line x1="704.0" y1="310.0" x2="860.0" y2="310.0" stroke="#201F24" stroke-width="3"/>
+<polyline points="860.0,310.0 860.0,350.0 940.0,350.0 1244.0,502.0" fill="none" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="740.0" cy="150.0" r="6" fill="#201F24"/>
+<circle cx="860.0" cy="310.0" r="5" fill="#D0112B"/>
+<text x="868.0" y="302.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">lip (3, −4)</text>
+<line x1="880.0" y1="174.0" x2="1140.0" y2="174.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1010.0" y="190.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">scanned 3.5 → 10 m</text>
+<rect x="860.0" y="300.0" width="280.0" height="20.0" fill="#969696" fill-opacity="0.25"/>
+<line x1="860.0" y1="310.0" x2="1140.0" y2="310.0" stroke="#969696" stroke-width="2"/>
+<text x="908.0" y="254.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">NoisyFlatGround (grey band): noise 0.1 m,</text>
+<text x="908.0" y="270.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">needs ≥ 3 m of error → none</text>
+<polyline points="860.0,310.0 860.0,330.0 1140.0,330.0" fill="none" stroke="#718CFD" stroke-width="2"/>
+<text x="1146.0" y="322.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">PassableStep</text>
+<text x="1146.0" y="338.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">0.5 m → none</text>
+<line x1="860.0" y1="310.0" x2="1140.0" y2="380.0" stroke="#718CFD" stroke-width="2"/>
+<text x="1146.0" y="376.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">PassableSlope</text>
+<text x="1146.0" y="392.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">1 in 4 → none</text>
+<line x1="860.0" y1="310.0" x2="1084.0" y2="534.0" stroke="#201F24" stroke-width="2"/>
+<line x1="920.0" y1="370.0" x2="1084.0" y2="534.0" stroke="#201F24" stroke-width="6"/>
+<circle cx="920.0" cy="370.0" r="4" fill="#201F24"/>
+<text x="716.0" y="430.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">SteeperThanTheLimit</text>
+<text x="716.0" y="446.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">45°: evidence from</text>
+<text x="716.0" y="462.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">4.5 m on (thick)</text>
+<rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">Requirement01DitchFloorGivesEvidence, HitBeforeTheLip</text>
+<text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ditch 3 m deep behind a vertical wall; a point closer than the lip</text>
+<line x1="140.0" y1="670.0" x2="140.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="180.0" y1="670.0" x2="180.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="220.0" y1="670.0" x2="220.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="260.0" y1="670.0" x2="260.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="300.0" y1="670.0" x2="300.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="340.0" y1="670.0" x2="340.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="380.0" y1="670.0" x2="380.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="420.0" y1="670.0" x2="420.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="460.0" y1="670.0" x2="460.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="500.0" y1="670.0" x2="500.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="540.0" y1="670.0" x2="540.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="580.0" y1="670.0" x2="580.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="710.0" x2="608.0" y2="710.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="750.0" x2="608.0" y2="750.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="790.0" x2="608.0" y2="790.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="830.0" x2="608.0" y2="830.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="870.0" x2="608.0" y2="870.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="910.0" x2="608.0" y2="910.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="950.0" x2="608.0" y2="950.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="990.0" x2="608.0" y2="990.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1030.0" x2="608.0" y2="1030.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="100.0" y1="670.0" x2="616.0" y2="670.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="64.0" y1="670.0" x2="64.0" y2="1054.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="140.0" y1="670.0" x2="140.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="140.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="180.0" y1="670.0" x2="180.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="180.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="220.0" y1="670.0" x2="220.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="220.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="260.0" y1="670.0" x2="260.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="260.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="300.0" y1="670.0" x2="300.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="300.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="340.0" y1="670.0" x2="340.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="340.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="380.0" y1="670.0" x2="380.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="380.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="420.0" y1="670.0" x2="420.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="420.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="460.0" y1="670.0" x2="460.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="460.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="500.0" y1="670.0" x2="500.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="500.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="540.0" y1="670.0" x2="540.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="540.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="580.0" y1="670.0" x2="580.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="580.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="58.0" y="714.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="58.0" y="754.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="58.0" y="794.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="58.0" y="834.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="58.0" y="874.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="58.0" y="914.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="58.0" y="954.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="58.0" y="994.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="58.0" y="1034.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="616.0" y="688.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="71.0" y="1054.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="64.0,830.0 220.0,830.0 220.0,1054.0 64.0,1054.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<line x1="64.0" y1="830.0" x2="220.0" y2="830.0" stroke="#201F24" stroke-width="3"/>
+<polyline points="220.0,830.0 220.0,870.0 300.0,870.0 604.0,1022.0" fill="none" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="100.0" cy="670.0" r="6" fill="#201F24"/>
+<circle cx="220.0" cy="830.0" r="5" fill="#D0112B"/>
+<text x="228.0" y="822.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">lip (3, −4)</text>
+<polyline points="220.0,830.0 220.0,950.0 604.0,950.0" fill="none" stroke="#201F24" stroke-width="2"/>
+<text x="228.0" y="966.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">ditch floor</text>
+<line x1="100.0" y1="670.0" x2="380.0" y2="950.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="300.0" cy="870.0" r="5" fill="#718CFD"/>
+<text x="308.0" y="864.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">below at 5</text>
+<circle cx="380.0" cy="950.0" r="5" fill="#D0112B"/>
+<text x="380.0" y="970.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">hit (7, −7)</text>
+<line x1="300.0" y1="974.0" x2="380.0" y2="974.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="340.0" y="990.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">2 m long</text>
+<line x1="396.0" y1="910.0" x2="396.0" y2="950.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="402.0" y="934.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="400.0" y="904.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">1 m deep</text>
+<line x1="100.0" y1="670.0" x2="180.0" y2="990.0" stroke="#969696" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="180.0" cy="990.0" r="5" fill="#969696"/>
+<text x="188.0" y="1020.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">HitBeforeTheLip (2, −8) → none</text>
+<text x="320.0" y="718.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">ray 45° passes over the lip at z = −3,</text>
+<text x="320.0" y="734.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">2 m long and 1 m deep → evidence</text>
+<rect x="676" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">ShallowRayFarFromTheRobot, NoiseMarginCancelsWeakEvidence</text>
+<text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The same hit (12, −9) with the ideal lidar and with the noisy one</text>
+<line x1="780.0" y1="670.0" x2="780.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="820.0" y1="670.0" x2="820.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="860.0" y1="670.0" x2="860.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="900.0" y1="670.0" x2="900.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="940.0" y1="670.0" x2="940.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="980.0" y1="670.0" x2="980.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1020.0" y1="670.0" x2="1020.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1060.0" y1="670.0" x2="1060.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1100.0" y1="670.0" x2="1100.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1140.0" y1="670.0" x2="1140.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1180.0" y1="670.0" x2="1180.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1220.0" y1="670.0" x2="1220.0" y2="1050.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="710.0" x2="1248.0" y2="710.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="750.0" x2="1248.0" y2="750.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="790.0" x2="1248.0" y2="790.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="830.0" x2="1248.0" y2="830.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="870.0" x2="1248.0" y2="870.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="910.0" x2="1248.0" y2="910.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="950.0" x2="1248.0" y2="950.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="990.0" x2="1248.0" y2="990.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1030.0" x2="1248.0" y2="1030.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="740.0" y1="670.0" x2="1256.0" y2="670.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="704.0" y1="670.0" x2="704.0" y2="1054.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="780.0" y1="670.0" x2="780.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="780.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="820.0" y1="670.0" x2="820.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="820.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="860.0" y1="670.0" x2="860.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="860.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="900.0" y1="670.0" x2="900.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="900.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="940.0" y1="670.0" x2="940.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="940.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="980.0" y1="670.0" x2="980.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="980.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="1020.0" y1="670.0" x2="1020.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1020.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="1060.0" y1="670.0" x2="1060.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1060.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="1100.0" y1="670.0" x2="1100.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1100.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="1140.0" y1="670.0" x2="1140.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1140.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="1180.0" y1="670.0" x2="1180.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1180.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="1220.0" y1="670.0" x2="1220.0" y2="670.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1220.0" y="663.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="698.0" y="714.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="698.0" y="754.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="698.0" y="794.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="698.0" y="834.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="698.0" y="874.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="698.0" y="914.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="698.0" y="954.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="698.0" y="994.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="698.0" y="1034.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="1256.0" y="688.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="711.0" y="1054.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="704.0,830.0 860.0,830.0 860.0,1054.0 704.0,1054.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<line x1="704.0" y1="830.0" x2="860.0" y2="830.0" stroke="#201F24" stroke-width="3"/>
+<polyline points="860.0,830.0 860.0,870.0 940.0,870.0 1244.0,1022.0" fill="none" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="740.0" cy="670.0" r="6" fill="#201F24"/>
+<circle cx="860.0" cy="830.0" r="5" fill="#D0112B"/>
+<text x="868.0" y="822.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">lip (3, −4)</text>
+<polyline points="872.0,846.0 872.0,886.0 952.0,886.0 1244.0,1032.0" fill="none" stroke="#ED3B42" stroke-width="1.5" stroke-dasharray="2 4"/>
+<circle cx="872.0" cy="846.0" r="5" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="880.0" y="862.0" font-size="12" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">noisy lip</text>
+<line x1="1160.0" y1="1030.0" x2="1244.0" y2="1030.0" stroke="#201F24" stroke-width="2"/>
+<line x1="740.0" y1="670.0" x2="1220.0" y2="1030.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="1140.0" cy="970.0" r="5" fill="#718CFD"/>
+<text x="1148.0" y="962.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">10</text>
+<circle cx="1180.0" cy="1000.0" r="5" fill="#FFFFFF" stroke="#718CFD" stroke-width="2"/>
+<text x="1172.0" y="1016.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">11</text>
+<circle cx="1220.0" cy="1030.0" r="5" fill="#D0112B"/>
+<circle cx="1204.0" cy="1018.0" r="5" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<line x1="1140.0" y1="1046.0" x2="1220.0" y2="1046.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1180.0" y="1062.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">2 m</text>
+<line x1="1234.0" y1="1010.0" x2="1234.0" y2="1030.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1240.0" y="1024.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="924.0" y="710.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ideal lidar: below at 10, end (12, −9)</text>
+<text x="924.0" y="726.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 2 m long, 0.5 m deep → evidence</text>
+<text x="924.0" y="742.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="924.0" y="758.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Noisy lidar: lip moves to (3.3, −4.4),</text>
+<text x="924.0" y="774.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">end to (11.6, −8.7), below at 11</text>
+<text x="924.0" y="790.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 0.6 m long, 0.15 m deep → none</text>
+<rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">SteepRayNearTheRobotPassesOnDepthAlone</text>
+<text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Lip 1 m ahead, wall 2 m down; short below the floor but deep</text>
+<line x1="140.0" y1="1190.0" x2="140.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="180.0" y1="1190.0" x2="180.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="220.0" y1="1190.0" x2="220.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="260.0" y1="1190.0" x2="260.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="300.0" y1="1190.0" x2="300.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="340.0" y1="1190.0" x2="340.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="380.0" y1="1190.0" x2="380.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="420.0" y1="1190.0" x2="420.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="460.0" y1="1190.0" x2="460.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="500.0" y1="1190.0" x2="500.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="540.0" y1="1190.0" x2="540.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="580.0" y1="1190.0" x2="580.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1230.0" x2="608.0" y2="1230.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1270.0" x2="608.0" y2="1270.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1310.0" x2="608.0" y2="1310.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1350.0" x2="608.0" y2="1350.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1390.0" x2="608.0" y2="1390.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1430.0" x2="608.0" y2="1430.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1470.0" x2="608.0" y2="1470.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1510.0" x2="608.0" y2="1510.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1550.0" x2="608.0" y2="1550.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="100.0" y1="1190.0" x2="616.0" y2="1190.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="64.0" y1="1190.0" x2="64.0" y2="1574.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="140.0" y1="1190.0" x2="140.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="140.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="180.0" y1="1190.0" x2="180.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="180.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="220.0" y1="1190.0" x2="220.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="220.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="260.0" y1="1190.0" x2="260.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="260.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="300.0" y1="1190.0" x2="300.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="300.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="340.0" y1="1190.0" x2="340.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="340.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="380.0" y1="1190.0" x2="380.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="380.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="420.0" y1="1190.0" x2="420.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="420.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="460.0" y1="1190.0" x2="460.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="460.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="500.0" y1="1190.0" x2="500.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="500.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="540.0" y1="1190.0" x2="540.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="540.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="580.0" y1="1190.0" x2="580.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="580.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="58.0" y="1234.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="58.0" y="1274.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="58.0" y="1314.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="58.0" y="1354.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="58.0" y="1394.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="58.0" y="1434.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="58.0" y="1474.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="58.0" y="1514.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="58.0" y="1554.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="616.0" y="1208.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="71.0" y="1574.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="64.0,1350.0 140.0,1350.0 140.0,1574.0 64.0,1574.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<line x1="64.0" y1="1350.0" x2="140.0" y2="1350.0" stroke="#201F24" stroke-width="3"/>
+<polyline points="140.0,1350.0 140.0,1390.0 220.0,1390.0 604.0,1582.0" fill="none" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="100.0" cy="1190.0" r="6" fill="#201F24"/>
+<circle cx="140.0" cy="1350.0" r="5" fill="#D0112B"/>
+<text x="148.0" y="1342.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">lip (1, −4)</text>
+<polyline points="140.0,1350.0 140.0,1430.0 280.0,1430.0" fill="none" stroke="#201F24" stroke-width="2"/>
+<text x="244.0" y="1446.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">bottom</text>
+<line x1="100.0" y1="1190.0" x2="220.0" y2="1430.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="200.0" cy="1390.0" r="5" fill="#718CFD"/>
+<text x="208.0" y="1382.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">2.5</text>
+<circle cx="220.0" cy="1430.0" r="5" fill="#D0112B"/>
+<line x1="200.0" y1="1450.0" x2="220.0" y2="1450.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="210.0" y="1466.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">0.5 m</text>
+<line x1="232.0" y1="1390.0" x2="232.0" y2="1430.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="238.0" y="1414.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="237.0" y="1424.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">1 m</text>
+<text x="284.0" y="1230.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ray 2 m down every metre: over the lip at z = −2,</text>
+<text x="284.0" y="1246.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">below the step at 2.5, end (3, −6)</text>
+<text x="284.0" y="1262.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 0.5 m long &lt; 1 m, but</text>
+<text x="284.0" y="1278.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 1 m deep ≥ 0.5 m → evidence</text>
+<text x="284.0" y="1294.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">With the depth threshold at 100 m → none</text>
+<rect x="676" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">test_column_point.cpp and the legend</text>
+<text x="690.0" y="1170.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">MoveAlongRay: the point (3, −4) is 5 m from the lidar.</text>
+<text x="690.0" y="1192.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">1 m further it becomes (3.6, −4.8), scaled by 6 / 5.</text>
+<text x="690.0" y="1214.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Moved back 10 m it stops at the lidar (0, 0).</text>
+<text x="690.0" y="1236.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="690.0" y="1258.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Simple robot: lidar 4 m above flat ground, lip 3 m ahead,</text>
+<text x="690.0" y="1280.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">step 1 m, slope 1 in 2 (26.6°).</text>
+<text x="690.0" y="1302.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Evidence: ≥ 1 m long below the floor or end ≥ 0.5 m deep.</text>
+<text x="690.0" y="1324.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ideal lidar: no range noise (geometry tests).</text>
+<text x="690.0" y="1346.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Noisy lidar: 0.1 m × 5 = 0.5 m margin along each ray.</text>
+<line x1="710" y1="1400" x2="754" y2="1400" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="770.0" y="1405.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">passability floor</text>
+<line x1="710" y1="1426" x2="754" y2="1426" stroke="#ED3B42" stroke-width="2.5" stroke-dasharray="2 4"/>
+<text x="770.0" y="1431.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">floor behind the noisy lip (thin)</text>
+<line x1="710" y1="1452" x2="754" y2="1452" stroke="#201F24" stroke-width="2.5"/>
+<text x="770.0" y="1457.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">terrain</text>
+<line x1="710" y1="1478" x2="754" y2="1478" stroke="#718CFD" stroke-width="2.5"/>
+<text x="770.0" y="1483.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">ray from the lidar</text>
+<circle cx="732" cy="1504" r="5" fill="#718CFD"/>
+<text x="770.0" y="1509.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">where the ray goes below the floor</text>
+<circle cx="732" cy="1530" r="5" fill="#D0112B"/>
+<text x="770.0" y="1535.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">hit (end of the ray)</text>
+<circle cx="732" cy="1556" r="5" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="770.0" y="1561.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">point moved by the noise margin</text>
+</svg>
