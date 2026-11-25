@@ -241,7 +241,7 @@ Tuned values are saved with `ros2 param dump /negative_obstacle_node > tuned.yam
 
 ## Development Tools
 
-- [`justfile`](./justfile): `just bag <path> [rate]` plays a rosbag in a loop with its own clock, `just rviz` opens the package view, `just sliders` opens `rqt_reconfigure`.
+- [`justfile`](./justfile): `just build` builds the package in the surrounding colcon workspace and links `compile_commands.json` for clangd, `just test` runs the tests, `just bag <path> [rate]` plays a rosbag in a loop with its own clock, `just rviz` opens the package view, `just sliders` opens `rqt_reconfigure`.
 - [`rviz/negative_obstacle.rviz`](./rviz/negative_obstacle.rviz): RViz view with the lidar cloud coloured by height, robot model, odometry and local costmap. Frames and topics are set for the Panther (`panther/odom`, `/panther/lidar/livox/points`); change them for another robot.
 
 ## Build from Source
