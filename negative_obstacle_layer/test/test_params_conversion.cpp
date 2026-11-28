@@ -37,6 +37,7 @@ protected:
   static constexpr double kNoiseMargin = 2.0;
   static constexpr double kMinEvidenceLength = 0.5;
   static constexpr double kMinEvidenceDepth = 0.25;
+  static constexpr double kColumnWidthDeg = 2.0;
 
   void SetUp() override
   {
@@ -46,7 +47,8 @@ protected:
       rclcpp::Parameter("range_noise", kRangeNoise),
       rclcpp::Parameter("noise_margin", kNoiseMargin),
       rclcpp::Parameter("min_evidence_length", kMinEvidenceLength),
-      rclcpp::Parameter("min_evidence_depth", kMinEvidenceDepth)};
+      rclcpp::Parameter("min_evidence_depth", kMinEvidenceDepth),
+      rclcpp::Parameter("column_width", kColumnWidthDeg)};
     node_ = std::make_shared<rclcpp::Node>(
       "test_params_conversion", rclcpp::NodeOptions().parameter_overrides(overrides));
     param_listener_ = std::make_shared<negative_obstacle_layer::ParamListener>(node_);
@@ -70,6 +72,15 @@ TEST_F(TestParamsConversion, ParametersReachTheCoreWithSlopeInRadians)
   EXPECT_DOUBLE_EQ(kNoiseMargin, params.noise_margin);
   EXPECT_DOUBLE_EQ(kMinEvidenceLength, params.min_evidence_length);
   EXPECT_DOUBLE_EQ(kMinEvidenceDepth, params.min_evidence_depth);
+}
+
+TEST_F(TestParamsConversion, ColumnWidthReachesTheCoreInRadians)
+{
+  // 2 deg is pi / 90 rad
+  const double column_width_rad = M_PI / 90.0;
+
+  EXPECT_DOUBLE_EQ(
+    column_width_rad, negative_obstacle_layer::ToColumnWidth(param_listener_->get_params()));
 }
 
 TEST_F(TestParamsConversion, TunableParametersHaveSliderRanges)
