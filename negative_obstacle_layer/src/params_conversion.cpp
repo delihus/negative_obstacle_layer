@@ -31,4 +31,6 @@ DropEvidenceFinderParams ToDropEvidenceFinderParams(const Params & params)
     params.min_evidence_depth};
 }
 
+double ToColumnWidth(const Params & params) { return params.column_width * M_PI / 180.0; }
+
 }  // namespace negative_obstacle_layer

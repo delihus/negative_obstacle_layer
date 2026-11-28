@@ -30,6 +30,13 @@ namespace negative_obstacle_layer
  */
 DropEvidenceFinderParams ToDropEvidenceFinderParams(const Params & params);
 
+/**
+ * @brief Reads the width of an azimuth column for ColumnSplitter.
+ * @param params Parameters read by the listener.
+ * @return Column width [rad].
+ */
+double ToColumnWidth(const Params & params);
+
 }  // namespace negative_obstacle_layer
 
 #endif  // NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_PARAMS_CONVERSION_HPP_

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1168" height="724" viewBox="0 0 1168 724" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
+<rect width="1168" height="724" fill="#FFFFFF"/>
+<text x="584.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">Azimuth columns and the costmap window, seen from above (metres, lidar at 0, 0)</text>
+<text x="584.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Four columns of 90° (column_width rounded so that whole columns fill the turn).  Red square: local costmap of 10 × 10 m, the crop window.</text>
+<rect x="20.0" y="80" width="544.0" height="594.0" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="36.0" y="106.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TestColumnSplitter: which column</text>
+<text x="36.0" y="126.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">every point lands in its quarter, sorted by distance</text>
+<rect x="584.0" y="80" width="544.0" height="594.0" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="600.0" y="106.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TestCropWindow and PointsOutsideTheCostmapAreDropped</text>
+<text x="600.0" y="126.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">only points above the window go on</text>
+<rect x="40.0" y="402.0" width="252.0" height="252.0" fill="#EFEFEF"/>
+<rect x="292.0" y="402.0" width="252.0" height="252.0" fill="#FFFFFF"/>
+<rect x="292.0" y="150.0" width="252.0" height="252.0" fill="#EFEFEF"/>
+<rect x="40.0" y="150.0" width="252.0" height="252.0" fill="#FFFFFF"/>
+<line x1="40.0" y1="402.0" x2="544.0" y2="402.0" stroke="#969696" stroke-width="1"/>
+<line x1="292.0" y1="654.0" x2="292.0" y2="150.0" stroke="#969696" stroke-width="1"/>
+<rect x="112.0" y="222.0" width="360.0" height="360.0" fill="none" stroke="#D0112B" stroke-width="2.5"/>
+<text x="65.2" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="bold" font-style="normal">column 0: −135°</text>
+<text x="421.6" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="bold" font-style="normal">column 1: −45°</text>
+<text x="421.6" y="178.8" font-size="13" fill="#2F303B" text-anchor="start" font-weight="bold" font-style="normal">column 2: 45°</text>
+<text x="65.2" y="178.8" font-size="13" fill="#2F303B" text-anchor="start" font-weight="bold" font-style="normal">column 3: 135°</text>
+<line x1="292.0" y1="402.0" x2="184.0" y2="546.0" stroke="#718CFD" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="184.0" cy="546.0" r="6" fill="#201F24"/>
+<text x="184.0" y="572.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(−3, −4): 5 m</text>
+<line x1="292.0" y1="402.0" x2="400.0" y2="546.0" stroke="#718CFD" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="400.0" cy="546.0" r="6" fill="#201F24"/>
+<text x="400.0" y="572.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(3, −4): 5 m</text>
+<line x1="292.0" y1="402.0" x2="400.0" y2="258.0" stroke="#718CFD" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="400.0" cy="258.0" r="6" fill="#201F24"/>
+<text x="400.0" y="246.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(3, 4): 5 m</text>
+<line x1="292.0" y1="402.0" x2="184.0" y2="258.0" stroke="#718CFD" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="184.0" cy="258.0" r="6" fill="#201F24"/>
+<text x="184.0" y="246.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(−3, 4): 5 m</text>
+<circle cx="319.0" cy="366.0" r="5" fill="#718CFD"/>
+<text x="329.0" y="371.0" font-size="13" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">1. 1.25 m</text>
+<circle cx="346.0" cy="330.0" r="5" fill="#718CFD"/>
+<text x="356.0" y="335.0" font-size="13" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">2. 2.5 m</text>
+<text x="376.0" y="263.0" font-size="13" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">3.</text>
+<circle cx="184.0" cy="402.0" r="5" fill="#FFFFFF" stroke="#201F24" stroke-width="2"/>
+<circle cx="148.0" cy="402.0" r="5" fill="#FFFFFF" stroke="#201F24" stroke-width="2"/>
+<text x="126.4" y="369.6" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">straight behind:</text>
+<text x="126.4" y="384.6" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">±180° → column 0</text>
+<circle cx="292.0" cy="402.0" r="7" fill="#201F24"/>
+<text x="282.0" y="424.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="bold" font-style="normal">lidar</text>
+<line x1="604.0" y1="402.0" x2="1108.0" y2="402.0" stroke="#969696" stroke-width="1"/>
+<line x1="856.0" y1="654.0" x2="856.0" y2="150.0" stroke="#969696" stroke-width="1"/>
+<rect x="676.0" y="222.0" width="360.0" height="360.0" fill="none" stroke="#D0112B" stroke-width="2.5"/>
+<text x="676.0" y="214.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">window −5…5 m in x and y, edges included</text>
+<circle cx="892.0" cy="405.6" r="5" fill="#201F24"/>
+<circle cx="928.0" cy="405.6" r="5" fill="#201F24"/>
+<circle cx="964.0" cy="405.6" r="5" fill="#201F24"/>
+<circle cx="1000.0" cy="405.6" r="5" fill="#201F24"/>
+<circle cx="1036.0" cy="405.6" r="5" fill="#201F24"/>
+<circle cx="1072.0" cy="405.6" r="5" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<circle cx="1108.0" cy="405.6" r="5" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<text x="888.0" y="429.6" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">points every 1 m up to 50 m:</text>
+<text x="888.0" y="444.6" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">1–5 m stay</text>
+<text x="1090.0" y="377.6" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6 m on:</text>
+<text x="1090.0" y="392.6" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">dropped</text>
+<circle cx="1036.0" cy="222.0" r="6" fill="#201F24"/>
+<text x="1028.0" y="244.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="normal">(5, 5): 7.07 m, kept</text>
+<text x="1028.0" y="260.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">the window is a square</text>
+<circle cx="640.0" cy="402.0" r="5" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<circle cx="856.0" cy="186.0" r="5" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<circle cx="856.0" cy="618.0" r="5" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<text x="866.0" y="191.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">(0, 6) dropped</text>
+<text x="866.0" y="623.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">(0, −6) dropped</text>
+<text x="640.0" y="390.0" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">(−6, 0)</text>
+<circle cx="856.0" cy="582.0" r="5" fill="#201F24"/>
+<text x="866.0" y="576.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">(0, −5): on the edge, kept</text>
+<circle cx="694.0" cy="294.0" r="5" fill="#2F303B"/>
+<text x="704.0" y="288.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">any height stays:</text>
+<text x="704.0" y="303.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">treetop +20 m,</text>
+<text x="704.0" y="318.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">quarry −30 m</text>
+<circle cx="856.0" cy="402.0" r="7" fill="#201F24"/>
+<text x="846.0" y="424.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="bold" font-style="normal">lidar</text>
+<circle cx="40" cy="701" r="6" fill="#201F24"/>
+<text x="54.0" y="706.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">kept point</text>
+<circle cx="280" cy="701" r="6" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<text x="294.0" y="706.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">dropped point</text>
+<circle cx="520" cy="701" r="6" fill="#718CFD"/>
+<text x="534.0" y="706.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">sorted order in a column</text>
+</svg>
