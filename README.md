@@ -66,7 +66,7 @@ flowchart TB
 
     subgraph core["Core library, no ROS"]
         detector["Detector<br/>one call per frame"]
-        prep["FramePreprocessor<br/>motion correction, gravity alignment, self filter"]
+        prep["FramePreprocessor<br/>motion correction, gravity alignment"]
         test["Column processing<br/>crop to the costmap window, azimuth columns,<br/>lip search, DropEvidenceFinder, PassabilityFloor"]
         grid["EvidenceGrid<br/>log-odds, memory by distance, coverage, edge margin"]
         detector --> prep --> test --> grid
@@ -102,7 +102,7 @@ When no point cloud arrives within `expected_update_rate`, the layer sets `curre
 
 #### Subscribers
 
-- `<pointcloud_topic>` [*sensor_msgs/PointCloud2*]: Lidar point cloud. Must contain a per-point time field (`timestamp` from the Livox driver); without it motion correction is not possible.
+- `<pointcloud_topic>` [*sensor_msgs/PointCloud2*]: Lidar point cloud without points on the robot itself. The layer does not filter the robot out: run `pointcloud_crop_box` before it, as HONP already does. The cloud must keep the per-point time field (`timestamp` from the Livox driver) through that filter; without it motion correction is not possible.
 - `<imu_topic>` [*sensor_msgs/Imu*]: Orientation used to align each point with gravity. HONP localization is planar and has no roll or pitch, so TF alone is not enough.
 
 It also needs TF from the cloud frame to `robot_base_frame` and from `robot_base_frame` to the costmap `global_frame` (`odom`).
@@ -126,7 +126,7 @@ All parameters are prefixed with the layer name from the costmap `plugins` list,
 - `enabled` [*bool*, default: **true**]: Whether the layer writes to the costmap.
 - `combination_method` [*int*, default: **1**]: How the layer merges into the costmap, as in other Nav2 layers: `0` overwrite, `1` maximum. Keep `1`.
 
-The grid size, resolution, `global_frame`, `robot_base_frame` and footprint come from the costmap.
+The grid size, resolution, `global_frame` and `robot_base_frame` come from the costmap.
 
 ## ROS Nodes
 
@@ -150,7 +150,6 @@ Algorithm parameters: see [Shared Parameters](#shared-parameters), without a pre
 
 - `global_frame` [*string*, default: **odom**]: Frame of the grid.
 - `robot_base_frame` [*string*, default: **base_link**]: Robot frame.
-- `footprint` [*string*, default: **Panther footprint**]: Robot outline as in Nav2, e.g. `"[[0.5, 0.4], [0.5, -0.4], [-0.5, -0.4], [-0.5, 0.4]]"`; used by the self filter.
 - `grid_size` [*float*, default: **6.0**]: Side in **[m]** of the square grid centred on the robot. Points outside the grid are dropped, as the layer drops points outside the costmap.
 - `resolution` [*float*, default: **0.05**]: Cell size in **[m]**.
 - `publish_rate` [*float*, default: **5.0**]: Rate in **[Hz]** of `~/costmap`, the same as the local costmap update rate in HONP.
@@ -164,7 +163,6 @@ Inputs:
 - `pointcloud_topic` [*string*, default: **lidar/livox/points**]: Input point cloud topic.
 - `imu_topic` [*string*, default: **imu/data**]: Input IMU topic.
 - `expected_update_rate` [*float*, default: **0.2**]: Maximum time in **[s]** between point clouds. Beyond it the layer reports itself as not current and the node publishes an empty grid.
-- `self_filter_padding` [*float*, default: **0.05**]: Margin in **[m]** around the robot footprint; points inside are dropped as hits on the robot itself.
 
 What the robot can drive (from the robot's design with payload, not tuned on data):
 
