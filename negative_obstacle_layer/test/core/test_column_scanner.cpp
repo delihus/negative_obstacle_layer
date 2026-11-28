@@ -89,6 +89,39 @@ TEST(TestColumnScanner, Requirement01StartLipCatchesADropBeforeAnyGround)
   EXPECT_TRUE(scan.ground.empty());
 }
 
+TEST(TestColumnScanner, PointsBehindAPostAreNotTested)
+{
+  // A post 2 m tall at 4 m. The ray over its top (4, -2) reaches the ground again at 8 m. Tested
+  // against a lip on the post top, (8, -4) would give 2 m of evidence (the ray goes below the step
+  // at 6 m), but it only lies in the post's shadow. The post top rises 2 m above the last ground,
+  // more than the 1 m step the robot climbs, so it is an obstacle and (8, -4) is not tested. It
+  // becomes the lip, and (9, -4) is ground again.
+  const negative_obstacle_layer::ColumnScanner scanner(IdealLidarParams());
+  const std::vector<negative_obstacle_layer::ColumnPoint> column = {
+    {4.0, kGround}, {4.0, -2.0}, {8.0, kGround}, {9.0, kGround}};
+
+  const negative_obstacle_layer::ColumnScan scan = scanner.Scan(column, kLip);
+
+  EXPECT_TRUE(scan.evidence.empty());
+  ASSERT_EQ(2u, scan.ground.size());
+  EXPECT_DOUBLE_EQ(4.0, scan.ground[0].rho);
+  EXPECT_DOUBLE_EQ(9.0, scan.ground[1].rho);
+}
+
+TEST(TestColumnScanner, Requirement04PassableUpslopeIsGround)
+{
+  // From the ground at 4 m the next point is 1.5 m higher, 4 m further: a slope of 1 in 2.67, less
+  // steep than the 1 in 2 the robot climbs. The robot could rise up to 2 m there (4 m * 0.5), so
+  // the point is ground, not an obstacle.
+  const negative_obstacle_layer::ColumnScanner scanner(IdealLidarParams());
+  const std::vector<negative_obstacle_layer::ColumnPoint> column = {{4.0, kGround}, {8.0, -2.5}};
+
+  const negative_obstacle_layer::ColumnScan scan = scanner.Scan(column, kLip);
+
+  EXPECT_TRUE(scan.evidence.empty());
+  EXPECT_EQ(2u, scan.ground.size());
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);
