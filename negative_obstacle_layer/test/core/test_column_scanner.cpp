@@ -22,7 +22,8 @@
 
 // Columns on the simple robot with the ideal lidar: flat ground 4 m below the lidar, and the
 // scan starts at the lip 3 m ahead, as if it were the edge of the dead zone. The world with all
-// its values is in ../utils/simple_robot.svg.
+// its values is in ../utils/simple_robot.svg, and the cases below are drawn in
+// column_scan_cases.svg next to this file.
 
 constexpr double kGround = -kSensorHeight;
 
@@ -50,21 +51,22 @@ TEST(TestColumnScanner, Requirement04FlatGroundIsAllGround)
 
 TEST(TestColumnScanner, Requirement01EveryDitchBottomPointIsTestedAgainstTheLastGround)
 {
-  // Ground up to 5 m, a ditch 4 m deep seen at 9 and 10 m, ground again at 12 m. The last ground
-  // before the ditch, (5, -4), stays the lip for both bottom points. The ray to (9, -8) goes below
-  // the 1 m step (-5 m) at 9 * 5 / 8 = 5.625 m, the ray to (10, -8) at 10 * 5 / 8 = 6.25 m. The
-  // ray to (12, -4) is shallower than the slope behind the lip, so that point is ground again.
+  // Ground up to 5 m, a ditch 4 m deep seen at 10 and 11 m, ground again at 12 m. The ray to
+  // (10, -8) just touches the lip (5, -4), so 10 m is the nearest bottom point the lidar can see.
+  // The last ground before the ditch, (5, -4), stays the lip for both bottom points. Their rays go
+  // below the 1 m step (-5 m) at 10 * 5 / 8 = 6.25 m and 11 * 5 / 8 = 6.875 m. The ray to
+  // (12, -4) is shallower than the slope behind the lip, so that point is ground again.
   const negative_obstacle_layer::ColumnScanner scanner(IdealLidarParams());
   const std::vector<negative_obstacle_layer::ColumnPoint> column = {
-    {4.0, kGround}, {5.0, kGround}, {9.0, -8.0}, {10.0, -8.0}, {12.0, kGround}};
+    {4.0, kGround}, {5.0, kGround}, {10.0, -8.0}, {11.0, -8.0}, {12.0, kGround}};
 
   const negative_obstacle_layer::ColumnScan scan = scanner.Scan(column, kLip);
 
   ASSERT_EQ(2u, scan.evidence.size());
-  EXPECT_NEAR(5.625, scan.evidence[0].descent_rho, kRoundingTolerance);
-  EXPECT_NEAR(9.0, scan.evidence[0].end_rho, kRoundingTolerance);
-  EXPECT_NEAR(6.25, scan.evidence[1].descent_rho, kRoundingTolerance);
-  EXPECT_NEAR(10.0, scan.evidence[1].end_rho, kRoundingTolerance);
+  EXPECT_NEAR(6.25, scan.evidence[0].descent_rho, kRoundingTolerance);
+  EXPECT_NEAR(10.0, scan.evidence[0].end_rho, kRoundingTolerance);
+  EXPECT_NEAR(6.875, scan.evidence[1].descent_rho, kRoundingTolerance);
+  EXPECT_NEAR(11.0, scan.evidence[1].end_rho, kRoundingTolerance);
   ASSERT_EQ(3u, scan.ground.size());
   EXPECT_DOUBLE_EQ(4.0, scan.ground[0].rho);
   EXPECT_DOUBLE_EQ(5.0, scan.ground[1].rho);
@@ -73,8 +75,9 @@ TEST(TestColumnScanner, Requirement01EveryDitchBottomPointIsTestedAgainstTheLast
 
 TEST(TestColumnScanner, Requirement01StartLipCatchesADropBeforeAnyGround)
 {
-  // The first point of the column is already 4 m down, at 6 m. Tested against the start lip
-  // (3, -4), its ray goes below the step at 6 * 5 / 8 = 3.75 m: 2.25 m of evidence.
+  // The first point of the column is already 4 m down, at 6 m; its ray just touches the start lip
+  // (3, -4). Tested against that lip, the ray goes below the step at 6 * 5 / 8 = 3.75 m: 2.25 m of
+  // evidence.
   const negative_obstacle_layer::ColumnScanner scanner(IdealLidarParams());
   const std::vector<negative_obstacle_layer::ColumnPoint> column = {{6.0, -8.0}};
 
