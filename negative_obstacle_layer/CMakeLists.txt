@@ -14,9 +14,9 @@ endforeach()
 # Core library: the detection algorithm without ROS
 add_library(
   ${PROJECT_NAME}_core SHARED
-  src/core/column_point.cpp src/core/column_splitter.cpp
-  src/core/crop_window.cpp src/core/drop_evidence_finder.cpp
-  src/core/passability_floor.cpp)
+  src/core/column_point.cpp src/core/column_scanner.cpp
+  src/core/column_splitter.cpp src/core/crop_window.cpp
+  src/core/drop_evidence_finder.cpp src/core/passability_floor.cpp)
 target_compile_features(${PROJECT_NAME}_core PUBLIC cxx_std_17)
 target_include_directories(
   ${PROJECT_NAME}_core
@@ -71,6 +71,12 @@ if(BUILD_TESTING)
   target_link_libraries(${PROJECT_NAME}_test_column_splitter
                         ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_column_splitter PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_column_scanner
+                  test/core/test_column_scanner.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_column_scanner
+                        ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_column_scanner PRIVATE test)
 
   ament_add_gtest(${PROJECT_NAME}_test_params_conversion
                   test/test_params_conversion.cpp)
