@@ -22,8 +22,6 @@ jobs:
       - name: Setup ROS
         uses: ros-tooling/setup-ros@v0.7
         with:
-          # Without a distribution only the tools are installed, and rosdep later brings the
-          # package dependencies but not ament_package, so CMake fails on find_package(ament_cmake)
           required-ros-distributions: jazzy
 
       - name: Build and test
