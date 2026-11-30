@@ -55,9 +55,17 @@ GravityAligner::GravityAligner(
 
 GravityAligner::GravityAligner(
   const Eigen::Matrix3d & levelling, const Eigen::Isometry3d & sensor_in_base)
-: rotation_(levelling * sensor_in_base.linear()),
+: levelling_(levelling),
+  rotation_(levelling * sensor_in_base.linear()),
   sensor_position_(levelling * sensor_in_base.translation())
 {
+}
+
+Eigen::Hyperplane<double, 3> GravityAligner::RobotPlane(
+  const Eigen::Vector3d & footprint_in_base) const
+{
+  return Eigen::Hyperplane<double, 3>(
+    levelling_.col(2), levelling_ * footprint_in_base - sensor_position_);
 }
 
 Eigen::Vector3d GravityAligner::Align(const Eigen::Vector3d & point) const

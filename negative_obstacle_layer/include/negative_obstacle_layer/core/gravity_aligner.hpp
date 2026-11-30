@@ -62,9 +62,22 @@ public:
    */
   const Eigen::Vector3d & SensorPosition() const { return sensor_position_; }
 
+  /**
+   * @brief Up axis of the lidar in the levelled frame.
+   */
+  Eigen::Vector3d LidarAxis() const { return rotation_.col(2); }
+
+  /**
+   * @brief Plane the robot stands on, in the levelled frame with the lidar at the origin.
+   * @param footprint_in_base Position of a point on the ground under the robot (base_footprint)
+   * in the robot base frame [m].
+   */
+  Eigen::Hyperplane<double, 3> RobotPlane(const Eigen::Vector3d & footprint_in_base) const;
+
 private:
   GravityAligner(const Eigen::Matrix3d & levelling, const Eigen::Isometry3d & sensor_in_base);
 
+  Eigen::Matrix3d levelling_;
   Eigen::Matrix3d rotation_;
   Eigen::Vector3d sensor_position_;
 };

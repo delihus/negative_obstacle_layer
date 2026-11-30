@@ -38,6 +38,7 @@ protected:
   static constexpr double kMinEvidenceLength = 0.5;
   static constexpr double kMinEvidenceDepth = 0.25;
   static constexpr double kColumnWidthDeg = 2.0;
+  static constexpr double kLidarMinVerticalAngleDeg = -45.0;
 
   void SetUp() override
   {
@@ -48,7 +49,8 @@ protected:
       rclcpp::Parameter("noise_margin", kNoiseMargin),
       rclcpp::Parameter("min_evidence_length", kMinEvidenceLength),
       rclcpp::Parameter("min_evidence_depth", kMinEvidenceDepth),
-      rclcpp::Parameter("column_width", kColumnWidthDeg)};
+      rclcpp::Parameter("column_width", kColumnWidthDeg),
+      rclcpp::Parameter("lidar_min_vertical_angle", kLidarMinVerticalAngleDeg)};
     node_ = std::make_shared<rclcpp::Node>(
       "test_params_conversion", rclcpp::NodeOptions().parameter_overrides(overrides));
     param_listener_ = std::make_shared<negative_obstacle_layer::ParamListener>(node_);
@@ -81,6 +83,16 @@ TEST_F(TestParamsConversion, ColumnWidthReachesTheCoreInRadians)
 
   EXPECT_DOUBLE_EQ(
     column_width_rad, negative_obstacle_layer::ToColumnWidth(param_listener_->get_params()));
+}
+
+TEST_F(TestParamsConversion, LidarMinVerticalAngleReachesTheCoreInRadians)
+{
+  // -45 deg is -pi / 4 rad
+  const double min_vertical_angle_rad = -M_PI / 4.0;
+
+  EXPECT_DOUBLE_EQ(
+    min_vertical_angle_rad,
+    negative_obstacle_layer::ToLidarMinVerticalAngle(param_listener_->get_params()));
 }
 
 TEST_F(TestParamsConversion, TunableParametersHaveSliderRanges)
