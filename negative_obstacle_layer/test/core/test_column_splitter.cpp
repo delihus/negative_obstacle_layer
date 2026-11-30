@@ -49,7 +49,7 @@ TEST(TestColumnSplitter, WidthIsRoundedToFillTheFullTurn)
   EXPECT_NEAR(kQuarterTurn, splitter.ColumnWidth(), kRoundingTolerance);
 }
 
-TEST(TestColumnSplitter, EmptyFrameGivesAllColumnsEmpty)
+TEST(TestColumnSplitter, EmptyCloudGivesAllColumnsEmpty)
 {
   const negative_obstacle_layer::ColumnSplitter splitter(kQuarterTurn);
 

@@ -23,7 +23,8 @@ namespace negative_obstacle_layer
 {
 
 /**
- * @brief Narrow vertical slice around the sensor with the points of one frame that fall into it.
+ * @brief Narrow vertical slice around the sensor with the points of a point cloud that fall into
+ * it.
  */
 struct AzimuthColumn
 {

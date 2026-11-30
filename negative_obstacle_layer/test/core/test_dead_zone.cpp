@@ -49,13 +49,13 @@ void ExpectLipNear(const ColumnPoint & expected, const std::optional<ColumnPoint
   EXPECT_NEAR(expected.z, actual->z, kRoundingTolerance);
 }
 
-TEST(TestDeadZone, LevelLidarOnLevelGroundGivesTheSameEdgeAllAround)
+TEST(TestDeadZone, LevelLidarOnLevelGroundGivesTheSameStartLipAllAround)
 {
   const DeadZone dead_zone(kLevelGround, kLevelLidar, kSteepestRay);
 
-  ExpectLipNear(kLip, dead_zone.Edge(kAhead));
-  ExpectLipNear(kLip, dead_zone.Edge(kLeft));
-  ExpectLipNear(kLip, dead_zone.Edge(-3.0 * M_PI / 4.0));
+  ExpectLipNear(kLip, dead_zone.StartLip(kAhead));
+  ExpectLipNear(kLip, dead_zone.StartLip(kLeft));
+  ExpectLipNear(kLip, dead_zone.StartLip(-3.0 * M_PI / 4.0));
 }
 
 TEST(TestDeadZone, LidarTiltedForwardSeesSteeperInFront)
@@ -67,7 +67,7 @@ TEST(TestDeadZone, LidarTiltedForwardSeesSteeperInFront)
 
   const DeadZone dead_zone(kLevelGround, tilted_lidar, min_vertical_angle);
 
-  ExpectLipNear(kLip, dead_zone.Edge(kAhead));
+  ExpectLipNear(kLip, dead_zone.StartLip(kAhead));
 }
 
 TEST(TestDeadZone, LidarTiltedForwardSeesNoGroundBehind)
@@ -78,10 +78,10 @@ TEST(TestDeadZone, LidarTiltedForwardSeesNoGroundBehind)
 
   const DeadZone dead_zone(kLevelGround, tilted_lidar, min_vertical_angle);
 
-  EXPECT_FALSE(dead_zone.Edge(kBehind).has_value());
+  EXPECT_FALSE(dead_zone.StartLip(kBehind).has_value());
 }
 
-TEST(TestDeadZone, OnADownhillTheEdgeInFrontIsFurtherAndLower)
+TEST(TestDeadZone, OnADownhillTheStartLipInFrontIsFurtherAndLower)
 {
   // The robot stands on ground that falls 1 m in 2 m ahead: z = -4 - x / 2
   const Eigen::Hyperplane<double, 3> downhill(
@@ -91,11 +91,11 @@ TEST(TestDeadZone, OnADownhillTheEdgeInFrontIsFurtherAndLower)
   const DeadZone dead_zone(downhill, kLevelLidar, ray_at_45_deg);
 
   // The 45 deg ray z = -x meets z = -4 - x / 2 at x = 8; to the side the ground is level
-  ExpectLipNear({8.0, -8.0}, dead_zone.Edge(kAhead));
-  ExpectLipNear({4.0, -4.0}, dead_zone.Edge(kLeft));
+  ExpectLipNear({8.0, -8.0}, dead_zone.StartLip(kAhead));
+  ExpectLipNear({4.0, -4.0}, dead_zone.StartLip(kLeft));
 }
 
-TEST(TestDeadZone, OnAnUphillTheEdgeInFrontIsNearerAndHigher)
+TEST(TestDeadZone, OnAnUphillTheStartLipInFrontIsNearerAndHigher)
 {
   // The robot stands on ground that rises 1 m in 3 m ahead: z = -4 + x / 3
   const Eigen::Hyperplane<double, 3> uphill(
@@ -106,18 +106,18 @@ TEST(TestDeadZone, OnAnUphillTheEdgeInFrontIsNearerAndHigher)
 
   // Ahead the 45 deg ray z = -x meets the rising ground at x = 3; behind the same plane falls
   // away and the ray meets it at 6 m
-  ExpectLipNear({3.0, -3.0}, dead_zone.Edge(kAhead));
-  ExpectLipNear({6.0, -6.0}, dead_zone.Edge(kBehind));
+  ExpectLipNear({3.0, -3.0}, dead_zone.StartLip(kAhead));
+  ExpectLipNear({6.0, -6.0}, dead_zone.StartLip(kBehind));
 }
 
-TEST(TestDeadZone, LidarThatSeesNothingBelowTheHorizonHasNoEdge)
+TEST(TestDeadZone, LidarThatSeesNothingBelowTheHorizonHasNoStartLip)
 {
   // The lowest ray is level, so it runs along the level ground and never meets it
   const double horizon = 0.0;
 
   const DeadZone dead_zone(kLevelGround, kLevelLidar, horizon);
 
-  EXPECT_FALSE(dead_zone.Edge(kAhead).has_value());
+  EXPECT_FALSE(dead_zone.StartLip(kAhead).has_value());
 }
 
 TEST(TestDeadZone, LidarThatSeesStraightDownHasNoDeadZone)
@@ -126,7 +126,7 @@ TEST(TestDeadZone, LidarThatSeesStraightDownHasNoDeadZone)
 
   const DeadZone dead_zone(kLevelGround, kLevelLidar, straight_down);
 
-  ExpectLipNear({0.0, -kSensorHeight}, dead_zone.Edge(kAhead));
+  ExpectLipNear({0.0, -kSensorHeight}, dead_zone.StartLip(kAhead));
 }
 
 int main(int argc, char ** argv)

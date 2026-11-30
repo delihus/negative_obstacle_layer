@@ -57,7 +57,8 @@ DropGrid::DropGrid(const DropGridParams & params, double resolution, const Eigen
   resolution_(resolution),
   origin_(Eigen::Vector2d::Zero()),
   score_grid_(Eigen::ArrayXXd::Zero(size.x(), size.y())),
-  known_grid_(Eigen::ArrayXX<bool>::Constant(size.x(), size.y(), false))
+  known_grid_(Eigen::ArrayXX<bool>::Constant(size.x(), size.y(), false)),
+  seen_at_grid_(Eigen::ArrayXXd::Zero(size.x(), size.y()))
 {
 }
 
@@ -69,51 +70,62 @@ void DropGrid::MoveTo(const Eigen::Vector2d & origin)
 
   score_grid_ = Shifted(score_grid_, shift_in_cells, 0.0);
   known_grid_ = Shifted(known_grid_, shift_in_cells, false);
+  seen_at_grid_ = Shifted(seen_at_grid_, shift_in_cells, 0.0);
   origin_ = new_origin;
 }
 
-void DropGrid::Fuse(const DropDetection & detection)
+void DropGrid::Fuse(const DropDetection & detection, const double distance_driven)
 {
-  // What this frame saw in each cell, at most one mark per cell
-  MarkGrid frame_marks = MarkGrid::Constant(score_grid_.rows(), score_grid_.cols(), kSawNothing);
+  // What this point cloud saw in each cell, at most one mark per cell
+  MarkGrid cloud_marks = MarkGrid::Constant(score_grid_.rows(), score_grid_.cols(), kSawNothing);
   for (const Eigen::Vector2d & ground : detection.ground) {
-    MarkCell(ground, kSawGround, frame_marks);
+    MarkCell(ground, kSawGround, cloud_marks);
   }
   for (const EvidenceSegment & segment : detection.evidence) {
-    MarkCellsAlong(segment, frame_marks);
+    MarkCellsAlong(segment, cloud_marks);
   }
 
-  UpdateScores(frame_marks);
+  UpdateScores(cloud_marks, distance_driven);
+  ForgetCellsNotSeenSince(distance_driven);
 }
 
 void DropGrid::MarkCell(
-  const Eigen::Vector2d & position, const std::uint8_t seen, MarkGrid & frame_marks) const
+  const Eigen::Vector2d & position, const std::uint8_t seen, MarkGrid & cloud_marks) const
 {
   if (const std::optional<Eigen::Array2i> index = CellIndex(position)) {
-    std::uint8_t & mark = frame_marks(index->x(), index->y());
+    std::uint8_t & mark = cloud_marks(index->x(), index->y());
     mark = std::max(mark, seen);
   }
 }
 
-void DropGrid::MarkCellsAlong(const EvidenceSegment & segment, MarkGrid & frame_marks) const
+void DropGrid::MarkCellsAlong(const EvidenceSegment & segment, MarkGrid & cloud_marks) const
 {
   // Points every half cell along the segment are close enough that no crossed cell is skipped
   const Eigen::Vector2d along = segment.to - segment.from;
   const int steps = std::max(1, static_cast<int>(std::ceil(2.0 * along.norm() / resolution_)));
   for (int step = 0; step <= steps; ++step) {
-    MarkCell(segment.from + along * step / steps, kSawEvidence, frame_marks);
+    MarkCell(segment.from + along * step / steps, kSawEvidence, cloud_marks);
   }
 }
 
-void DropGrid::UpdateScores(const MarkGrid & frame_marks)
+void DropGrid::UpdateScores(const MarkGrid & cloud_marks, const double distance_driven)
 {
-  // 1 in the cells where this frame saw evidence or ground, 0 elsewhere
-  const Eigen::ArrayXXd saw_evidence = (frame_marks == kSawEvidence).cast<double>();
-  const Eigen::ArrayXXd saw_ground = (frame_marks == kSawGround).cast<double>();
+  // 1 in the cells where this point cloud saw evidence or ground, 0 elsewhere
+  const Eigen::ArrayXXd saw_evidence = (cloud_marks == kSawEvidence).cast<double>();
+  const Eigen::ArrayXXd saw_ground = (cloud_marks == kSawGround).cast<double>();
   score_grid_ = score_grid_ + params_.evidence_step * saw_evidence -
                 params_.ground_step * saw_ground;
   score_grid_ = score_grid_.max(params_.min_score).min(params_.max_score);
-  known_grid_ = known_grid_ || (frame_marks != kSawNothing);
+  const auto seen_now = cloud_marks != kSawNothing;
+  known_grid_ = known_grid_ || seen_now;
+  seen_at_grid_ = seen_now.select(distance_driven, seen_at_grid_);
+}
+
+void DropGrid::ForgetCellsNotSeenSince(const double distance_driven)
+{
+  const auto forgotten = known_grid_ && (distance_driven - seen_at_grid_ > params_.memory_distance);
+  score_grid_ = forgotten.select(0.0, score_grid_);
+  known_grid_ = known_grid_ && !forgotten;
 }
 
 std::optional<double> DropGrid::Score(const Eigen::Vector2d & position) const

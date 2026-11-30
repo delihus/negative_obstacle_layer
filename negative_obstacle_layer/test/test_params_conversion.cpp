@@ -116,6 +116,7 @@ TEST_F(TestParamsConversion, DropGridGetsTheDropScoreDefaults)
   EXPECT_DOUBLE_EQ(2.20, grid.drop_threshold);
   EXPECT_DOUBLE_EQ(3.90, grid.max_score);
   EXPECT_DOUBLE_EQ(-2.0, grid.min_score);
+  EXPECT_DOUBLE_EQ(1.0, grid.memory_distance);
 }
 
 TEST_F(TestParamsConversion, TunableParametersHaveSliderRanges)

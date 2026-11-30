@@ -45,7 +45,7 @@ struct EvidenceSegment
 };
 
 /**
- * @brief What one lidar frame says about the terrain, in the costmap frame.
+ * @brief What one point cloud says about the terrain, in the costmap frame.
  */
 struct DropDetection
 {
@@ -54,7 +54,7 @@ struct DropDetection
 };
 
 /**
- * @brief Detects drops in one lidar frame: gravity alignment, crop to the costmap, azimuth
+ * @brief Detects drops in one point cloud: gravity alignment, crop to the costmap, azimuth
  * columns, the start lip at the edge of the dead zone and the walk along each column.
  *
  * Positions are put on the middle line of their column, so they can be off sideways by up to half
@@ -67,8 +67,8 @@ public:
   explicit DropDetector(const DropDetectorParams & params);
 
   /**
-   * @param points Points of one frame in the lidar frame, as the driver gives them [m].
-   * @param aligner Rotation and lidar position for this frame.
+   * @param points One point cloud in the lidar frame, as the driver gives it [m].
+   * @param aligner Rotation and lidar position for this point cloud.
    * @param footprint_in_base Position of base_footprint in the robot base frame [m].
    * @param base_position Position of the robot base in the costmap frame [m].
    * @param costmap Area of the local costmap in the costmap frame [m].

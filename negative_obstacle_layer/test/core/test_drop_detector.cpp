@@ -112,7 +112,7 @@ std::vector<EvidenceSegment> EvidenceInColumn(const DropDetection & detection, c
   return evidence;
 }
 
-// One frame with different terrain in four columns around the robot, the cases of
+// One point cloud with different terrain in four columns around the robot, the cases of
 // TestColumnClassifier side by side:
 //   ahead:  ditch, ground at 4 and 5 m, bottom seen at 10 and 11 m, ground again at 12 m,
 //   left:   flat ground at 4, 5 and 6 m,

@@ -48,12 +48,13 @@ public:
     double min_vertical_angle);
 
   /**
-   * @brief Finds where the steepest ray of the lidar in one azimuth meets the robot plane.
+   * @brief Finds the start lip of a column: where the steepest ray of the lidar in its azimuth
+   * meets the robot plane, at the edge of the dead zone.
    * @param azimuth Direction of a column in the costmap axes [rad].
    * @return Start lip of the column, or nothing when no ray in this azimuth reaches the robot
    * plane, e.g. behind a lidar tilted forward.
    */
-  std::optional<ColumnPoint> Edge(double azimuth) const;
+  std::optional<ColumnPoint> StartLip(double azimuth) const;
 
 private:
   const Eigen::Hyperplane<double, 3> robot_plane_;
