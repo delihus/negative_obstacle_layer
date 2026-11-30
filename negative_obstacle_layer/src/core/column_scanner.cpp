@@ -14,6 +14,8 @@
 
 #include "negative_obstacle_layer/core/column_scanner.hpp"
 
+#include <algorithm>
+#include <cmath>
 #include <optional>
 #include <vector>
 
@@ -23,23 +25,48 @@
 namespace negative_obstacle_layer
 {
 
-ColumnScanner::ColumnScanner(const DropEvidenceFinderParams & params) : finder_(params) {}
+ColumnScanner::ColumnScanner(const DropEvidenceFinderParams & params)
+: finder_(params),
+  max_step_up_(params.limits.max_step_down),
+  max_slope_tan_(std::tan(params.limits.max_slope))
+{
+}
 
 ColumnScan ColumnScanner::Scan(
   const std::vector<ColumnPoint> & points, const ColumnPoint & start_lip) const
 {
   ColumnScan scan;
   ColumnPoint lip = start_lip;
+  ColumnPoint last_ground = start_lip;
+  bool lip_on_obstacle = false;
   for (const ColumnPoint & point : points) {
+    if (lip_on_obstacle) {
+      lip = point;
+      lip_on_obstacle = RisesAboveClimbableTerrain(last_ground, point);
+      continue;
+    }
+
     const std::optional<DropEvidence> evidence = finder_.Find(lip, point);
     if (evidence) {
       scan.evidence.push_back(*evidence);
+    } else if (RisesAboveClimbableTerrain(last_ground, point)) {
+      lip = point;
+      lip_on_obstacle = true;
     } else {
       scan.ground.push_back(point);
+      last_ground = point;
       lip = point;
     }
   }
   return scan;
+}
+
+bool ColumnScanner::RisesAboveClimbableTerrain(
+  const ColumnPoint & last_ground, const ColumnPoint & point) const
+{
+  // Mirror of the passability floor: a step up, then a slope up, both at the robot's limits
+  const double rise = std::max(max_step_up_, (point.rho - last_ground.rho) * max_slope_tan_);
+  return point.z > last_ground.z + rise;
 }
 
 }  // namespace negative_obstacle_layer

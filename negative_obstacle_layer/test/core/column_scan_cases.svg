@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1160" viewBox="0 0 1310 1160" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1680" viewBox="0 0 1310 1680" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
-<rect width="1310" height="1160" fill="#FFFFFF"/>
+<rect width="1310" height="1680" fill="#FFFFFF"/>
 <text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">ColumnScanner on the simple robot (test_column_scanner.cpp, rho and z in metres)</text>
-<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Points are tested from the lidar outwards. Black point: ground, it becomes the new lip.  Red point: evidence, the lip stays.  Red dashed: passability floor behind the current lip.</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Points are tested from the lidar outwards. Black point: ground, it becomes the new lip.  Red point: evidence, the lip stays.  Red dashed: passability floor behind the current lip.  Dark dashed: climbable ceiling above the last ground.</text>
 <rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">Requirement04FlatGroundIsAllGround</text>
 <text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Points every 1 m from 4 to 8 m on flat ground</text>
@@ -253,14 +253,173 @@
 <text x="364.0" y="870.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">No ground point before the hole; the ray</text>
 <text x="364.0" y="886.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">to (6, −8) just touches the start lip.</text>
 <text x="364.0" y="902.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">It crosses z = −5 at 6 · 5/8 = 3.75.</text>
+<rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">PointsBehindAPostAreNotTested</text>
+<text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">A post 2 m tall at 4 m; the ray over its top meets the ground at 8 m</text>
+<line x1="140.0" y1="1190.0" x2="140.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="180.0" y1="1190.0" x2="180.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="220.0" y1="1190.0" x2="220.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="260.0" y1="1190.0" x2="260.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="300.0" y1="1190.0" x2="300.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="340.0" y1="1190.0" x2="340.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="380.0" y1="1190.0" x2="380.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="420.0" y1="1190.0" x2="420.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="460.0" y1="1190.0" x2="460.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="500.0" y1="1190.0" x2="500.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="540.0" y1="1190.0" x2="540.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="580.0" y1="1190.0" x2="580.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1230.0" x2="608.0" y2="1230.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1270.0" x2="608.0" y2="1270.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1310.0" x2="608.0" y2="1310.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1350.0" x2="608.0" y2="1350.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1390.0" x2="608.0" y2="1390.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1430.0" x2="608.0" y2="1430.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1470.0" x2="608.0" y2="1470.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1510.0" x2="608.0" y2="1510.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="64.0" y1="1550.0" x2="608.0" y2="1550.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="100.0" y1="1190.0" x2="616.0" y2="1190.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="64.0" y1="1190.0" x2="64.0" y2="1574.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="140.0" y1="1190.0" x2="140.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="140.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="180.0" y1="1190.0" x2="180.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="180.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="220.0" y1="1190.0" x2="220.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="220.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="260.0" y1="1190.0" x2="260.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="260.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="300.0" y1="1190.0" x2="300.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="300.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="340.0" y1="1190.0" x2="340.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="340.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="380.0" y1="1190.0" x2="380.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="380.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="420.0" y1="1190.0" x2="420.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="420.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="460.0" y1="1190.0" x2="460.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="460.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="500.0" y1="1190.0" x2="500.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="500.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="540.0" y1="1190.0" x2="540.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="540.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="580.0" y1="1190.0" x2="580.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="580.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="58.0" y="1234.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="58.0" y="1274.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="58.0" y="1314.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="58.0" y="1354.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="58.0" y="1394.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="58.0" y="1434.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="58.0" y="1474.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="58.0" y="1514.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="58.0" y="1554.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="616.0" y="1208.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="71.0" y="1574.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="64.0,1350.0 260.0,1350.0 260.0,1270.0 272.0,1270.0 272.0,1350.0 616.0,1350.0 616.0,1574.0 64.0,1574.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="64.0,1350.0 260.0,1350.0 260.0,1270.0 272.0,1270.0 272.0,1350.0 616.0,1350.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<polyline points="260.0,1270.0 260.0,1310.0 340.0,1310.0 604.0,1442.0" fill="none" stroke="#D0112B" stroke-width="1.5" stroke-dasharray="3 5"/>
+<text x="600.0" y="1462.0" font-size="12" fill="#D0112B" text-anchor="end" font-weight="normal" font-style="normal">floor of a lip on the post:</text>
+<text x="600.0" y="1477.0" font-size="12" fill="#D0112B" text-anchor="end" font-weight="normal" font-style="normal">would give 2 m of false evidence</text>
+<line x1="100.0" y1="1190.0" x2="420.0" y2="1350.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="100.0" y1="1190.0" x2="460.0" y2="1350.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="260.0" cy="1350.0" r="6" fill="#201F24"/>
+<circle cx="260.0" cy="1270.0" r="6" fill="#2F303B"/>
+<text x="266.0" y="1246.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">(4, −2) obstacle: 2 m above the ground, more than the 1 m step</text>
+<circle cx="420.0" cy="1350.0" r="6" fill="#FFFFFF" stroke="#201F24" stroke-width="2"/>
+<text x="420.0" y="1374.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(8, −4) in the shadow:</text>
+<text x="420.0" y="1389.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">not tested, becomes the lip</text>
+<circle cx="460.0" cy="1350.0" r="6" fill="#201F24"/>
+<text x="466.0" y="1340.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">(9, −4) ground</text>
+<circle cx="100.0" cy="1190.0" r="6" fill="#201F24"/>
+<rect x="676" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">Requirement04PassableUpslopeIsGround</text>
+<text x="690.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">From the ground at 4 m, 1.5 m up over 4 m</text>
+<line x1="780.0" y1="1190.0" x2="780.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="820.0" y1="1190.0" x2="820.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="860.0" y1="1190.0" x2="860.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="900.0" y1="1190.0" x2="900.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="940.0" y1="1190.0" x2="940.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="980.0" y1="1190.0" x2="980.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1020.0" y1="1190.0" x2="1020.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1060.0" y1="1190.0" x2="1060.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1100.0" y1="1190.0" x2="1100.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1140.0" y1="1190.0" x2="1140.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1180.0" y1="1190.0" x2="1180.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="1220.0" y1="1190.0" x2="1220.0" y2="1570.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1230.0" x2="1248.0" y2="1230.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1270.0" x2="1248.0" y2="1270.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1310.0" x2="1248.0" y2="1310.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1350.0" x2="1248.0" y2="1350.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1390.0" x2="1248.0" y2="1390.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1430.0" x2="1248.0" y2="1430.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1470.0" x2="1248.0" y2="1470.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1510.0" x2="1248.0" y2="1510.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="704.0" y1="1550.0" x2="1248.0" y2="1550.0" stroke="#EFEFEF" stroke-width="1"/>
+<line x1="740.0" y1="1190.0" x2="1256.0" y2="1190.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="704.0" y1="1190.0" x2="704.0" y2="1574.0" stroke="#2F303B" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="780.0" y1="1190.0" x2="780.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="780.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="820.0" y1="1190.0" x2="820.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="820.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<line x1="860.0" y1="1190.0" x2="860.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="860.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">3</text>
+<line x1="900.0" y1="1190.0" x2="900.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="900.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<line x1="940.0" y1="1190.0" x2="940.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="940.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="980.0" y1="1190.0" x2="980.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="980.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<line x1="1020.0" y1="1190.0" x2="1020.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1020.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">7</text>
+<line x1="1060.0" y1="1190.0" x2="1060.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1060.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="1100.0" y1="1190.0" x2="1100.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1100.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">9</text>
+<line x1="1140.0" y1="1190.0" x2="1140.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1140.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="1180.0" y1="1190.0" x2="1180.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1180.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">11</text>
+<line x1="1220.0" y1="1190.0" x2="1220.0" y2="1190.0" stroke="#2F303B" stroke-width="2.0"/>
+<text x="1220.0" y="1183.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="698.0" y="1234.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−1</text>
+<text x="698.0" y="1274.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−2</text>
+<text x="698.0" y="1314.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−3</text>
+<text x="698.0" y="1354.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−4</text>
+<text x="698.0" y="1394.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−5</text>
+<text x="698.0" y="1434.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−6</text>
+<text x="698.0" y="1474.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−7</text>
+<text x="698.0" y="1514.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−8</text>
+<text x="698.0" y="1554.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">−9</text>
+<text x="1256.0" y="1208.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="italic">rho [m]</text>
+<text x="711.0" y="1574.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="italic">z [m]</text>
+<polygon points="704.0,1350.0 900.0,1350.0 1060.0,1290.0 1256.0,1290.0 1256.0,1574.0 704.0,1574.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="704.0,1350.0 900.0,1350.0 1060.0,1290.0 1256.0,1290.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<polyline points="900.0,1350.0 900.0,1310.0 980.0,1310.0 1140.0,1230.0" fill="none" stroke="#2F303B" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1136.0" y="1222.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">climbable ceiling of (4, −4)</text>
+<line x1="740.0" y1="1190.0" x2="1060.0" y2="1290.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="900.0" cy="1350.0" r="6" fill="#201F24"/>
+<circle cx="1060.0" cy="1290.0" r="6" fill="#201F24"/>
+<circle cx="1060.0" cy="1270.0" r="4.5" fill="#FFFFFF" stroke="#2F303B" stroke-width="2"/>
+<line x1="1076.0" y1="1270.0" x2="1076.0" y2="1290.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1082.0" y="1284.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="1084.0" y="1270.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">0.5 m below the ceiling</text>
+<text x="1060.0" y="1314.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(8, −2.5) ground</text>
+<text x="720.0" y="1414.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Slope 1.5 / 4 is gentler than 1 in 2: the robot could</text>
+<text x="720.0" y="1430.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">rise 4 · 0.5 = 2 m there, so the point is ground.</text>
+<circle cx="740.0" cy="1190.0" r="6" fill="#201F24"/>
 <rect x="676" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="690.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">EmptyColumnGivesNothing</text>
 <text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">No points: no evidence and no ground</text>
-<text x="710" y="700" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">The rule in ColumnScanner::Scan:</text>
-<text x="710" y="728" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24"></text>
-<text x="710" y="756" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">lip ← start lip (edge of the dead zone)</text>
-<text x="710" y="784" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">for each point, nearest first:</text>
-<text x="742" y="812" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">evidence ← DropEvidenceFinder.Find(lip, point)</text>
-<text x="742" y="840" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">if evidence:  keep it, the lip stays</text>
-<text x="742" y="868" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else:  the point is ground, lip ← point</text>
+<text x="710" y="690" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">The rule in ColumnScanner::Scan:</text>
+<text x="710" y="716" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24"></text>
+<text x="710" y="742" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">lip ← start lip (edge of the dead zone)</text>
+<text x="710" y="768" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">for each point, nearest first:</text>
+<text x="742" y="794" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">if the lip is on an obstacle:</text>
+<text x="774" y="820" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">lip ← point, not tested (shadow)</text>
+<text x="742" y="846" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if Find(lip, point) gives evidence:</text>
+<text x="774" y="872" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">keep it, the lip stays</text>
+<text x="742" y="898" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if the point rises above the</text>
+<text x="742" y="924" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">climbable ceiling of the last ground:</text>
+<text x="774" y="950" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">obstacle, not ground; lip ← point</text>
+<text x="742" y="976" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else:</text>
+<text x="774" y="1002" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">ground; lip ← point</text>
 </svg>
