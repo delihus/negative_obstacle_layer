@@ -276,6 +276,20 @@ TEST(TestDropGrid, AForgottenCellStartsFromNothing)
   EXPECT_EQ(CellState::kNoDrop, grid.State(kInTheMiddleCell));
 }
 
+TEST(TestDropGrid, NewParamsKeepWhatTheGridKnows)
+{
+  // A slider lowers the threshold from 3 to 1: the cell seen once (score 2) becomes a drop
+  DropGrid grid = SimpleGrid();
+  grid.Fuse(kEvidenceAcrossThreeCells, kStandingStill);
+  DropGridParams lower_threshold = kSimpleGrid;
+  lower_threshold.drop_threshold = 1.0;
+
+  grid.SetParams(lower_threshold);
+
+  EXPECT_DOUBLE_EQ(2.0, *grid.Score(kInTheMiddleCell));
+  EXPECT_EQ(CellState::kDrop, grid.State(kInTheMiddleCell));
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

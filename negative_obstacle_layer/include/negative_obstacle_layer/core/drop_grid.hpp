@@ -96,9 +96,26 @@ public:
    */
   CellState State(const Eigen::Vector2d & position) const;
 
+  /**
+   * @return State of the cell with index (i, j), counted from the origin along x and y.
+   */
+  CellState StateAt(const Eigen::Array2i & index) const;
+
   bool IsDrop(const Eigen::Vector2d & position) const;
 
+  /**
+   * @brief Takes new score steps, limits and memory, e.g. from sliders. The cells keep what they
+   * know; the new values apply from the next point cloud.
+   */
+  void SetParams(const DropGridParams & params) { params_ = params; }
+
+  const DropGridParams & Params() const { return params_; }
   const Eigen::Vector2d & Origin() const { return origin_; }
+  Eigen::Array2i Size() const
+  {
+    return Eigen::Array2i(
+      static_cast<int>(score_grid_.rows()), static_cast<int>(score_grid_.cols()));
+  }
   double Resolution() const { return resolution_; }
   const Eigen::ArrayXXd & ScoreGrid() const { return score_grid_; }
   const Eigen::ArrayXX<bool> & KnownGrid() const { return known_grid_; }
@@ -136,7 +153,7 @@ private:
    */
   std::optional<Eigen::Array2i> CellIndex(const Eigen::Vector2d & position) const;
 
-  const DropGridParams params_;
+  DropGridParams params_;
   const double resolution_;
   Eigen::Vector2d origin_;
   Eigen::ArrayXXd score_grid_;

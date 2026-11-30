@@ -1,4 +1,28 @@
 negative_obstacle_layer:
+  pointcloud_topic:
+    type: string
+    default_value: "lidar/livox/points"
+    description: "Input point cloud topic, without points on the robot itself."
+    read_only: true
+
+  imu_topic:
+    type: string
+    default_value: "imu/data"
+    description: "Input IMU topic with orientation, used to align each point cloud with gravity."
+    read_only: true
+
+  footprint_frame:
+    type: string
+    default_value: "base_footprint"
+    description: "Frame on the ground under the robot. The dead zone around the robot lies on its plane."
+    read_only: true
+
+  expected_update_rate:
+    type: double
+    default_value: 0.2
+    description: "Maximum time in [s] between point clouds. Beyond it the layer reports itself as not current and the node publishes an empty grid."
+    validation: { bounds<>: [0.05, 2.0] }
+
   max_step_down:
     type: double
     default_value: 0.10
