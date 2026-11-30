@@ -15,6 +15,7 @@
 #ifndef NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_PARAMS_CONVERSION_HPP_
 #define NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_PARAMS_CONVERSION_HPP_
 
+#include "negative_obstacle_layer/core/drop_detector.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
 #include "negative_obstacle_layer/negative_obstacle_layer_parameters.hpp"
 
@@ -43,6 +44,13 @@ double ToColumnWidth(const Params & params);
  * @return Lower edge of the field of view [rad].
  */
 double ToLidarMinVerticalAngle(const Params & params);
+
+/**
+ * @brief Collects all settings of DropDetector.
+ * @param params Parameters read by the listener.
+ * @return Settings of DropDetector, angles in radians.
+ */
+DropDetectorParams ToDropDetectorParams(const Params & params);
 
 }  // namespace negative_obstacle_layer
 

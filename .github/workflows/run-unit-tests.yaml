@@ -24,12 +24,13 @@ jobs:
         with:
           required-ros-distributions: jazzy
 
+      - name: Install ROS base
+        run: sudo apt-get update && sudo apt-get install -y ros-jazzy-ros-base
+
       - name: Build and test
         uses: ros-tooling/action-ros-ci@v0.3
         with:
           target-ros2-distro: jazzy
-          # action-ros-ci clones the repository again by itself instead of using the checkout
-          # above, so a private repository needs a token
           import-token: ${{ secrets.GITHUB_TOKEN }}
           colcon-defaults: |
             {

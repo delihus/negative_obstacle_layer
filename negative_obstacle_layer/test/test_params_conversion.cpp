@@ -95,6 +95,16 @@ TEST_F(TestParamsConversion, LidarMinVerticalAngleReachesTheCoreInRadians)
     negative_obstacle_layer::ToLidarMinVerticalAngle(param_listener_->get_params()));
 }
 
+TEST_F(TestParamsConversion, DropDetectorGetsAllSettings)
+{
+  const negative_obstacle_layer::DropDetectorParams params =
+    negative_obstacle_layer::ToDropDetectorParams(param_listener_->get_params());
+
+  EXPECT_DOUBLE_EQ(kRangeNoise, params.evidence.range_noise);
+  EXPECT_DOUBLE_EQ(M_PI / 90.0, params.column_width);
+  EXPECT_DOUBLE_EQ(-M_PI / 4.0, params.lidar_min_vertical_angle);
+}
+
 TEST_F(TestParamsConversion, TunableParametersHaveSliderRanges)
 {
   // bounds<> of min_evidence_depth in the YAML; rqt_reconfigure draws a slider over this range
