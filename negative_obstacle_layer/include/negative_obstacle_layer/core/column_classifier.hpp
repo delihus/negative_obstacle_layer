@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_SCANNER_HPP_
-#define NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_SCANNER_HPP_
+#ifndef NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_CLASSIFIER_HPP_
+#define NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_CLASSIFIER_HPP_
 
 #include <vector>
 
@@ -24,16 +24,17 @@ namespace negative_obstacle_layer
 {
 
 /**
- * @brief Result of one column: drop evidence and the points that are ground.
+ * @brief Points of one column sorted into drop evidence and ground.
  */
-struct ColumnScan
+struct ClassifiedColumn
 {
   std::vector<DropEvidence> evidence;
   std::vector<ColumnPoint> ground;
 };
 
 /**
- * @brief Walks one azimuth column from the sensor outwards and tests each point against the lip.
+ * @brief Sorts the points of one azimuth column into ground and drop evidence, walking from the
+ * sensor outwards and testing each point against the lip.
  *
  * The lip starts at a point given by the caller, the edge of the lidar dead zone on the plane the
  * robot stands on, so a drop right in front of the robot is tested too. A point that gives no
@@ -45,16 +46,17 @@ struct ColumnScan
  * not ground. The next point lies in its shadow and is not tested: a ray that passed over the post
  * says nothing about a drop. That point is neither ground nor evidence, and it becomes the lip.
  */
-class ColumnScanner
+class ColumnClassifier
 {
 public:
-  explicit ColumnScanner(const DropEvidenceFinderParams & params);
+  explicit ColumnClassifier(const DropEvidenceFinderParams & params);
 
   /**
    * @param points Points of one column, sorted by growing distance from the sensor.
    * @param start_lip Lip before the first point.
    */
-  ColumnScan Scan(const std::vector<ColumnPoint> & points, const ColumnPoint & start_lip) const;
+  ClassifiedColumn Classify(
+    const std::vector<ColumnPoint> & points, const ColumnPoint & start_lip) const;
 
 private:
   bool RisesAboveClimbableTerrain(const ColumnPoint & last_ground, const ColumnPoint & point) const;
@@ -66,4 +68,4 @@ private:
 
 }  // namespace negative_obstacle_layer
 
-#endif  // NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_SCANNER_HPP_
+#endif  // NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_CLASSIFIER_HPP_

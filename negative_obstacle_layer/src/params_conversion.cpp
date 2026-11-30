@@ -16,6 +16,7 @@
 
 #include <cmath>
 
+#include "negative_obstacle_layer/core/drop_detector.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
 #include "negative_obstacle_layer/core/traversability_limits.hpp"
 #include "negative_obstacle_layer/negative_obstacle_layer_parameters.hpp"
@@ -36,6 +37,12 @@ double ToColumnWidth(const Params & params) { return params.column_width * M_PI 
 double ToLidarMinVerticalAngle(const Params & params)
 {
   return params.lidar_min_vertical_angle * M_PI / 180.0;
+}
+
+DropDetectorParams ToDropDetectorParams(const Params & params)
+{
+  return DropDetectorParams{
+    ToDropEvidenceFinderParams(params), ToColumnWidth(params), ToLidarMinVerticalAngle(params)};
 }
 
 }  // namespace negative_obstacle_layer

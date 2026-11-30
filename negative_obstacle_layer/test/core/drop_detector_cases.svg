@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1140" viewBox="0 0 1310 1140" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
+<rect width="1310" height="1140" fill="#FFFFFF"/>
+<text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">DropDetector on the simple robot (test_drop_detector.cpp, metres in the costmap frame)</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Robot base (red) at x = 10, y = 20 of the costmap, lidar (black) 4 m above it. Grey wedge: the column of 2° around 1°. Black dot: ground. Lilac: evidence.</text>
+<rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">FlatGroundIsGroundInTheCostmapFrame</text>
+<text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view. Points at 4, 5 and 6 m from the lidar on flat ground</text>
+<line x1="80.0" y1="470.0" x2="640.0" y2="470.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="80.0" y1="470.0" x2="80.0" y2="270.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="140.0" y1="470.0" x2="140.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="140.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="220.0" y1="470.0" x2="220.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="220.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<line x1="300.0" y1="470.0" x2="300.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="300.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
+<line x1="380.0" y1="470.0" x2="380.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="380.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">16</text>
+<line x1="460.0" y1="470.0" x2="460.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="460.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">18</text>
+<line x1="540.0" y1="470.0" x2="540.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="540.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">20</text>
+<line x1="620.0" y1="470.0" x2="620.0" y2="475.0" stroke="#969696" stroke-width="1.2"/>
+<text x="620.0" y="488.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">22</text>
+<line x1="80.0" y1="450.0" x2="75.0" y2="450.0" stroke="#969696" stroke-width="1.2"/>
+<text x="72.0" y="454.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">18</text>
+<line x1="80.0" y1="370.0" x2="75.0" y2="370.0" stroke="#969696" stroke-width="1.2"/>
+<text x="72.0" y="374.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">20</text>
+<line x1="80.0" y1="290.0" x2="75.0" y2="290.0" stroke="#969696" stroke-width="1.2"/>
+<text x="72.0" y="294.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">22</text>
+<text x="644.0" y="474.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">x [m]</text>
+<text x="80.0" y="262.0" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">y [m]</text>
+<polygon points="140.0,370.0 620.0,370.0 619.7,353.2" fill="#EFEFEF" stroke="#969696" stroke-width="1"/>
+<polygon points="112.0,390.0 168.0,390.0 168.0,350.0 112.0,350.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<circle cx="140.0" cy="370.0" r="5" fill="#D0112B"/>
+<circle cx="140.0" cy="370.0" r="6" fill="#201F24"/>
+<circle cx="300.0" cy="367.2" r="6" fill="#201F24"/>
+<circle cx="340.0" cy="366.5" r="6" fill="#201F24"/>
+<circle cx="380.0" cy="365.8" r="6" fill="#201F24"/>
+<text x="296.0" y="393.2" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(14, 20.07)</text>
+<text x="384.0" y="391.8" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">(16, 20.10)</text>
+<circle cx="260.0" cy="367.9" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="260.0" y="353.9" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">start lip at 3 m</text>
+<text x="60.0" y="510.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ground at base + 4, 5, 6 m along the column middle at 1°; no evidence.</text>
+<rect x="676" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">DitchGivesEvidenceFromTheDescentToTheHit</text>
+<text x="690.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ground at 4 and 5 m, ditch bottom at 10 and 11 m, ground at 12 m</text>
+<text x="900.0" y="141.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="bold" font-style="normal">top view</text>
+<line x1="750.0" y1="205.0" x2="1110.0" y2="205.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="750.0" y1="205.0" x2="750.0" y2="145.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="750.0" y1="205.0" x2="750.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="750.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="810.0" y1="205.0" x2="810.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="810.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<line x1="870.0" y1="205.0" x2="870.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="870.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
+<line x1="930.0" y1="205.0" x2="930.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="930.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">16</text>
+<line x1="990.0" y1="205.0" x2="990.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="990.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">18</text>
+<line x1="1050.0" y1="205.0" x2="1050.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="1050.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">20</text>
+<line x1="1110.0" y1="205.0" x2="1110.0" y2="210.0" stroke="#969696" stroke-width="1.2"/>
+<text x="1110.0" y="223.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">22</text>
+<line x1="750.0" y1="175.0" x2="745.0" y2="175.0" stroke="#969696" stroke-width="1.2"/>
+<text x="742.0" y="179.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">20</text>
+<text x="1114.0" y="209.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">x [m]</text>
+<text x="750.0" y="137.0" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">y [m]</text>
+<polygon points="750.0,175.0 1125.0,175.0 1124.8,161.9" fill="#EFEFEF" stroke="#969696" stroke-width="1"/>
+<polygon points="729.0,190.0 771.0,190.0 771.0,160.0 729.0,160.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<circle cx="750.0" cy="175.0" r="5" fill="#D0112B"/>
+<circle cx="750.0" cy="175.0" r="6" fill="#201F24"/>
+<line x1="937.5" y1="182.2" x2="1050.0" y2="180.3" stroke="#718CFD" stroke-width="5"/>
+<line x1="956.2" y1="160.9" x2="1079.9" y2="158.7" stroke="#718CFD" stroke-width="5"/>
+<circle cx="870.0" cy="172.9" r="5" fill="#201F24"/>
+<circle cx="900.0" cy="172.4" r="5" fill="#201F24"/>
+<circle cx="1109.9" cy="168.7" r="5" fill="#201F24"/>
+<circle cx="1050.0" cy="169.8" r="5" fill="#D0112B"/>
+<circle cx="1079.9" cy="169.2" r="5" fill="#D0112B"/>
+<text x="900.0" y="261.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="bold" font-style="normal">side view of the column</text>
+<polygon points="735.0,385.0 900.0,385.0 900.0,505.0 1089.0,505.0 1104.0,385.0 1125.0,385.0 1125.0,517.0 735.0,517.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="735.0,385.0 900.0,385.0 900.0,505.0 1089.0,505.0 1104.0,385.0 1125.0,385.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<polyline points="900.0,385.0 900.0,415.0 960.0,415.0 1122.0,496.0" fill="none" stroke="#D0112B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="1118.0" y="445.0" font-size="11" fill="#D0112B" text-anchor="end" font-weight="normal" font-style="normal">passability floor</text>
+<line x1="750.0" y1="265.0" x2="1050.0" y2="505.0" stroke="#718CFD" stroke-width="1.5"/>
+<line x1="937.5" y1="415.0" x2="1050.0" y2="505.0" stroke="#718CFD" stroke-width="5"/>
+<line x1="750.0" y1="265.0" x2="1080.0" y2="505.0" stroke="#718CFD" stroke-width="1.5"/>
+<line x1="956.2" y1="415.0" x2="1080.0" y2="505.0" stroke="#718CFD" stroke-width="5"/>
+<circle cx="870.0" cy="385.0" r="5" fill="#201F24"/>
+<circle cx="900.0" cy="385.0" r="5" fill="#201F24"/>
+<circle cx="1110.0" cy="385.0" r="5" fill="#201F24"/>
+<circle cx="1050.0" cy="505.0" r="5" fill="#D0112B"/>
+<circle cx="1080.0" cy="505.0" r="5" fill="#D0112B"/>
+<circle cx="750.0" cy="265.0" r="6" fill="#201F24"/>
+<text x="758.0" y="259.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">lidar</text>
+<line x1="750.0" y1="517.0" x2="750.0" y2="265.0" stroke="#969696" stroke-width="1"/>
+<text x="744.0" y="269.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">z 0</text>
+<text x="744.0" y="389.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">z −4</text>
+<text x="744.0" y="509.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">z −8</text>
+<line x1="937.5" y1="205.0" x2="937.5" y2="415.0" stroke="#969696" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="956.2" y1="205.0" x2="956.2" y2="415.0" stroke="#969696" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="1050.0" y1="205.0" x2="1050.0" y2="505.0" stroke="#969696" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="1080.0" y1="205.0" x2="1080.0" y2="505.0" stroke="#969696" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="933.5" y="407.0" font-size="11" fill="#718CFD" text-anchor="end" font-weight="normal" font-style="normal">6.25</text>
+<text x="960.2" y="407.0" font-size="11" fill="#718CFD" text-anchor="start" font-weight="normal" font-style="normal">6.875</text>
+<text x="700.0" y="540.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Each ray to the ditch bottom goes below the floor at 6.25 or 6.875 m:</text>
+<text x="700.0" y="558.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">evidence from there to its hit. Top view: the two segments drawn apart.</text>
+<rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">HeadingTurnsTheDetection… and LidarAheadOfTheBaseMoves…</text>
+<text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view. Left: robot facing the y axis. Right: lidar 1 m ahead of the base</text>
+<line x1="100.0" y1="1050.0" x2="580.0" y2="1050.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="100.0" y1="1050.0" x2="100.0" y2="810.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="100.0" y1="1050.0" x2="100.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="100.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<line x1="180.0" y1="1050.0" x2="180.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="180.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="260.0" y1="1050.0" x2="260.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="260.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<line x1="340.0" y1="1050.0" x2="340.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="340.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
+<line x1="420.0" y1="1050.0" x2="420.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="420.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">16</text>
+<line x1="500.0" y1="1050.0" x2="500.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="500.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">18</text>
+<line x1="580.0" y1="1050.0" x2="580.0" y2="1055.0" stroke="#969696" stroke-width="1.2"/>
+<text x="580.0" y="1068.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">20</text>
+<line x1="100.0" y1="1010.0" x2="95.0" y2="1010.0" stroke="#969696" stroke-width="1.2"/>
+<text x="92.0" y="1014.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">20</text>
+<line x1="100.0" y1="930.0" x2="95.0" y2="930.0" stroke="#969696" stroke-width="1.2"/>
+<text x="92.0" y="934.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">22</text>
+<line x1="100.0" y1="850.0" x2="95.0" y2="850.0" stroke="#969696" stroke-width="1.2"/>
+<text x="92.0" y="854.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">24</text>
+<text x="584.0" y="1054.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">x [m]</text>
+<text x="100.0" y="802.0" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">y [m]</text>
+<polygon points="180.0,1010.0 180.0,790.0 172.3,790.1" fill="#EFEFEF" stroke="#969696" stroke-width="1"/>
+<polygon points="200.0,1038.0 200.0,982.0 160.0,982.0 160.0,1038.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<circle cx="180.0" cy="1010.0" r="5" fill="#D0112B"/>
+<circle cx="180.0" cy="1010.0" r="6" fill="#201F24"/>
+<circle cx="177.2" cy="850.0" r="6" fill="#201F24"/>
+<text x="187.2" y="854.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">(9.93, 24.00)</text>
+<polygon points="400.0,1010.0 580.0,1010.0 579.9,1003.7" fill="#EFEFEF" stroke="#969696" stroke-width="1"/>
+<polygon points="332.0,1030.0 388.0,1030.0 388.0,990.0 332.0,990.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<circle cx="360.0" cy="1010.0" r="5" fill="#D0112B"/>
+<circle cx="400.0" cy="1010.0" r="6" fill="#201F24"/>
+<circle cx="560.0" cy="1007.2" r="6" fill="#201F24"/>
+<text x="560.0" y="993.2" font-size="12" fill="#201F24" text-anchor="end" font-weight="normal" font-style="normal">base + (1, 0) + 4 m</text>
+<text x="360.0" y="1040.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">second robot, base at x = 14.5</text>
+<rect x="676" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">PointsOutsideTheCostmapAreIgnored</text>
+<text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view. Costmap of 10 × 10 m around the robot; points at 4 and 6 m</text>
+<rect x="800.0" y="690.0" width="340.0" height="340.0" fill="none" stroke="#D0112B" stroke-width="2.5"/>
+<line x1="766.0" y1="1064.0" x2="1208.0" y2="1064.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="766.0" y1="1064.0" x2="766.0" y2="656.0" stroke="#969696" stroke-width="1.2"/>
+<line x1="800.0" y1="1064.0" x2="800.0" y2="1069.0" stroke="#969696" stroke-width="1.2"/>
+<text x="800.0" y="1082.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">5</text>
+<line x1="970.0" y1="1064.0" x2="970.0" y2="1069.0" stroke="#969696" stroke-width="1.2"/>
+<text x="970.0" y="1082.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<line x1="1140.0" y1="1064.0" x2="1140.0" y2="1069.0" stroke="#969696" stroke-width="1.2"/>
+<text x="1140.0" y="1082.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">15</text>
+<line x1="766.0" y1="1030.0" x2="761.0" y2="1030.0" stroke="#969696" stroke-width="1.2"/>
+<text x="758.0" y="1034.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">15</text>
+<line x1="766.0" y1="860.0" x2="761.0" y2="860.0" stroke="#969696" stroke-width="1.2"/>
+<text x="758.0" y="864.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">20</text>
+<line x1="766.0" y1="690.0" x2="761.0" y2="690.0" stroke="#969696" stroke-width="1.2"/>
+<text x="758.0" y="694.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">25</text>
+<text x="1212.0" y="1068.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">x [m]</text>
+<text x="766.0" y="648.0" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">y [m]</text>
+<polygon points="970.0,860.0 1225.0,860.0 1224.8,851.1" fill="#EFEFEF" stroke="#969696" stroke-width="1"/>
+<polygon points="946.2,877.0 993.8,877.0 993.8,843.0 946.2,843.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<circle cx="970.0" cy="860.0" r="5" fill="#D0112B"/>
+<circle cx="970.0" cy="860.0" r="6" fill="#201F24"/>
+<circle cx="1106.0" cy="857.6" r="6" fill="#201F24"/>
+<circle cx="1174.0" cy="856.4" r="6" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
+<text x="1174.0" y="842.4" font-size="12" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6 m: dropped</text>
+<text x="1106.0" y="879.6" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">4 m: ground</text>
+<text x="1136.0" y="682.0" font-size="12" fill="#D0112B" text-anchor="end" font-weight="normal" font-style="normal">costmap edge x = 15</text>
+</svg>

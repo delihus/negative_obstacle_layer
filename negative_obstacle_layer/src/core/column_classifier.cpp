@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "negative_obstacle_layer/core/column_scanner.hpp"
+#include "negative_obstacle_layer/core/column_classifier.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -25,17 +25,17 @@
 namespace negative_obstacle_layer
 {
 
-ColumnScanner::ColumnScanner(const DropEvidenceFinderParams & params)
+ColumnClassifier::ColumnClassifier(const DropEvidenceFinderParams & params)
 : finder_(params),
   max_step_up_(params.limits.max_step_down),
   max_slope_tan_(std::tan(params.limits.max_slope))
 {
 }
 
-ColumnScan ColumnScanner::Scan(
+ClassifiedColumn ColumnClassifier::Classify(
   const std::vector<ColumnPoint> & points, const ColumnPoint & start_lip) const
 {
-  ColumnScan scan;
+  ClassifiedColumn classified;
   ColumnPoint lip = start_lip;
   ColumnPoint last_ground = start_lip;
   bool lip_on_obstacle = false;
@@ -48,20 +48,20 @@ ColumnScan ColumnScanner::Scan(
 
     const std::optional<DropEvidence> evidence = finder_.Find(lip, point);
     if (evidence) {
-      scan.evidence.push_back(*evidence);
+      classified.evidence.push_back(*evidence);
     } else if (RisesAboveClimbableTerrain(last_ground, point)) {
       lip = point;
       lip_on_obstacle = true;
     } else {
-      scan.ground.push_back(point);
+      classified.ground.push_back(point);
       last_ground = point;
       lip = point;
     }
   }
-  return scan;
+  return classified;
 }
 
-bool ColumnScanner::RisesAboveClimbableTerrain(
+bool ColumnClassifier::RisesAboveClimbableTerrain(
   const ColumnPoint & last_ground, const ColumnPoint & point) const
 {
   // Mirror of the passability floor: a step up, then a slope up, both at the robot's limits

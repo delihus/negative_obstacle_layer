@@ -15,10 +15,11 @@ endforeach()
 add_library(
   ${PROJECT_NAME}_core SHARED
   src/core/column_point.cpp
-  src/core/column_scanner.cpp
+  src/core/column_classifier.cpp
   src/core/column_splitter.cpp
   src/core/dead_zone.cpp
   src/core/drop_evidence_finder.cpp
+  src/core/drop_detector.cpp
   src/core/gravity_aligner.cpp
   src/core/passability_floor.cpp)
 target_compile_features(${PROJECT_NAME}_core PUBLIC cxx_std_17)
@@ -73,15 +74,21 @@ if(BUILD_TESTING)
                         ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_column_splitter PRIVATE test)
 
-  ament_add_gtest(${PROJECT_NAME}_test_column_scanner
-                  test/core/test_column_scanner.cpp)
-  target_link_libraries(${PROJECT_NAME}_test_column_scanner
+  ament_add_gtest(${PROJECT_NAME}_test_column_classifier
+                  test/core/test_column_classifier.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_column_classifier
                         ${PROJECT_NAME}_core)
-  target_include_directories(${PROJECT_NAME}_test_column_scanner PRIVATE test)
+  target_include_directories(${PROJECT_NAME}_test_column_classifier
+                             PRIVATE test)
 
   ament_add_gtest(${PROJECT_NAME}_test_dead_zone test/core/test_dead_zone.cpp)
   target_link_libraries(${PROJECT_NAME}_test_dead_zone ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_dead_zone PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_drop_detector
+                  test/core/test_drop_detector.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_drop_detector ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_drop_detector PRIVATE test)
 
   ament_add_gtest(${PROJECT_NAME}_test_gravity_aligner
                   test/core/test_gravity_aligner.cpp)
