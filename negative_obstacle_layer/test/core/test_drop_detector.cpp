@@ -29,7 +29,10 @@
 using negative_obstacle_layer::DropDetection;
 using negative_obstacle_layer::DropDetector;
 using negative_obstacle_layer::DropDetectorParams;
+using negative_obstacle_layer::EvidenceSegment;
 using negative_obstacle_layer::GravityAligner;
+
+// The cases below are drawn in drop_detector_cases.svg next to this file.
 
 // The simple robot standing level at (10, 20) in the costmap frame. Its base is on the ground and
 // the lidar 4 m above it. The steepest ray goes 4 m down over 3 m, so every start lip is (3, -4).
@@ -38,10 +41,13 @@ const Eigen::Vector3d kFootprintOnTheBase = Eigen::Vector3d::Zero();
 const Eigen::AlignedBox2d kLargeCostmap(kBase.array() - 15.0, kBase.array() + 15.0);
 const double kSteepestRay = -std::atan2(4.0, 3.0);
 
-// Columns of 2 deg; one of them has its middle line at 1 deg, so positions on it are exact
+// Columns of 2 deg around the robot, starting at -180 deg. The middle lines are at odd degrees,
+// so points put on them come out at exact positions.
 const double kColumnWidth = 2.0 * M_PI / 180.0;
-const double kColumnMiddle = 1.0 * M_PI / 180.0;
-const Eigen::Vector2d kAlongTheColumn(std::cos(kColumnMiddle), std::sin(kColumnMiddle));
+const double kAhead = 1.0 * M_PI / 180.0;
+const double kLeft = 91.0 * M_PI / 180.0;
+const double kBehind = 179.0 * M_PI / 180.0;
+const double kRight = -89.0 * M_PI / 180.0;
 
 constexpr double kNorthOfCostmap = 0.0;
 
@@ -59,10 +65,74 @@ GravityAligner LevelRobot(
   return GravityAligner(mount, Eigen::Quaterniond::Identity(), heading);
 }
 
-// A point of the lidar frame on the middle line of the column at 1 deg
-Eigen::Vector3d OnTheColumn(const double rho, const double z)
+Eigen::Vector2d Direction(const double azimuth)
 {
-  return Eigen::Vector3d(rho * kAlongTheColumn.x(), rho * kAlongTheColumn.y(), z);
+  return Eigen::Vector2d(std::cos(azimuth), std::sin(azimuth));
+}
+
+// A point of the lidar frame on the middle line of a column
+Eigen::Vector3d OnTheColumn(const double azimuth, const double rho, const double z)
+{
+  const Eigen::Vector2d horizontal = rho * Direction(azimuth);
+  return Eigen::Vector3d(horizontal.x(), horizontal.y(), z);
+}
+
+// Where a point at rho on the middle line of a column lands in the costmap
+Eigen::Vector2d InTheCostmap(const double azimuth, const double rho)
+{
+  return kBase + rho * Direction(azimuth);
+}
+
+bool InColumn(const Eigen::Vector2d & position, const double azimuth)
+{
+  const Eigen::Vector2d offset = position - kBase;
+  const double angle = std::atan2(offset.y(), offset.x());
+  return std::abs(std::remainder(angle - azimuth, 2.0 * M_PI)) < kColumnWidth / 2.0;
+}
+
+std::vector<Eigen::Vector2d> GroundInColumn(const DropDetection & detection, const double azimuth)
+{
+  std::vector<Eigen::Vector2d> ground;
+  for (const Eigen::Vector2d & position : detection.ground) {
+    if (InColumn(position, azimuth)) {
+      ground.push_back(position);
+    }
+  }
+  return ground;
+}
+
+std::vector<EvidenceSegment> EvidenceInColumn(const DropDetection & detection, const double azimuth)
+{
+  std::vector<EvidenceSegment> evidence;
+  for (const EvidenceSegment & segment : detection.evidence) {
+    if (InColumn(segment.to, azimuth)) {
+      evidence.push_back(segment);
+    }
+  }
+  return evidence;
+}
+
+// One frame with different terrain in four columns around the robot, the cases of
+// TestColumnClassifier side by side:
+//   ahead:  ditch, ground at 4 and 5 m, bottom seen at 10 and 11 m, ground again at 12 m,
+//   left:   flat ground at 4, 5 and 6 m,
+//   behind: the first point is already 4 m down, at 6 m,
+//   right:  a post 2 m tall at 4 m, ground behind it at 8 and 9 m.
+std::vector<Eigen::Vector3d> FourColumnsAroundTheRobot()
+{
+  return {OnTheColumn(kAhead, 4.0, -4.0),  OnTheColumn(kAhead, 5.0, -4.0),
+          OnTheColumn(kAhead, 10.0, -8.0), OnTheColumn(kAhead, 11.0, -8.0),
+          OnTheColumn(kAhead, 12.0, -4.0), OnTheColumn(kLeft, 4.0, -4.0),
+          OnTheColumn(kLeft, 5.0, -4.0),   OnTheColumn(kLeft, 6.0, -4.0),
+          OnTheColumn(kBehind, 6.0, -8.0), OnTheColumn(kRight, 4.0, -4.0),
+          OnTheColumn(kRight, 4.0, -2.0),  OnTheColumn(kRight, 8.0, -4.0),
+          OnTheColumn(kRight, 9.0, -4.0)};
+}
+
+DropDetection DetectAroundTheRobot()
+{
+  return SimpleDropDetector().Detect(
+    FourColumnsAroundTheRobot(), LevelRobot(), kFootprintOnTheBase, kBase, kLargeCostmap);
 }
 
 void ExpectNear(const Eigen::Vector2d & expected, const Eigen::Vector2d & actual)
@@ -71,55 +141,77 @@ void ExpectNear(const Eigen::Vector2d & expected, const Eigen::Vector2d & actual
   EXPECT_NEAR(expected.y(), actual.y(), kRoundingTolerance);
 }
 
-TEST(TestDropDetector, FlatGroundIsGroundInTheCostmapFrame)
+TEST(TestDropDetector, DitchAheadGivesEvidenceFromTheDescentToTheHit)
 {
-  const std::vector<Eigen::Vector3d> points = {
-    OnTheColumn(4.0, -kSensorHeight), OnTheColumn(5.0, -kSensorHeight),
-    OnTheColumn(6.0, -kSensorHeight)};
+  // The rays to the ditch bottom cross the step below the lip at 6.25 and 6.875 m
+  const DropDetection detection = DetectAroundTheRobot();
 
-  const DropDetection detection = SimpleDropDetector().Detect(
-    points, LevelRobot(), kFootprintOnTheBase, kBase, kLargeCostmap);
+  const std::vector<EvidenceSegment> evidence = EvidenceInColumn(detection, kAhead);
+  ASSERT_EQ(2u, evidence.size());
+  ExpectNear(InTheCostmap(kAhead, 6.25), evidence[0].from);
+  ExpectNear(InTheCostmap(kAhead, 10.0), evidence[0].to);
+  ExpectNear(InTheCostmap(kAhead, 6.875), evidence[1].from);
+  ExpectNear(InTheCostmap(kAhead, 11.0), evidence[1].to);
+  EXPECT_EQ(3u, GroundInColumn(detection, kAhead).size());
+}
 
-  EXPECT_TRUE(detection.evidence.empty());
-  ASSERT_EQ(3u, detection.ground.size());
+TEST(TestDropDetector, FlatGroundOnTheLeftIsGround)
+{
+  const DropDetection detection = DetectAroundTheRobot();
+
+  EXPECT_TRUE(EvidenceInColumn(detection, kLeft).empty());
+  const std::vector<Eigen::Vector2d> ground = GroundInColumn(detection, kLeft);
+  ASSERT_EQ(3u, ground.size());
   for (std::size_t i = 0; i < 3; ++i) {
-    ExpectNear(kBase + (4.0 + i) * kAlongTheColumn, detection.ground[i]);
+    ExpectNear(InTheCostmap(kLeft, 4.0 + i), ground[i]);
   }
 }
 
-TEST(TestDropDetector, DitchGivesEvidenceFromTheDescentToTheHit)
+TEST(TestDropDetector, DropBehindRightAfterTheDeadZoneGivesEvidence)
 {
-  // The ditch of TestColumnClassifier: ground at 4 and 5 m, bottom seen at 10 and 11 m, ground at
-  // 12 m. The rays cross the step below the lip at 6.25 and 6.875 m.
-  const std::vector<Eigen::Vector3d> points = {
-    OnTheColumn(4.0, -4.0), OnTheColumn(5.0, -4.0), OnTheColumn(10.0, -8.0),
-    OnTheColumn(11.0, -8.0), OnTheColumn(12.0, -4.0)};
+  // Tested against the start lip at 3 m: the ray to (6, -8) crosses the step at 3.75 m
+  const DropDetection detection = DetectAroundTheRobot();
 
-  const DropDetection detection = SimpleDropDetector().Detect(
-    points, LevelRobot(), kFootprintOnTheBase, kBase, kLargeCostmap);
+  const std::vector<EvidenceSegment> evidence = EvidenceInColumn(detection, kBehind);
+  ASSERT_EQ(1u, evidence.size());
+  ExpectNear(InTheCostmap(kBehind, 3.75), evidence[0].from);
+  ExpectNear(InTheCostmap(kBehind, 6.0), evidence[0].to);
+  EXPECT_TRUE(GroundInColumn(detection, kBehind).empty());
+}
 
-  ASSERT_EQ(2u, detection.evidence.size());
-  ExpectNear(kBase + 6.25 * kAlongTheColumn, detection.evidence[0].from);
-  ExpectNear(kBase + 10.0 * kAlongTheColumn, detection.evidence[0].to);
-  ExpectNear(kBase + 6.875 * kAlongTheColumn, detection.evidence[1].from);
-  ExpectNear(kBase + 11.0 * kAlongTheColumn, detection.evidence[1].to);
-  EXPECT_EQ(3u, detection.ground.size());
+TEST(TestDropDetector, GroundBehindAPostOnTheRightIsNotEvidence)
+{
+  // The top of the post is an obstacle and the point at 8 m lies in its shadow
+  const DropDetection detection = DetectAroundTheRobot();
+
+  EXPECT_TRUE(EvidenceInColumn(detection, kRight).empty());
+  const std::vector<Eigen::Vector2d> ground = GroundInColumn(detection, kRight);
+  ASSERT_EQ(2u, ground.size());
+  ExpectNear(InTheCostmap(kRight, 4.0), ground[0]);
+  ExpectNear(InTheCostmap(kRight, 9.0), ground[1]);
+}
+
+TEST(TestDropDetector, EmptyColumnsGiveNothing)
+{
+  // 3 evidence segments and 3 + 3 + 2 ground points: all from the four columns above
+  const DropDetection detection = DetectAroundTheRobot();
+
+  EXPECT_EQ(3u, detection.evidence.size());
+  EXPECT_EQ(8u, detection.ground.size());
 }
 
 TEST(TestDropDetector, HeadingTurnsTheDetectionIntoTheCostmapAxes)
 {
   // The robot faces the y axis of the costmap, so the column at 1 deg of the lidar is at 91 deg
   const double west_of_costmap = M_PI / 2.0;
-  const Eigen::Vector2d at_91_deg(
-    std::cos(west_of_costmap + kColumnMiddle), std::sin(west_of_costmap + kColumnMiddle));
 
   const DropDetection detection = SimpleDropDetector().Detect(
-    {OnTheColumn(4.0, -kSensorHeight)},
+    {OnTheColumn(kAhead, 4.0, -kSensorHeight)},
     LevelRobot(Eigen::Vector3d(0.0, 0.0, kSensorHeight), west_of_costmap), kFootprintOnTheBase,
     kBase, kLargeCostmap);
 
   ASSERT_EQ(1u, detection.ground.size());
-  ExpectNear(kBase + 4.0 * at_91_deg, detection.ground[0]);
+  ExpectNear(InTheCostmap(kLeft, 4.0), detection.ground[0]);
 }
 
 TEST(TestDropDetector, LidarAheadOfTheBaseMovesTheDetection)
@@ -127,11 +219,11 @@ TEST(TestDropDetector, LidarAheadOfTheBaseMovesTheDetection)
   const Eigen::Vector3d lidar_1_m_ahead(1.0, 0.0, kSensorHeight);
 
   const DropDetection detection = SimpleDropDetector().Detect(
-    {OnTheColumn(4.0, -kSensorHeight)}, LevelRobot(lidar_1_m_ahead), kFootprintOnTheBase, kBase,
-    kLargeCostmap);
+    {OnTheColumn(kAhead, 4.0, -kSensorHeight)}, LevelRobot(lidar_1_m_ahead), kFootprintOnTheBase,
+    kBase, kLargeCostmap);
 
   ASSERT_EQ(1u, detection.ground.size());
-  ExpectNear(kBase + Eigen::Vector2d(1.0, 0.0) + 4.0 * kAlongTheColumn, detection.ground[0]);
+  ExpectNear(Eigen::Vector2d(1.0, 0.0) + InTheCostmap(kAhead, 4.0), detection.ground[0]);
 }
 
 TEST(TestDropDetector, PointsOutsideTheCostmapAreIgnored)
@@ -139,13 +231,13 @@ TEST(TestDropDetector, PointsOutsideTheCostmapAreIgnored)
   // A costmap of 10 x 10 m around the robot: the point at 6 m is beyond its edge
   const Eigen::AlignedBox2d small_costmap(kBase.array() - 5.0, kBase.array() + 5.0);
   const std::vector<Eigen::Vector3d> points = {
-    OnTheColumn(4.0, -kSensorHeight), OnTheColumn(6.0, -kSensorHeight)};
+    OnTheColumn(kAhead, 4.0, -kSensorHeight), OnTheColumn(kAhead, 6.0, -kSensorHeight)};
 
   const DropDetection detection = SimpleDropDetector().Detect(
     points, LevelRobot(), kFootprintOnTheBase, kBase, small_costmap);
 
   ASSERT_EQ(1u, detection.ground.size());
-  ExpectNear(kBase + 4.0 * kAlongTheColumn, detection.ground[0]);
+  ExpectNear(InTheCostmap(kAhead, 4.0), detection.ground[0]);
 }
 
 int main(int argc, char ** argv)
