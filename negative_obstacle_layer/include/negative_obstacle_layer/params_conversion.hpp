@@ -17,6 +17,7 @@
 
 #include "negative_obstacle_layer/core/drop_detector.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
+#include "negative_obstacle_layer/core/drop_grid.hpp"
 #include "negative_obstacle_layer/negative_obstacle_layer_parameters.hpp"
 
 namespace negative_obstacle_layer
@@ -51,6 +52,13 @@ double ToLidarMinVerticalAngle(const Params & params);
  * @return Settings of DropDetector, angles in radians.
  */
 DropDetectorParams ToDropDetectorParams(const Params & params);
+
+/**
+ * @brief Reads the drop score steps and limits for DropGrid.
+ * @param params Parameters read by the listener.
+ * @return Settings of DropGrid.
+ */
+DropGridParams ToDropGridParams(const Params & params);
 
 }  // namespace negative_obstacle_layer
 

@@ -20,6 +20,7 @@ add_library(
   src/core/dead_zone.cpp
   src/core/drop_evidence_finder.cpp
   src/core/drop_detector.cpp
+  src/core/drop_grid.cpp
   src/core/gravity_aligner.cpp
   src/core/passability_floor.cpp)
 target_compile_features(${PROJECT_NAME}_core PUBLIC cxx_std_17)
@@ -89,6 +90,10 @@ if(BUILD_TESTING)
                   test/core/test_drop_detector.cpp)
   target_link_libraries(${PROJECT_NAME}_test_drop_detector ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_drop_detector PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_drop_grid test/core/test_drop_grid.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_drop_grid ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_drop_grid PRIVATE test)
 
   ament_add_gtest(${PROJECT_NAME}_test_gravity_aligner
                   test/core/test_gravity_aligner.cpp)

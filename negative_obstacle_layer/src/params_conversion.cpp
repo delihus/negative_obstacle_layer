@@ -18,6 +18,7 @@
 
 #include "negative_obstacle_layer/core/drop_detector.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
+#include "negative_obstacle_layer/core/drop_grid.hpp"
 #include "negative_obstacle_layer/core/traversability_limits.hpp"
 #include "negative_obstacle_layer/negative_obstacle_layer_parameters.hpp"
 
@@ -43,6 +44,13 @@ DropDetectorParams ToDropDetectorParams(const Params & params)
 {
   return DropDetectorParams{
     ToDropEvidenceFinderParams(params), ToColumnWidth(params), ToLidarMinVerticalAngle(params)};
+}
+
+DropGridParams ToDropGridParams(const Params & params)
+{
+  return DropGridParams{
+    params.drop_score_evidence, params.drop_score_ground, params.drop_score_threshold,
+    params.drop_score_max, params.drop_score_min};
 }
 
 }  // namespace negative_obstacle_layer
