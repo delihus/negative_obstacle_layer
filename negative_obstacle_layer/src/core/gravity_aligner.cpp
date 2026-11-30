@@ -37,14 +37,26 @@ Eigen::Matrix3d WithoutHeading(const Eigen::Matrix3d & rotation)
   return FromHeading(-heading) * rotation;
 }
 
+// From the robot base frame to the levelled frame: the tilt from the IMU, then the heading
+Eigen::Matrix3d Levelling(const Eigen::Quaterniond & base_in_gravity, const double base_heading)
+{
+  return FromHeading(base_heading) *
+         WithoutHeading(base_in_gravity.normalized().toRotationMatrix());
+}
+
 }  // namespace
 
 GravityAligner::GravityAligner(
-  const Eigen::Quaterniond & sensor_in_base, const Eigen::Quaterniond & base_in_gravity,
+  const Eigen::Isometry3d & sensor_in_base, const Eigen::Quaterniond & base_in_gravity,
   const double base_heading)
-: rotation_(
-    FromHeading(base_heading) * WithoutHeading(base_in_gravity.normalized().toRotationMatrix()) *
-    sensor_in_base.normalized().toRotationMatrix())
+: GravityAligner(Levelling(base_in_gravity, base_heading), sensor_in_base)
+{
+}
+
+GravityAligner::GravityAligner(
+  const Eigen::Matrix3d & levelling, const Eigen::Isometry3d & sensor_in_base)
+: rotation_(levelling * sensor_in_base.linear()),
+  sensor_position_(levelling * sensor_in_base.translation())
 {
 }
 
