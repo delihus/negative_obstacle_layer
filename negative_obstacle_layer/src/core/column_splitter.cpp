@@ -19,10 +19,11 @@
 #include <cstddef>
 #include <vector>
 
+#include <Eigen/Core>
+#include <Eigen/Geometry>
+
 #include "negative_obstacle_layer/core/azimuth_column.hpp"
-#include "negative_obstacle_layer/core/cloud_point.hpp"
 #include "negative_obstacle_layer/core/column_point.hpp"
-#include "negative_obstacle_layer/core/crop_window.hpp"
 
 namespace negative_obstacle_layer
 {
@@ -46,20 +47,20 @@ ColumnSplitter::ColumnSplitter(double column_width)
 }
 
 std::vector<AzimuthColumn> ColumnSplitter::Split(
-  const std::vector<CloudPoint> & points, const CropWindow & window) const
+  const std::vector<Eigen::Vector3d> & points, const Eigen::AlignedBox2d & window) const
 {
   std::vector<AzimuthColumn> columns(column_count_);
   for (std::size_t i = 0; i < column_count_; ++i) {
     columns[i].azimuth = -M_PI + (i + 0.5) * column_width_;
   }
 
-  for (const CloudPoint & point : points) {
-    if (!window.Contains(point) || !std::isfinite(point.z)) {
+  for (const Eigen::Vector3d & point : points) {
+    if (!window.contains(point.head<2>()) || !std::isfinite(point.z())) {
       continue;
     }
-    const double azimuth = std::atan2(point.y, point.x);
-    const double rho = std::hypot(point.x, point.y);
-    columns[ColumnIndex(azimuth)].points.push_back(ColumnPoint{rho, point.z});
+    const double azimuth = std::atan2(point.y(), point.x());
+    const double rho = std::hypot(point.x(), point.y());
+    columns[ColumnIndex(azimuth)].points.push_back(ColumnPoint{rho, point.z()});
   }
 
   for (AzimuthColumn & column : columns) {

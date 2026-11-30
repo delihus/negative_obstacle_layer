@@ -16,12 +16,13 @@
 #include <cstddef>
 #include <vector>
 
+#include <Eigen/Core>
+#include <Eigen/Geometry>
+
 #include "gtest/gtest.h"
 
 #include "negative_obstacle_layer/core/azimuth_column.hpp"
-#include "negative_obstacle_layer/core/cloud_point.hpp"
 #include "negative_obstacle_layer/core/column_splitter.hpp"
-#include "negative_obstacle_layer/core/crop_window.hpp"
 #include "utils/simple_robot.hpp"
 
 // The cases below are drawn from above in column_cases.svg next to this file.
@@ -33,7 +34,7 @@ constexpr double kQuarterTurn = M_PI / 2.0;
 constexpr std::size_t kQuarterCount = 4;
 
 // A local costmap of 10 x 10 m with the sensor in the middle
-constexpr negative_obstacle_layer::CropWindow kWindow{-5.0, 5.0, -5.0, 5.0};
+const Eigen::AlignedBox2d kWindow(Eigen::Vector2d(-5.0, -5.0), Eigen::Vector2d(5.0, 5.0));
 
 constexpr double kGroundHeight = -kSensorHeight;
 
@@ -65,7 +66,7 @@ TEST(TestColumnSplitter, EmptyFrameGivesAllColumnsEmpty)
 TEST(TestColumnSplitter, EachPointGoesToItsQuarter)
 {
   const negative_obstacle_layer::ColumnSplitter splitter(kQuarterTurn);
-  const std::vector<negative_obstacle_layer::CloudPoint> points = {
+  const std::vector<Eigen::Vector3d> points = {
     {-3.0, -4.0, kGroundHeight},  // behind on the right: column 0
     {3.0, -4.0, kGroundHeight},   // ahead on the right: column 1
     {3.0, 4.0, kGroundHeight},    // ahead on the left: column 2
@@ -87,7 +88,7 @@ TEST(TestColumnSplitter, PointStraightBehindGoesToColumnZero)
 {
   // atan2 gives +180 deg for y = 0 and -180 deg for y = -0; both are the same direction
   const negative_obstacle_layer::ColumnSplitter splitter(kQuarterTurn);
-  const std::vector<negative_obstacle_layer::CloudPoint> points = {
+  const std::vector<Eigen::Vector3d> points = {
     {-3.0, 0.0, kGroundHeight}, {-4.0, -0.0, kGroundHeight}};
 
   const std::vector<negative_obstacle_layer::AzimuthColumn> columns = splitter.Split(
@@ -100,7 +101,7 @@ TEST(TestColumnSplitter, PointsAreSortedByDistanceFromTheSensor)
 {
   // Three points ahead on the left, at 5, 2.5 and 1.25 m, given out of order
   const negative_obstacle_layer::ColumnSplitter splitter(kQuarterTurn);
-  const std::vector<negative_obstacle_layer::CloudPoint> points = {
+  const std::vector<Eigen::Vector3d> points = {
     {1.5, 2.0, kGroundHeight}, {3.0, 4.0, kGroundHeight}, {0.75, 1.0, kGroundHeight}};
 
   const std::vector<negative_obstacle_layer::AzimuthColumn> columns = splitter.Split(
@@ -117,7 +118,7 @@ TEST(TestColumnSplitter, PointsOutsideTheCostmapAreDropped)
 {
   // Of a ray of points every metre straight ahead, only those up to the window edge at 5 m stay
   const negative_obstacle_layer::ColumnSplitter splitter(kQuarterTurn);
-  std::vector<negative_obstacle_layer::CloudPoint> points;
+  std::vector<Eigen::Vector3d> points;
   for (int x = 1; x <= 50; ++x) {
     points.push_back({static_cast<double>(x), -0.1, kGroundHeight});
   }
@@ -133,7 +134,7 @@ TEST(TestColumnSplitter, PointsOutsideTheCostmapAreDropped)
 TEST(TestColumnSplitter, PointsWithNaNHeightAreDropped)
 {
   const negative_obstacle_layer::ColumnSplitter splitter(kQuarterTurn);
-  const std::vector<negative_obstacle_layer::CloudPoint> points = {{3.0, 4.0, NAN}};
+  const std::vector<Eigen::Vector3d> points = {{3.0, 4.0, NAN}};
 
   const std::vector<negative_obstacle_layer::AzimuthColumn> columns = splitter.Split(
     points, kWindow);

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1140" viewBox="0 0 1310 1140" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
+<rect width="1310" height="1140" fill="#FFFFFF"/>
+<text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">GravityAligner on the simple robot (test_gravity_aligner.cpp, metres)</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Every tilt is a 3-4-5 triangle (36.9°). Lilac: axis of the lidar. Grey dashed: the frame of one cloud, levelled to gravity and the costmap axes. Red dashed: where the point lands after alignment.</text>
+<rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">NoseDownRobotSeesThePointAheadLower</text>
+<text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Side view. The IMU says: pitch 36.9°, nose down</text>
+<line x1="130.4" y1="330.0" x2="527.2" y2="330.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="180.0" y1="553.2" x2="180.0" y2="144.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="523.2" y="322.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x of the costmap</text>
+<text x="188.0" y="156.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">z up against gravity</text>
+<polygon points="51.0,357.3 189.9,461.4 216.0,426.7 77.1,322.6" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<line x1="141.6" y1="370.9" x2="180.0" y2="330.0" stroke="#2F303B" stroke-width="4"/>
+<line x1="15.7" y1="342.4" x2="214.1" y2="491.2" stroke="#AEB5C3" stroke-width="5"/>
+<line x1="180.0" y1="330.0" x2="428.0" y2="516.0" stroke="#718CFD" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="418.0" y="512.0" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">x of the lidar</text>
+<polyline points="180.0,330.0 428.0,330.0 428.0,516.0" fill="none" stroke="#D0112B" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="304.0" y="348.0" font-size="13" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="436.0" y="427.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">3</text>
+<circle cx="428.0" cy="516.0" r="6" fill="#D0112B"/>
+<text x="440.0" y="512.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">lidar (5, 0, 0)</text>
+<text x="440.0" y="530.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">aligned (4, 0, −3)</text>
+<rect x="676" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">RobotWithTheLeftSideUpSeesThePointOnTheLeftHigher</text>
+<text x="690.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Front view, the robot faces you. The IMU says: roll 36.9°, left side up</text>
+<line x1="770.4" y1="330.0" x2="1167.2" y2="330.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="820.0" y1="553.2" x2="820.0" y2="144.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="1163.2" y="348.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">y of the costmap (left)</text>
+<text x="828.0" y="156.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">z up against gravity</text>
+<polygon points="810.1,461.4 949.0,357.3 922.9,322.6 784.0,426.7" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<line x1="848.5" y1="378.4" x2="820.0" y2="330.0" stroke="#2F303B" stroke-width="4"/>
+<line x1="785.9" y1="491.2" x2="984.3" y2="342.4" stroke="#AEB5C3" stroke-width="5"/>
+<line x1="820.0" y1="330.0" x2="1068.0" y2="144.0" stroke="#718CFD" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1058.0" y="140.0" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">y of the lidar</text>
+<polyline points="820.0,330.0 1068.0,330.0 1068.0,144.0" fill="none" stroke="#D0112B" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="944.0" y="322.0" font-size="13" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="1076.0" y="241.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">3</text>
+<circle cx="1068.0" cy="144.0" r="6" fill="#D0112B"/>
+<text x="1080.0" y="140.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">lidar (0, 5, 0)</text>
+<text x="1080.0" y="158.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">aligned (0, 4, 3)</text>
+<rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">MountTiltedDownLooksLevelWhenTheRobotClimbs</text>
+<text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Side view. A wedge tilts the lidar 36.9° down; the robot climbs 36.9°</text>
+<line x1="130.4" y1="850.0" x2="527.2" y2="850.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="180.0" y1="1073.2" x2="180.0" y2="664.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="523.2" y="868.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x of the costmap</text>
+<text x="188.0" y="676.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">z up against gravity</text>
+<polygon points="170.1,981.4 309.0,877.3 282.9,842.6 144.0,946.7" fill="#EFEFEF" stroke="#2F303B" stroke-width="2"/>
+<line x1="208.5" y1="898.4" x2="180.0" y2="850.0" stroke="#2F303B" stroke-width="4"/>
+<line x1="145.9" y1="1011.2" x2="344.3" y2="862.4" stroke="#AEB5C3" stroke-width="5"/>
+<line x1="180.0" y1="850.0" x2="338.7" y2="731.0" stroke="#2F303B" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="344.7" y="727.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">x of the robot</text>
+<line x1="180.0" y1="850.0" x2="490.0" y2="850.0" stroke="#718CFD" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="498.0" y="842.0" font-size="12" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal"></text>
+<text x="250.0" y="840.0" font-size="12" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">x of the lidar</text>
+<circle cx="490.0" cy="850.0" r="6" fill="#D0112B"/>
+<text x="490.0" y="820.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="normal" font-style="normal">lidar (5, 0, 0)</text>
+<text x="490.0" y="838.0" font-size="13" fill="#201F24" text-anchor="end" font-weight="bold" font-style="normal">aligned (5, 0, 0)</text>
+<text x="56.0" y="1042.2" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The two tilts cancel. MountTiltedDownOnALevelRobotLooksAtTheGround:</text>
+<text x="56.0" y="1060.8" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">the same wedge on a level robot gives (4, 0, −3), as in the first panel.</text>
+<rect x="676" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TiltIsAppliedInTheRobotFrameBeforeTheHeading</text>
+<text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view. Odometry: heading 90°. IMU: pitch 36.9° nose down</text>
+<line x1="705.0" y1="1020.0" x2="980.0" y2="1020.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="780.0" y1="1070.0" x2="780.0" y2="760.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="976.0" y="1038.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x of the costmap</text>
+<text x="788.0" y="770.0" font-size="12" fill="#969696" text-anchor="start" font-weight="normal" font-style="normal">y of the costmap</text>
+<rect x="745.0" y="970.0" width="70.0" height="100.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="4"/>
+<line x1="780.0" y1="1020.0" x2="780.0" y2="820.0" stroke="#718CFD" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="770.0" y="922.0" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">x of the lidar</text>
+<circle cx="780.0" cy="1020.0" r="6" fill="#201F24"/>
+<circle cx="780.0" cy="820.0" r="6" fill="#D0112B"/>
+<text x="792.0" y="816.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">lidar (5, 0, 0)</text>
+<text x="792.0" y="834.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">aligned (0, 4, −3)</text>
+<text x="792.0" y="852.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">4 m along y, 3 m below the lidar</text>
+<text x="1000.0" y="880.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Order: mount, then tilt, then heading.</text>
+<text x="1000.0" y="899.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="1000.0" y="918.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">HeadingOfTheImuIsIgnored: the IMU heading drifted</text>
+<text x="1000.0" y="937.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">by 90°, the result is still (4, 0, −3).</text>
+<text x="1000.0" y="956.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">LevelRobotKeepsThePoint, HeadingTurnsThePoint-</text>
+<text x="1000.0" y="975.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">IntoTheCostmapAxes: no tilt, only the heading.</text>
+<text x="1000.0" y="994.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">QuaternionDoesNotHaveToBeNormalized: twice</text>
+<text x="1000.0" y="1013.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">the quaternion, the same point.</text>
+<text x="1000.0" y="1032.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">MountIsAppliedBeforeTheTilt: a lidar looking left</text>
+<text x="1000.0" y="1051.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">on a nose-down robot gives (0, 5, 0), level.</text>
+</svg>
