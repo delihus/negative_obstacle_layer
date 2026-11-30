@@ -5,7 +5,15 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic -Wshadow -Wold-style-cast)
 endif()
 
-set(PACKAGE_DEPENDENCIES ament_cmake Eigen3 generate_parameter_library rclcpp)
+set(PACKAGE_DEPENDENCIES
+    ament_cmake
+    Eigen3
+    generate_parameter_library
+    geometry_msgs
+    nav_msgs
+    rclcpp
+    sensor_msgs
+    std_msgs)
 
 foreach(PACKAGE IN ITEMS ${PACKAGE_DEPENDENCIES})
   find_package(${PACKAGE} REQUIRED)
@@ -34,10 +42,12 @@ target_include_directories(
 generate_parameter_library(${PROJECT_NAME}_parameters
                            src/negative_obstacle_layer_parameters.yaml)
 
-add_library(${PROJECT_NAME}_ros SHARED src/params_conversion.cpp)
+add_library(${PROJECT_NAME}_ros SHARED src/params_conversion.cpp
+                                       src/ros/conversions.cpp)
 target_link_libraries(${PROJECT_NAME}_ros ${PROJECT_NAME}_core
                       ${PROJECT_NAME}_parameters)
-ament_target_dependencies(${PROJECT_NAME}_ros rclcpp)
+ament_target_dependencies(${PROJECT_NAME}_ros geometry_msgs nav_msgs rclcpp
+                          sensor_msgs std_msgs)
 
 install(
   TARGETS ${PROJECT_NAME}_core ${PROJECT_NAME}_parameters ${PROJECT_NAME}_ros
@@ -100,6 +110,10 @@ if(BUILD_TESTING)
   target_link_libraries(${PROJECT_NAME}_test_gravity_aligner
                         ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_gravity_aligner PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_conversions
+                  test/ros/test_conversions.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_conversions ${PROJECT_NAME}_ros)
 
   ament_add_gtest(${PROJECT_NAME}_test_params_conversion
                   test/test_params_conversion.cpp)

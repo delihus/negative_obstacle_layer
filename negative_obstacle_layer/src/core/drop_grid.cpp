@@ -140,10 +140,15 @@ std::optional<double> DropGrid::Score(const Eigen::Vector2d & position) const
 CellState DropGrid::State(const Eigen::Vector2d & position) const
 {
   const std::optional<Eigen::Array2i> index = CellIndex(position);
-  if (!index || !known_grid_(index->x(), index->y())) {
+  return index ? StateAt(*index) : CellState::kUnknown;
+}
+
+CellState DropGrid::StateAt(const Eigen::Array2i & index) const
+{
+  if (!known_grid_(index.x(), index.y())) {
     return CellState::kUnknown;
   }
-  if (score_grid_(index->x(), index->y()) > params_.drop_threshold) {
+  if (score_grid_(index.x(), index.y()) > params_.drop_threshold) {
     return CellState::kDrop;
   }
   return CellState::kNoDrop;
