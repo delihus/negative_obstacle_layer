@@ -48,9 +48,9 @@ DropDetectorParams ToDropDetectorParams(const Params & params)
 
 DropGridParams ToDropGridParams(const Params & params)
 {
-  return DropGridParams{
-    params.drop_score_evidence, params.drop_score_ground, params.drop_score_threshold,
-    params.drop_score_max, params.drop_score_min};
+  return DropGridParams{params.drop_score_evidence,  params.drop_score_ground,
+                        params.drop_score_threshold, params.drop_score_max,
+                        params.drop_score_min,       params.memory_distance};
 }
 
 }  // namespace negative_obstacle_layer

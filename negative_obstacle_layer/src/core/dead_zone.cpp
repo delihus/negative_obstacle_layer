@@ -34,7 +34,7 @@ DeadZone::DeadZone(
 {
 }
 
-std::optional<ColumnPoint> DeadZone::Edge(const double azimuth) const
+std::optional<ColumnPoint> DeadZone::StartLip(const double azimuth) const
 {
   // A ray of this azimuth goes along (cos(e) * c, sin(e)), where c is the horizontal direction
   // and e the angle above the horizontal. It is in the field of view when

@@ -4,7 +4,7 @@
 <text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">DropDetector on the simple robot (test_drop_detector.cpp, metres in the costmap frame)</text>
 <text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Robot base (red) at x = 10, y = 20 of the costmap, lidar (black) 4 m above it. Black dot: ground. Red dot: ray end at a drop. Lilac: evidence.</text>
 <rect x="36" y="70" width="1256" height="584" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">One frame, four columns: DitchAhead…, FlatGroundOnTheLeft…, DropBehind…, GroundBehindAPost…</text>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">One point cloud, four columns: DitchAhead…, FlatGroundOnTheLeft…, DropBehind…, GroundBehindAPost…</text>
 <text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view. Thin grey lines: the 180 columns of 2° around the lidar. Each column is classified on its own; the other 176 are empty (EmptyColumnsGiveNothing).</text>
 <line x1="143.0" y1="637.0" x2="637.0" y2="637.0" stroke="#969696" stroke-width="1.2"/>
 <line x1="143.0" y1="637.0" x2="143.0" y2="143.0" stroke="#969696" stroke-width="1.2"/>

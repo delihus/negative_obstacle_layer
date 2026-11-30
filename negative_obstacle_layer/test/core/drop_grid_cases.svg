@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="2350" viewBox="0 0 1310 2350" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="2990" viewBox="0 0 1310 2990" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
-<rect width="1310" height="2350" fill="#FFFFFF"/>
+<rect width="1310" height="2990" fill="#FFFFFF"/>
 <text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">DropGrid with round numbers (test_drop_grid.cpp, cells of 1 m, 10 × 10, metres)</text>
-<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Each cell keeps a drop score. A frame with evidence adds 2, a frame with ground takes 1 away. Above 3: drop (red). Limits 5 and −2. Empty cell: score 0, nothing known.</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Each cell keeps a drop score. A point cloud with evidence adds 2, a point cloud with ground takes 1 away. Above 3: drop (red). Limits 5 and −2. Empty cell: score 0, nothing known.</text>
 <rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OneFrameOfEvidenceIsNotYetADrop</text>
-<text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Evidence segment from (2.5, 5.5) to (4.5, 5.5), one frame</text>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OneCloudWithEvidenceIsNotYetADrop</text>
+<text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Evidence segment from (2.5, 5.5) to (4.5, 5.5), one point cloud</text>
 <line x1="185.0" y1="353.0" x2="253.0" y2="353.0" stroke="#718CFD" stroke-width="5"/>
 <rect x="168.0" y="336.0" width="34.0" height="34.0" fill="#718CFD" fill-opacity="0.45"/>
 <text x="185.0" y="358.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
@@ -49,8 +49,8 @@
 <text x="94.0" y="204.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">10</text>
 <text x="313.0" y="323.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">2 &lt; 3: not yet</text>
 <rect x="676" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="690.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TwoFramesOfEvidenceMakeADrop</text>
-<text x="690.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The same segment in two frames: 2 + 2 = 4</text>
+<text x="690.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TwoCloudsWithEvidenceMakeADrop</text>
+<text x="690.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The same segment in two point clouds: 2 + 2 = 4</text>
 <rect x="808.0" y="336.0" width="34.0" height="34.0" fill="#D0112B" fill-opacity="0.85"/>
 <text x="825.0" y="358.0" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
 <rect x="842.0" y="336.0" width="34.0" height="34.0" fill="#D0112B" fill-opacity="0.85"/>
@@ -93,39 +93,56 @@
 <text x="734.0" y="204.0" font-size="11" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">10</text>
 <text x="953.0" y="323.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">4 &gt; 3: drop</text>
 <rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TheUpperLimitSetsHowManyGroundFramesClearADrop</text>
-<text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The middle cell (3, 5) frame by frame: E = evidence, G = ground</text>
-<line x1="120.0" y1="780.0" x2="540.0" y2="780.0" stroke="#D0112B" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="124.0" y="774.0" font-size="12" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">drop above 3</text>
-<line x1="120.0" y1="700.0" x2="540.0" y2="700.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="3 4"/>
-<text x="536.0" y="694.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">upper limit 5</text>
-<line x1="120.0" y1="900.0" x2="540.0" y2="900.0" stroke="#969696" stroke-width="1"/>
-<line x1="120.0" y1="980.0" x2="540.0" y2="980.0" stroke="#969696" stroke-width="1.2" stroke-dasharray="3 4"/>
-<text x="536.0" y="974.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">lower limit −2</text>
-<polyline points="120.0,900.0 200.0,820.0 280.0,740.0 360.0,700.0 440.0,740.0 520.0,780.0" fill="none" stroke="#718CFD" stroke-width="2.5"/>
-<circle cx="120.0" cy="900.0" r="6" fill="#201F24"/>
-<text x="120.0" y="888.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
-<text x="120.0" y="1008.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">start</text>
-<circle cx="200.0" cy="820.0" r="6" fill="#201F24"/>
-<text x="200.0" y="808.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
-<text x="200.0" y="1008.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">E</text>
-<circle cx="280.0" cy="740.0" r="6" fill="#D0112B"/>
-<text x="280.0" y="728.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
-<text x="280.0" y="1008.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">E</text>
-<circle cx="360.0" cy="700.0" r="6" fill="#D0112B"/>
-<text x="360.0" y="688.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">5</text>
-<text x="360.0" y="1008.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">E</text>
-<circle cx="440.0" cy="740.0" r="6" fill="#D0112B"/>
-<text x="440.0" y="728.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
-<text x="440.0" y="1008.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">G</text>
-<circle cx="520.0" cy="780.0" r="6" fill="#201F24"/>
-<text x="520.0" y="768.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">3</text>
-<text x="520.0" y="1008.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">G</text>
-<text x="60.0" y="1030.0" font-size="11" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Three frames of evidence stop at the limit 5, not 6,</text>
-<text x="60.0" y="1045.0" font-size="11" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">so two frames of ground bring the cell to 3: no longer a drop.</text>
-<text x="60.0" y="1060.0" font-size="11" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">With the defaults (+1.95, −1.10, limit 3.90, above 2.20)</text>
-<text x="60.0" y="1075.0" font-size="11" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">it also takes two frames of ground. Five frames of ground</text>
-<text x="60.0" y="1090.0" font-size="11" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">alone stop at −2 (GroundStopsAtTheLowerLimit).</text>
+<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TheUpperLimitSetsHowManyGroundCloudsClearADrop</text>
+<text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The middle cell (3, 5), cloud by cloud: what the point cloud saw, the score, the state</text>
+<text x="83.0" y="712.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">start</text>
+<rect x="58.0" y="730.0" width="50" height="50" fill="#FFFFFF" fill-opacity="1.0" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="83.0" y="761.0" font-size="17" fill="#969696" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
+<text x="83.0" y="798.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">unknown</text>
+<text x="83.0" y="814.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal"></text>
+<line x1="112.0" y1="755.0" x2="150.0" y2="755.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="150.0" y1="708.0" x2="212.0" y2="708.0" stroke="#718CFD" stroke-width="5"/>
+<text x="181.0" y="698.0" font-size="11" fill="#718CFD" text-anchor="middle" font-weight="bold" font-style="normal">evidence</text>
+<rect x="156.0" y="730.0" width="50" height="50" fill="#718CFD" fill-opacity="0.35" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="181.0" y="761.0" font-size="17" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
+<text x="181.0" y="798.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
+<text x="181.0" y="814.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 1</text>
+<line x1="210.0" y1="755.0" x2="248.0" y2="755.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="248.0" y1="708.0" x2="310.0" y2="708.0" stroke="#718CFD" stroke-width="5"/>
+<text x="279.0" y="698.0" font-size="11" fill="#718CFD" text-anchor="middle" font-weight="bold" font-style="normal">evidence</text>
+<rect x="254.0" y="730.0" width="50" height="50" fill="#D0112B" fill-opacity="0.85" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="279.0" y="761.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
+<text x="279.0" y="798.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<text x="279.0" y="814.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 2</text>
+<line x1="308.0" y1="755.0" x2="346.0" y2="755.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="346.0" y1="708.0" x2="408.0" y2="708.0" stroke="#718CFD" stroke-width="5"/>
+<text x="377.0" y="698.0" font-size="11" fill="#718CFD" text-anchor="middle" font-weight="bold" font-style="normal">evidence</text>
+<rect x="352.0" y="730.0" width="50" height="50" fill="#D0112B" fill-opacity="0.85" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="377.0" y="761.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">5</text>
+<text x="377.0" y="798.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<text x="377.0" y="814.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 3</text>
+<line x1="406.0" y1="755.0" x2="444.0" y2="755.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="475.0" cy="708.0" r="5" fill="#201F24"/>
+<text x="475.0" y="698.0" font-size="11" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">ground</text>
+<rect x="450.0" y="730.0" width="50" height="50" fill="#D0112B" fill-opacity="0.85" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="475.0" y="761.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
+<text x="475.0" y="798.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<text x="475.0" y="814.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 4</text>
+<line x1="504.0" y1="755.0" x2="542.0" y2="755.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="573.0" cy="708.0" r="5" fill="#201F24"/>
+<text x="573.0" y="698.0" font-size="11" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">ground</text>
+<rect x="548.0" y="730.0" width="50" height="50" fill="#718CFD" fill-opacity="0.35" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="573.0" y="761.0" font-size="17" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">3</text>
+<text x="573.0" y="798.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
+<text x="573.0" y="814.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 5</text>
+<text x="60.0" y="890.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Evidence adds 2, ground takes 1 away, a drop is above 3.</text>
+<text x="60.0" y="908.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The third point cloud with evidence would give 6, but the score stops at the</text>
+<text x="60.0" y="926.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">upper limit 5. So two point clouds of ground are enough to bring it to 3:</text>
+<text x="60.0" y="944.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">no longer a drop. A higher limit would need more ground point clouds.</text>
+<text x="60.0" y="962.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal"></text>
+<text x="60.0" y="980.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">GroundStopsAtTheLowerLimit: five point clouds of ground alone stop at −2.</text>
+<text x="60.0" y="998.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">With the defaults (+1.95, −1.10, limit 3.90, drop above 2.20) it also</text>
+<text x="60.0" y="1016.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">takes two point clouds of evidence to make a drop and two of ground to clear it.</text>
 <rect x="676" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="690.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">MovingTheGridKeepsWhatItAlreadyKnows</text>
 <text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The robot drives 3 m along x; MoveTo((3, 0))</text>
@@ -172,8 +189,8 @@
 <text x="1055.0" y="1000.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">new: 0</text>
 <text x="815.0" y="1015.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">the drop stays at x 3…5 of the costmap</text>
 <rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">AFrameChangesACellOnlyOnce / EvidenceWinsOverGround…</text>
-<text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Two segments and two ground points in cell (3, 5), one frame: +2 once</text>
+<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">ACloudChangesACellOnlyOnce / EvidenceWinsOverGround…</text>
+<text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Two segments and two ground points in cell (3, 5), one point cloud: +2 once</text>
 <line x1="208.8" y1="1393.0" x2="229.2" y2="1393.0" stroke="#718CFD" stroke-width="4"/>
 <line x1="219.0" y1="1403.2" x2="219.0" y2="1382.8" stroke="#718CFD" stroke-width="4"/>
 <circle cx="205.4" cy="1406.6" r="4" fill="#201F24"/>
@@ -260,63 +277,79 @@
 <text x="1156.0" y="1403.0" font-size="12" fill="#201F24" text-anchor="end" font-weight="normal" font-style="normal">beyond the edge: ignored</text>
 <rect x="36" y="1630" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="1656.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">SeenGroundIsNoDrop / ACellBackAtZeroIsStillKnown</text>
-<text x="50.0" y="1676.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The middle cell: E = evidence, G = ground. White ring: unknown</text>
-<line x1="100.0" y1="1810.0" x2="360.0" y2="1810.0" stroke="#D0112B" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="104.0" y="1804.0" font-size="12" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">drop above 3</text>
-<line x1="100.0" y1="1930.0" x2="360.0" y2="1930.0" stroke="#969696" stroke-width="1"/>
-<polyline points="100.0,1930.0 180.0,1850.0 260.0,1890.0 340.0,1930.0" fill="none" stroke="#718CFD" stroke-width="2.5"/>
-<circle cx="100.0" cy="1930.0" r="6" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
-<text x="100.0" y="1918.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
-<text x="100.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">start</text>
-<text x="100.0" y="2022.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">unknown</text>
-<circle cx="180.0" cy="1850.0" r="6" fill="#201F24"/>
-<text x="180.0" y="1838.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
-<text x="180.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">E</text>
-<text x="180.0" y="2022.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
-<circle cx="260.0" cy="1890.0" r="6" fill="#201F24"/>
-<text x="260.0" y="1878.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">1</text>
-<text x="260.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">G</text>
-<text x="260.0" y="2022.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
-<circle cx="340.0" cy="1930.0" r="6" fill="#201F24"/>
-<text x="340.0" y="1918.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
-<text x="340.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">G</text>
-<text x="340.0" y="2022.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
-<text x="60.0" y="2060.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">After E, G, G the score is 0 again, as in a new grid, but the cell</text>
-<text x="60.0" y="2077.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">has been seen: it is no drop, not unknown. The costmap gets FREE</text>
-<text x="60.0" y="2094.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">there, and NO_INFORMATION only for cells nobody has looked at.</text>
+<text x="50.0" y="1676.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The middle cell, cloud by cloud</text>
+<text x="118.0" y="1752.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">start</text>
+<rect x="90.0" y="1770.0" width="56" height="56" fill="#FFFFFF" fill-opacity="1.0" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="118.0" y="1804.0" font-size="17" fill="#969696" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
+<text x="118.0" y="1844.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">unknown</text>
+<text x="118.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal"></text>
+<line x1="150.0" y1="1798.0" x2="210.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="210.0" y1="1748.0" x2="278.0" y2="1748.0" stroke="#718CFD" stroke-width="5"/>
+<text x="244.0" y="1738.0" font-size="11" fill="#718CFD" text-anchor="middle" font-weight="bold" font-style="normal">evidence</text>
+<rect x="216.0" y="1770.0" width="56" height="56" fill="#718CFD" fill-opacity="0.35" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="244.0" y="1804.0" font-size="17" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
+<text x="244.0" y="1844.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
+<text x="244.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 1</text>
+<line x1="276.0" y1="1798.0" x2="336.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="370.0" cy="1748.0" r="5" fill="#201F24"/>
+<text x="370.0" y="1738.0" font-size="11" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">ground</text>
+<rect x="342.0" y="1770.0" width="56" height="56" fill="#718CFD" fill-opacity="0.35" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="370.0" y="1804.0" font-size="17" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">1</text>
+<text x="370.0" y="1844.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
+<text x="370.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 2</text>
+<line x1="402.0" y1="1798.0" x2="462.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="496.0" cy="1748.0" r="5" fill="#201F24"/>
+<text x="496.0" y="1738.0" font-size="11" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">ground</text>
+<rect x="468.0" y="1770.0" width="56" height="56" fill="#718CFD" fill-opacity="0.35" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="496.0" y="1804.0" font-size="17" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
+<text x="496.0" y="1844.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
+<text x="496.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 3</text>
+<text x="60.0" y="1930.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">At the start and at the end the score is 0, but the cell is not the</text>
+<text x="60.0" y="1948.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">same: at the start nobody has looked at it (unknown), at the end it</text>
+<text x="60.0" y="1966.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">has been seen (no drop). The costmap gets NO_INFORMATION for the</text>
+<text x="60.0" y="1984.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">first and FREE for the second, so the grid remembers which cells</text>
+<text x="60.0" y="2002.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">it has seen, not only their scores.</text>
 <rect x="676" y="1630" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="690.0" y="1656.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">ADropStaysWhenItIsNoLongerSeen</text>
-<text x="690.0" y="1676.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Two frames of evidence, then frames that see nothing in the cell (·)</text>
-<line x1="740.0" y1="1810.0" x2="1080.0" y2="1810.0" stroke="#D0112B" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="744.0" y="1804.0" font-size="12" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">drop above 3</text>
-<line x1="740.0" y1="1930.0" x2="1080.0" y2="1930.0" stroke="#969696" stroke-width="1"/>
-<polyline points="740.0,1930.0 820.0,1850.0 900.0,1770.0 980.0,1770.0 1060.0,1770.0" fill="none" stroke="#718CFD" stroke-width="2.5"/>
-<circle cx="740.0" cy="1930.0" r="6" fill="#FFFFFF" stroke="#969696" stroke-width="2"/>
-<text x="740.0" y="1918.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
-<text x="740.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">start</text>
-<text x="740.0" y="2022.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">unknown</text>
-<circle cx="820.0" cy="1850.0" r="6" fill="#201F24"/>
-<text x="820.0" y="1838.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
-<text x="820.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">E</text>
-<text x="820.0" y="2022.0" font-size="11" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
-<circle cx="900.0" cy="1770.0" r="6" fill="#D0112B"/>
-<text x="900.0" y="1758.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
-<text x="900.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">E</text>
-<text x="900.0" y="2022.0" font-size="11" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">drop</text>
-<circle cx="980.0" cy="1770.0" r="6" fill="#D0112B"/>
-<text x="980.0" y="1758.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
-<text x="980.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">·</text>
-<text x="980.0" y="2022.0" font-size="11" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">drop</text>
-<circle cx="1060.0" cy="1770.0" r="6" fill="#D0112B"/>
-<text x="1060.0" y="1758.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
-<text x="1060.0" y="1994.0" font-size="13" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">·</text>
-<text x="1060.0" y="2022.0" font-size="11" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">drop</text>
-<text x="700.0" y="2060.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">When the cell is behind the robot or in the dead zone, frames</text>
-<text x="700.0" y="2077.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">do not touch it. Time alone never clears a drop; forgetting after</text>
-<text x="700.0" y="2094.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">the distance driven comes with the next change (edge memory).</text>
+<text x="690.0" y="1676.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The middle cell, cloud by cloud; the robot stands still</text>
+<text x="728.0" y="1752.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">start</text>
+<rect x="700.0" y="1770.0" width="56" height="56" fill="#FFFFFF" fill-opacity="1.0" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="728.0" y="1804.0" font-size="17" fill="#969696" text-anchor="middle" font-weight="bold" font-style="normal">0</text>
+<text x="728.0" y="1844.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">unknown</text>
+<text x="728.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal"></text>
+<line x1="760.0" y1="1798.0" x2="808.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="808.0" y1="1748.0" x2="876.0" y2="1748.0" stroke="#718CFD" stroke-width="5"/>
+<text x="842.0" y="1738.0" font-size="11" fill="#718CFD" text-anchor="middle" font-weight="bold" font-style="normal">evidence</text>
+<rect x="814.0" y="1770.0" width="56" height="56" fill="#718CFD" fill-opacity="0.35" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="842.0" y="1804.0" font-size="17" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
+<text x="842.0" y="1844.0" font-size="12" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">no drop</text>
+<text x="842.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 1</text>
+<line x1="874.0" y1="1798.0" x2="922.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="922.0" y1="1748.0" x2="990.0" y2="1748.0" stroke="#718CFD" stroke-width="5"/>
+<text x="956.0" y="1738.0" font-size="11" fill="#718CFD" text-anchor="middle" font-weight="bold" font-style="normal">evidence</text>
+<rect x="928.0" y="1770.0" width="56" height="56" fill="#D0112B" fill-opacity="0.85" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="956.0" y="1804.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
+<text x="956.0" y="1844.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<text x="956.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 2</text>
+<line x1="988.0" y1="1798.0" x2="1036.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1070.0" y="1752.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">nothing</text>
+<rect x="1042.0" y="1770.0" width="56" height="56" fill="#D0112B" fill-opacity="0.85" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="1070.0" y="1804.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
+<text x="1070.0" y="1844.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<text x="1070.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 3</text>
+<line x1="1102.0" y1="1798.0" x2="1150.0" y2="1798.0" stroke="#969696" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1184.0" y="1752.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">nothing</text>
+<rect x="1156.0" y="1770.0" width="56" height="56" fill="#D0112B" fill-opacity="0.85" stroke="#2F303B" stroke-width="1.5" rx="3"/>
+<text x="1184.0" y="1804.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
+<text x="1184.0" y="1844.0" font-size="12" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<text x="1184.0" y="1860.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">cloud 4</text>
+<text x="700.0" y="1930.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Two point clouds of evidence make a drop. Then the cell is behind the robot</text>
+<text x="700.0" y="1948.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">or in the dead zone, and point clouds see nothing there: the drop stays.</text>
+<text x="700.0" y="1966.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Time alone never clears it, only ground seen there again or driving</text>
+<text x="700.0" y="1984.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">away further than memory_distance (the strips at the bottom).</text>
 <rect x="36" y="2150" width="1256" height="176" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="2176.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">DrivingAlongADitchMapsTheCellsThatComeIn</text>
-<text x="50.0" y="2196.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The grid (black frame) moves 1 m along x per frame; each frame sees the ditch in row 5 from 2.5 to 4.5 m past the grid's left edge. Costmap x below.</text>
+<text x="50.0" y="2196.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The grid (black frame) moves 1 m along x per point cloud; each point cloud sees the ditch in row 5 from 2.5 to 4.5 m past the grid's left edge. Costmap x below.</text>
 <rect x="60.0" y="2242.0" width="20.0" height="20.0" fill="#FFFFFF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <text x="70.0" y="2256.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">?</text>
 <rect x="80.0" y="2242.0" width="20.0" height="20.0" fill="#FFFFFF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
@@ -348,7 +381,7 @@
 <text x="260.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
 <text x="300.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
 <text x="340.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
-<text x="60.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">frame 1: grid x 0…10</text>
+<text x="60.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">cloud 1: grid x 0…10</text>
 <rect x="374.0" y="2242.0" width="20.0" height="20.0" fill="#EFEFEF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <rect x="394.0" y="2242.0" width="20.0" height="20.0" fill="#FFFFFF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <text x="404.0" y="2256.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">?</text>
@@ -379,7 +412,7 @@
 <text x="574.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
 <text x="614.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
 <text x="654.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
-<text x="374.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">frame 2: grid x 1…11</text>
+<text x="374.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">cloud 2: grid x 1…11</text>
 <rect x="688.0" y="2242.0" width="20.0" height="20.0" fill="#EFEFEF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <rect x="708.0" y="2242.0" width="20.0" height="20.0" fill="#EFEFEF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <rect x="728.0" y="2242.0" width="20.0" height="20.0" fill="#718CFD" fill-opacity="0.5" stroke="#969696" stroke-width="0.8"/>
@@ -409,7 +442,7 @@
 <text x="888.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
 <text x="928.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
 <text x="968.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
-<text x="688.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">frame 3: grid x 2…12</text>
+<text x="688.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">cloud 3: grid x 2…12</text>
 <rect x="1002.0" y="2242.0" width="20.0" height="20.0" fill="#EFEFEF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <rect x="1022.0" y="2242.0" width="20.0" height="20.0" fill="#EFEFEF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
 <rect x="1042.0" y="2242.0" width="20.0" height="20.0" fill="#EFEFEF" fill-opacity="1.0" stroke="#969696" stroke-width="0.8"/>
@@ -439,6 +472,129 @@
 <text x="1202.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
 <text x="1242.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
 <text x="1282.0" y="2276.0" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">14</text>
-<text x="1002.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">frame 4: grid x 3…13</text>
-<text x="50.0" y="2310.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Red: drop (two frames of evidence). Lilac: seen, no drop yet. ?: unknown, came in with the move. Grey: outside the grid. After frame 4: drop at x 3…6, x 7 no drop yet, x 8 unknown.</text>
+<text x="1002.0" y="2232.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">cloud 4: grid x 3…13</text>
+<text x="50.0" y="2310.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Red: drop (two point clouds of evidence). Lilac: seen, no drop yet. ?: unknown, came in with the move. Grey: outside the grid. After cloud 4: drop at x 3…6, x 7 no drop yet, x 8 unknown.</text>
+<rect x="36" y="2340" width="1256" height="300" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="2366.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">ADropIsForgottenAfterDrivingTheMemoryDistance, AForgottenCellStartsFromNothing</text>
+<text x="50.0" y="2386.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view, memory 5 m. The robot sees a drop at x 2…4 at the start and drives away along x without seeing it again. Axis: robot position [m].</text>
+<rect x="48.0" y="2453.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="114.0" y="2464.0" width="44.0" height="22.0" fill="#D0112B" fill-opacity="0.85" stroke="#969696" stroke-width="1"/>
+<text x="136.0" y="2479.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<line x1="70.0" y1="2530.0" x2="136.0" y2="2475.0" stroke="#718CFD" stroke-width="2"/>
+<rect x="54.6" y="2519.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="70.0" cy="2530.0" r="4" fill="#201F24"/>
+<line x1="48.0" y1="2556.4" x2="312.0" y2="2556.4" stroke="#969696" stroke-width="1"/>
+<text x="70.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="114.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="158.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="202.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="246.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="290.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="48.0" y="2412.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 0 m: sees the drop</text>
+<text x="48.0" y="2427.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">two point clouds: drop</text>
+<rect x="362.0" y="2453.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="428.0" y="2464.0" width="44.0" height="22.0" fill="#D0112B" fill-opacity="0.85" stroke="#969696" stroke-width="1"/>
+<text x="450.0" y="2479.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<rect x="434.6" y="2519.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="450.0" cy="2530.0" r="4" fill="#201F24"/>
+<line x1="362.0" y1="2556.4" x2="626.0" y2="2556.4" stroke="#969696" stroke-width="1"/>
+<text x="384.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="428.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="472.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="516.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="560.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="604.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="362.0" y="2412.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 3 m: does not see it</text>
+<text x="362.0" y="2427.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">3 m since seen: kept</text>
+<rect x="676.0" y="2453.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="742.0" y="2464.0" width="44.0" height="22.0" fill="#D0112B" fill-opacity="0.85" stroke="#969696" stroke-width="1"/>
+<text x="764.0" y="2479.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<rect x="792.6" y="2519.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="808.0" cy="2530.0" r="4" fill="#201F24"/>
+<line x1="676.0" y1="2556.4" x2="940.0" y2="2556.4" stroke="#969696" stroke-width="1"/>
+<text x="698.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="742.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="786.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="830.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="874.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="918.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="676.0" y="2412.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 5 m: does not see it</text>
+<text x="676.0" y="2427.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">5 m since seen: kept</text>
+<rect x="990.0" y="2453.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="1056.0" y="2464.0" width="44.0" height="22.0" fill="#FFFFFF" fill-opacity="1.0" stroke="#969696" stroke-width="1"/>
+<text x="1078.0" y="2479.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="bold" font-style="normal">?</text>
+<rect x="1117.6" y="2519.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="1133.0" cy="2530.0" r="4" fill="#201F24"/>
+<line x1="990.0" y1="2556.4" x2="1254.0" y2="2556.4" stroke="#969696" stroke-width="1"/>
+<text x="1012.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="1056.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="1100.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="1144.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="1188.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="1232.0" y="2570.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="990.0" y="2412.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 5.5 m</text>
+<text x="990.0" y="2427.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">5.5 m since seen: forgotten</text>
+<text x="50.0" y="2625.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Only the distance driven counts: standing still for any time forgets nothing (ADropStaysWhen…). A forgotten cell starts from nothing: the next evidence gives 2, no drop.</text>
+<rect x="36" y="2650" width="1256" height="300" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="2676.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">SeeingACellAgainRenewsItsMemory</text>
+<text x="50.0" y="2696.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Top view, memory 5 m. The robot sees the drop again at 4 m, so the 5 m count starts again there. Axis: robot position [m].</text>
+<rect x="48.0" y="2763.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="114.0" y="2774.0" width="44.0" height="22.0" fill="#D0112B" fill-opacity="0.85" stroke="#969696" stroke-width="1"/>
+<text x="136.0" y="2789.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<line x1="70.0" y1="2840.0" x2="136.0" y2="2785.0" stroke="#718CFD" stroke-width="2"/>
+<rect x="54.6" y="2829.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="70.0" cy="2840.0" r="4" fill="#201F24"/>
+<line x1="48.0" y1="2866.4" x2="312.0" y2="2866.4" stroke="#969696" stroke-width="1"/>
+<text x="70.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="114.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="158.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="202.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="246.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="290.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="48.0" y="2722.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 0 m: sees the drop</text>
+<text x="48.0" y="2737.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">two point clouds: drop</text>
+<rect x="362.0" y="2763.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="428.0" y="2774.0" width="44.0" height="22.0" fill="#D0112B" fill-opacity="0.85" stroke="#969696" stroke-width="1"/>
+<text x="450.0" y="2789.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<line x1="472.0" y1="2840.0" x2="450.0" y2="2785.0" stroke="#718CFD" stroke-width="2"/>
+<rect x="456.6" y="2829.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="472.0" cy="2840.0" r="4" fill="#201F24"/>
+<line x1="362.0" y1="2866.4" x2="626.0" y2="2866.4" stroke="#969696" stroke-width="1"/>
+<text x="384.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="428.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="472.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="516.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="560.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="604.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="362.0" y="2722.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 4 m: sees it again</text>
+<text x="362.0" y="2737.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">memory starts again</text>
+<rect x="676.0" y="2763.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="742.0" y="2774.0" width="44.0" height="22.0" fill="#D0112B" fill-opacity="0.85" stroke="#969696" stroke-width="1"/>
+<text x="764.0" y="2789.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-style="normal">drop</text>
+<rect x="858.6" y="2829.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="874.0" cy="2840.0" r="4" fill="#201F24"/>
+<line x1="676.0" y1="2866.4" x2="940.0" y2="2866.4" stroke="#969696" stroke-width="1"/>
+<text x="698.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="742.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="786.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="830.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="874.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="918.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="676.0" y="2722.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 8 m: does not see it</text>
+<text x="676.0" y="2737.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">4 m since seen: kept</text>
+<rect x="990.0" y="2763.0" width="264.0" height="110.0" fill="#EFEFEF" fill-opacity="0.5"/>
+<rect x="1056.0" y="2774.0" width="44.0" height="22.0" fill="#FFFFFF" fill-opacity="1.0" stroke="#969696" stroke-width="1"/>
+<text x="1078.0" y="2789.0" font-size="11" fill="#969696" text-anchor="middle" font-weight="bold" font-style="normal">?</text>
+<rect x="1205.6" y="2829.0" width="30.8" height="22.0" fill="#EFEFEF" stroke="#2F303B" stroke-width="2" rx="3"/>
+<circle cx="1221.0" cy="2840.0" r="4" fill="#201F24"/>
+<line x1="990.0" y1="2866.4" x2="1254.0" y2="2866.4" stroke="#969696" stroke-width="1"/>
+<text x="1012.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="1056.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text x="1100.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="1144.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text x="1188.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="1232.0" y="2880.4" font-size="10" fill="#969696" text-anchor="middle" font-weight="normal" font-style="normal">10</text>
+<text x="990.0" y="2722.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">at 9.5 m</text>
+<text x="990.0" y="2737.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">5.5 m since seen: forgotten</text>
+<text x="50.0" y="2935.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Why forget at all: the grid is in the odometry frame, and odometry drifts by a few cm per metre driven, so a drop seen long ago would land in the wrong cell.</text>
 </svg>

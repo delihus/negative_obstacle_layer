@@ -24,12 +24,12 @@
 // Every case below is drawn in test_cases.svg next to this file (panels 2 to 5), in the same order.
 // The world of the simple robot with all its values is in ../utils/simple_robot.svg.
 
-// Scans start half a metre behind the lip and run every 10 cm to 10 m. Rays to flat ground beyond
-// 8 m (4 m / 0.5) are shallower than the slope, so 10 m covers the whole range where drops differ
-// from slopes.
-constexpr double kScanStart = kLipDistance + 0.5;
-constexpr double kScanEnd = 10.0;
-constexpr double kScanStep = 0.1;
+// Test hits start half a metre behind the lip and run every 10 cm to 10 m. Rays to flat ground
+// beyond 8 m (4 m / 0.5) are shallower than the slope, so 10 m covers the whole range where drops
+// differ from slopes.
+constexpr double kFirstHitRho = kLipDistance + 0.5;
+constexpr double kLastHitRho = 10.0;
+constexpr double kHitSpacing = 0.1;
 
 // Threshold no scene in these tests can reach; used to switch one evidence condition off
 constexpr double kUnreachableThreshold = 100.0;
@@ -40,14 +40,14 @@ TEST(TestDropEvidenceFinder, NoisyFlatGroundGivesNoEvidence)
   // so even 10 000 noisy points give none
   const int seed_for_repeatable_noise = 42;
   const int point_count = 10000;
-  const double point_spacing = (kScanEnd - kScanStart) / point_count;
+  const double point_spacing = (kLastHitRho - kFirstHitRho) / point_count;
   const double unbiased_mean = 0.0;
   const negative_obstacle_layer::DropEvidenceFinder finder(NoisyLidarParams());
   std::mt19937 generator(seed_for_repeatable_noise);
   std::normal_distribution<double> range_error(unbiased_mean, kRangeNoise);
 
   for (int i = 0; i < point_count; ++i) {
-    const double rho = kScanStart + point_spacing * i;
+    const double rho = kFirstHitRho + point_spacing * i;
     const negative_obstacle_layer::ColumnPoint hit = negative_obstacle_layer::MoveAlongRay(
       negative_obstacle_layer::ColumnPoint{rho, -kSensorHeight}, range_error(generator));
     EXPECT_FALSE(finder.Find(kLip, hit).has_value()) << "rho = " << rho;
@@ -60,7 +60,7 @@ TEST(TestDropEvidenceFinder, Requirement04PassableStepGivesNoEvidence)
   const double passable_step_down = 0.5;
   const negative_obstacle_layer::DropEvidenceFinder finder(IdealLidarParams());
 
-  for (double rho = kScanStart; rho < kScanEnd; rho += kScanStep) {
+  for (double rho = kFirstHitRho; rho < kLastHitRho; rho += kHitSpacing) {
     const negative_obstacle_layer::ColumnPoint hit{rho, -kSensorHeight - passable_step_down};
     EXPECT_FALSE(finder.Find(kLip, hit).has_value()) << "rho = " << rho;
   }
@@ -73,7 +73,7 @@ TEST(TestDropEvidenceFinder, Requirement04PassableSlopeGivesNoEvidence)
   const double passable_slope = 0.25;
   const negative_obstacle_layer::DropEvidenceFinder finder(IdealLidarParams());
 
-  for (double rho = kScanStart; rho < kScanEnd; rho += kScanStep) {
+  for (double rho = kFirstHitRho; rho < kLastHitRho; rho += kHitSpacing) {
     const negative_obstacle_layer::ColumnPoint hit{
       rho, -kSensorHeight - (rho - kLipDistance) * passable_slope};
     EXPECT_FALSE(finder.Find(kLip, hit).has_value()) << "rho = " << rho;
@@ -88,7 +88,7 @@ TEST(TestDropEvidenceFinder, SlopeSteeperThanTheLimitGivesEvidence)
   const negative_obstacle_layer::DropEvidenceFinder finder(IdealLidarParams());
   int evidence_count = 0;
 
-  for (double rho = kScanStart; rho < kScanEnd; rho += kScanStep) {
+  for (double rho = kFirstHitRho; rho < kLastHitRho; rho += kHitSpacing) {
     const negative_obstacle_layer::ColumnPoint hit{
       rho, -kSensorHeight - (rho - kLipDistance) * impassable_slope};
     evidence_count += finder.Find(kLip, hit).has_value() ? 1 : 0;

@@ -3,13 +3,15 @@
 A Nav2 costmap layer that marks holes, ditches and drop-offs (negative obstacles) seen by a single 3D lidar. It writes them into the local costmap, so the controller stops before the edge instead of driving over it. The same detector also runs as a standalone node, which is used for development and tests on recordings.
 
 > [!NOTE]
-> Design stage. This README describes the planned interface: there is no code yet. Requirements: `zalozenia.md` (version 0.4). Method and math: `metoda.pdf` (version 0.3). Both live in `specs/2026-11-21-negatywne-przeszkody-lidar/` of the agent-space repository. Parameter names and default values may still change during the architecture review.
+> Work in progress. The core library without ROS is written and tested: gravity alignment, azimuth columns, the start lip at the edge of the dead zone, the ray test and the drop grid with memory. The ROS adapter, the standalone node and the Nav2 layer are not written yet, so the topics and the parameters not yet in the YAML below describe the planned interface. Requirements: `zalozenia.md` (version 0.4). Method and math: `metoda.pdf` (version 0.3). Both live in `specs/2026-11-21-negatywne-przeszkody-lidar/` of the agent-space repository.
 
 The package was designed for the Husarion Panther with a Livox MID-360. The layer itself is not tied to a robot: the robot and sensor enter only through parameters and TF.
 
 ## How It Works
 
-For a lidar, a hole is something missing: there are no points in it, or the points are too low. The layer therefore checks every ray against a model, not the points against a threshold. Behind the last ground point before a drop (the *lip*), it assumes the *passability floor*: the lowest terrain the robot can still drive, a step down of `max_step_down` followed by a slope of `max_slope`. If a ray reaches further than it could over that terrain, it went below it. That ray is *evidence* of a drop. Evidence is accumulated over consecutive frames: every cell of a grid keeps a drop score (log-odds). A cell becomes LETHAL after two frames with evidence and is cleared only when the lidar sees ground there again.
+For a lidar, a hole is something missing: there are no points in it, or the points are too low. The layer therefore checks every ray against a model, not the points against a threshold. Behind the last ground point before a drop (the *lip*), it assumes the *passability floor*: the lowest terrain the robot can still drive, a step down of `max_step_down` followed by a slope of `max_slope`. If a ray reaches further than it could over that terrain, it went below it. That ray is *evidence* of a drop. Evidence is accumulated over consecutive point clouds: every cell of a grid keeps a drop score (log-odds). A cell becomes LETHAL after two point clouds with evidence and is cleared only when the lidar sees ground there again.
+
+Two words are used in one sense only: a *point cloud* is one turn of the lidar, one `PointCloud2` message, and a *frame* is always a coordinate frame, such as `odom` or the lidar frame.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {
@@ -19,25 +21,25 @@ For a lidar, a hole is something missing: there are no points in it, or the poin
   "secondaryColor": "#EFEFEF", "tertiaryColor": "#EFEFEF"
 }}}%%
 flowchart TB
-    lidar["Livox MID-360<br/>PointCloud2, 10 Hz"] --> frame
-    imu["IMU<br/>sensor_msgs/Imu"] --> frame
-    tf["TF<br/>odom → base_link → lidar"] --> frame
+    lidar["Livox MID-360<br/>PointCloud2, 10 Hz"] --> cloud
+    imu["IMU<br/>sensor_msgs/Imu"] --> cloud
+    tf["TF<br/>odom → base_link → lidar"] --> cloud
 
     subgraph layer["NegativeObstacleLayer"]
-        frame["Cloud thread, once per frame:<br/>motion correction, gravity alignment,<br/>crop to the costmap, azimuth columns, ray test"]
+        cloud["Cloud thread, once per point cloud:<br/>motion correction, gravity alignment,<br/>crop to the costmap, azimuth columns, ray test"]
         grid["updateBounds:<br/>drop score grid in odom,<br/>memory limited by distance driven"]
-        costs["updateCosts:<br/>LETHAL edge + 0.3 m margin,<br/>maximum with other layers"]
-        frame -- "evidence, ground hits, coverage" --> grid --> costs
+        costs["updateCosts:<br/>LETHAL drops + 0.3 m margin,<br/>maximum with other layers"]
+        cloud -- "evidence, ground hits, coverage" --> grid --> costs
     end
 
-    frame -. debug topics .-> rviz["RViz:<br/>ground, evidence, drop score"]
+    cloud -. debug topics .-> rviz["RViz:<br/>ground, evidence, drop score"]
     costs --> costmap["Local costmap:<br/>STVL → this layer → inflation"]
     costmap --> mppi["MPPI controller"]
 ```
 
 The heavy work runs in the point cloud callback. The costmap update loop only merges the queued results into the grid and writes costs, so it stays short.
 
-Only points above the local costmap window are processed. Each cloud is cropped to the costmap area before it is split into columns, so the cost of a frame does not grow with the lidar range. The window contains the sensor, so cropping only shortens the columns near their far end. Missing points there give no evidence, because each ray is tested against the terrain model, not against the gaps between points.
+Only points above the local costmap window are processed. Each cloud is cropped to the costmap area before it is split into columns, so the cost of a point cloud does not grow with the lidar range. The window contains the sensor, so cropping only shortens the columns near their far end. Missing points there give no evidence, because each ray is tested against the terrain model, not against the gaps between points.
 
 What the layer does not do: it cannot tell a drop from a passable slope beyond `D_max` (2.36 m on the Panther, flat ground). It also does not see a ditch hidden in tall grass and does not tell a puddle or wet asphalt from a hole. Cells without returns stay *unknown*, never *free*. Positive obstacles stay with STVL, and the global costmap does not use this layer.
 
@@ -65,11 +67,10 @@ flowchart TB
     end
 
     subgraph core["Core library, no ROS"]
-        detector["Detector<br/>one call per frame"]
-        prep["FramePreprocessor<br/>motion correction, gravity alignment"]
-        test["Column processing<br/>crop to the costmap window, azimuth columns,<br/>lip search, DropEvidenceFinder, PassabilityFloor"]
-        grid["DropGrid<br/>drop score, memory by distance, coverage, edge margin"]
-        detector --> prep --> test --> grid
+        detector["DropDetector, once per point cloud:<br/>GravityAligner, ColumnSplitter, DeadZone,<br/>ColumnClassifier with DropEvidenceFinder and PassabilityFloor"]
+        grid["DropGrid<br/>drop score over point clouds, memory by distance driven"]
+        planned["Planned: motion correction, coverage of the stop zone, drop margin"]
+        detector --> grid --> planned
     end
 
     layer --> adapter
@@ -79,15 +80,15 @@ flowchart TB
 
 | Part | Contains | Must not contain |
 |---|---|---|
-| Core library | Every decision about terrain: the ray test, evidence thresholds, drop scores over frames, memory, coverage, which cells are edges, unknown or ground. Settings come in as plain structs, e.g. `DropEvidenceFinderParams`. | `rclcpp`, messages, TF, threads, logging to ROS, generated parameter code. Inputs are plain structs: points with time, IMU samples, robot poses. |
-| ROS adapter | Functions shared by both entry points: message to core type conversion, TF lookups, parameters generated by `generate_parameter_library` from `src/negative_obstacle_layer_parameters.yaml` (names, defaults, ranges for sliders, validation) and their conversion to core settings, passing changed values to `Detector`, debug publishers. | Any `if` about terrain. A condition on points or cells belongs to the core. |
-| `NegativeObstacleLayer` | Nav2 plumbing: subscriptions, `updateBounds` and `updateCosts` copying `EvidenceGrid` cell states to costs, `current_` flag, `isClearable() = false`. | Algorithm code. |
+| Core library | Every decision about terrain: the ray test, evidence thresholds, drop scores over point clouds, memory, coverage, which cells are drops, unknown or no drop. Settings come in as plain structs, e.g. `DropEvidenceFinderParams`. | `rclcpp`, messages, TF, threads, logging to ROS, generated parameter code. Inputs are plain structs: points with time, IMU samples, robot poses. |
+| ROS adapter | Functions shared by both entry points: message to core type conversion, TF lookups, parameters generated by `generate_parameter_library` from `src/negative_obstacle_layer_parameters.yaml` (names, defaults, ranges for sliders, validation) and their conversion to core settings, passing changed values to `DropDetector` and `DropGrid`, debug publishers. | Any `if` about terrain. A condition on points or cells belongs to the core. |
+| `NegativeObstacleLayer` | Nav2 plumbing: subscriptions, `updateBounds` and `updateCosts` copying `DropGrid` cell states to costs, `current_` flag, `isClearable() = false`. | Algorithm code. |
 | `negative_obstacle_node` | The same subscriptions, a timer publishing the grid as `nav_msgs/OccupancyGrid`. No Nav2 at runtime. | Algorithm code. |
 
 What this gives:
 
 - **Development without Nav2.** After a rebuild only the node restarts. The recording keeps playing, RViz stays open, Nav2 is not involved.
-- **One source of truth.** Both entry points call the same `Detector`, and parameter names, defaults and ranges come from one YAML file. A test plays one recording through the node and through the layer and checks that the grids match cell by cell.
+- **One source of truth.** Both entry points call the same `DropDetector` and `DropGrid`, and parameter names, defaults and ranges come from one YAML file. A test plays one recording through the node and through the layer and checks that the grids match cell by cell.
 - **Fast tests.** The core is tested with gtest on synthetic columns in milliseconds, without ROS or simulation. The same core can later run in an offline tool that scores recordings.
 
 Rule for review: if a wrapper grows logic, it moves to the core.
@@ -96,7 +97,7 @@ Rule for review: if a wrapper grows logic, it moves to the core.
 
 ### NegativeObstacleLayer
 
-Type: `negative_obstacle_layer::NegativeObstacleLayer`, derived from `nav2_costmap_2d::CostmapLayer`. It has its own grid and merges into the costmap with the maximum cost, so a free STVL cell never erases an edge. `isClearable()` returns `false`: the clear-costmap recovery does not remove edges.
+Type: `negative_obstacle_layer::NegativeObstacleLayer`, derived from `nav2_costmap_2d::CostmapLayer`. It has its own grid and merges into the costmap with the maximum cost, so a free STVL cell never erases a drop. `isClearable()` returns `false`: the clear-costmap recovery does not remove edges.
 
 When no point cloud arrives within `expected_update_rate`, the layer sets `current_ = false`. The Nav2 controller then stops computing commands and aborts the task after `costmap_update_timeout`. The layer has no stop mechanism of its own.
 
@@ -111,11 +112,11 @@ It also needs TF from the cloud frame to `robot_base_frame`, from `robot_base_fr
 
 Published only when `publish_debug` is `true`. Names are relative to the costmap node, e.g. `/panther/local_costmap/local_costmap/negative_obstacle_layer/evidence`.
 
-- `~/<layer_name>/ground` [*sensor_msgs/PointCloud2*]: Points classified as ground in the latest frame.
-- `~/<layer_name>/evidence` [*sensor_msgs/PointCloud2*]: Drop evidence in the latest frame: the part of each ray that went below the passability floor.
+- `~/<layer_name>/ground` [*sensor_msgs/PointCloud2*]: Points classified as ground in the latest point cloud.
+- `~/<layer_name>/evidence` [*sensor_msgs/PointCloud2*]: Drop evidence in the latest point cloud: the part of each ray that went below the passability floor.
 - `~/<layer_name>/drop_score` [*nav_msgs/OccupancyGrid*]: The drop score of every cell scaled to 0–100; cells that have fallen out of memory or were never seen are `-1`.
-- `~/<layer_name>/coverage` [*nav_msgs/OccupancyGrid*]: Ground hits per cell over the last `coverage_window` frames in the stop zone; a cell with no hits where hits were expected is marked `100`.
-- `diagnostics` [*diagnostic_msgs/DiagnosticArray*]: Frame processing time (mean and 95th percentile) and the time since the last point cloud.
+- `~/<layer_name>/coverage` [*nav_msgs/OccupancyGrid*]: Ground hits per cell over the last `coverage_window` point clouds in the stop zone; a cell with no hits where hits were expected is marked `100`.
+- `diagnostics` [*diagnostic_msgs/DiagnosticArray*]: Point cloud processing time (mean and 95th percentile) and the time since the last point cloud.
 
 The costmap result itself goes out on the usual Nav2 topic (`local_costmap/costmap`).
 
@@ -141,7 +142,7 @@ Standalone instance of the same core for development and tests: rosbag in, grid 
 
 #### Publishers
 
-- `~/costmap` [*nav_msgs/OccupancyGrid*]: Result in `global_frame`: `100` edge or edge margin, `0` ground, `-1` unknown. With `unknown_stop_zone_lethal` set, cells without ground hits in the stop zone are `100`.
+- `~/costmap` [*nav_msgs/OccupancyGrid*]: Result in `global_frame`: `100` drop or drop margin, `0` ground, `-1` unknown. With `unknown_stop_zone_lethal` set, cells without ground hits in the stop zone are `100`.
 - `~/ground`, `~/evidence`, `~/drop_score`, `~/coverage`, `diagnostics`: The same debug topics as the layer, when `publish_debug` is `true`.
 
 #### Parameters
@@ -156,7 +157,7 @@ Algorithm parameters: see [Shared Parameters](#shared-parameters), without a pre
 
 ## Shared Parameters
 
-Used by both the layer and the node. They are generated by `generate_parameter_library` from [`src/negative_obstacle_layer_parameters.yaml`](./negative_obstacle_layer/src/negative_obstacle_layer_parameters.yaml), with the same names, defaults and slider ranges. Parameters already in the YAML: `max_step_down`, `max_slope`, `range_noise`, `noise_margin`, `column_width`, `lidar_min_vertical_angle`, `min_evidence_length`, `min_evidence_depth`, `drop_score_evidence`, `drop_score_ground`, `drop_score_threshold`, `drop_score_max`, `drop_score_min`. The rest is added together with its code. Parameters with a `slider` range can be changed at runtime and take effect from the next frame (see [Tuning with Sliders](#tuning-with-sliders)).
+Used by both the layer and the node. They are generated by `generate_parameter_library` from [`src/negative_obstacle_layer_parameters.yaml`](./negative_obstacle_layer/src/negative_obstacle_layer_parameters.yaml), with the same names, defaults and slider ranges. Parameters already in the YAML: `max_step_down`, `max_slope`, `range_noise`, `noise_margin`, `column_width`, `lidar_min_vertical_angle`, `min_evidence_length`, `min_evidence_depth`, `drop_score_evidence`, `drop_score_ground`, `drop_score_threshold`, `drop_score_max`, `drop_score_min`, `memory_distance`. The rest is added together with its code. Parameters with a `slider` range can be changed at runtime and take effect from the next point cloud (see [Tuning with Sliders](#tuning-with-sliders)).
 
 Inputs:
 
@@ -180,22 +181,22 @@ Sensor model:
 
 Fusion over time. Every cell has a drop score: the log-odds that it is a drop, 0 when nothing is known. Starting values for tuning on recordings:
 
-- `drop_score_evidence` [*float*, default: **1.95**, slider: **0.5–4.0**]: Added for a frame with evidence in the cell (ln 7).
-- `drop_score_ground` [*float*, default: **1.10**, slider: **0.2–4.0**]: Taken away for a frame with ground hits and no evidence (ln 3).
-- `drop_score_threshold` [*float*, default: **2.20**, slider: **0.5–6.0**]: The cell is a drop above this score (ln 9). With the defaults, two frames with evidence confirm an edge.
-- `drop_score_max` [*float*, default: **3.90**, slider: **1.0–8.0**]: Highest score. Together with `drop_score_ground` it sets how many ground frames clear a confirmed edge.
+- `drop_score_evidence` [*float*, default: **1.95**, slider: **0.5–4.0**]: Added for a point cloud with evidence in the cell (ln 7).
+- `drop_score_ground` [*float*, default: **1.10**, slider: **0.2–4.0**]: Taken away for a point cloud with ground hits and no evidence (ln 3).
+- `drop_score_threshold` [*float*, default: **2.20**, slider: **0.5–6.0**]: The cell is a drop above this score (ln 9). With the defaults, two point clouds with evidence make a drop.
+- `drop_score_max` [*float*, default: **3.90**, slider: **1.0–8.0**]: Highest score. Together with `drop_score_ground` it sets how many ground point clouds clear a drop.
 - `drop_score_min` [*float*, default: **-2.0**, slider: **-6.0–0.0**]: Lowest score.
-- `memory_distance` [*float*, default: **1.0**, slider: **0.0–5.0**]: Distance driven in **[m]** after which a cell that is no longer observed returns to unknown. Odometry drifts on slopes, so an old edge would land in the wrong place.
+- `memory_distance` [*float*, default: **1.0**, slider: **0.0–5.0**]: Distance driven in **[m]** after which a cell that is no longer observed returns to unknown. Odometry drifts on slopes, so an old drop would land in the wrong place.
 
 Coverage and unknown cells:
 
-- `coverage_window` [*int*, default: **5**, slider: **1–20**]: Number of recent frames used to check whether a cell in the stop zone got the ground hits it should.
+- `coverage_window` [*int*, default: **5**, slider: **1–20**]: Number of recent point clouds used to check whether a cell in the stop zone got the ground hits it should.
 - `stop_zone_length` [*float*, default: **1.44**, slider: **0.5–3.0**]: Length in **[m]** from the lidar of the zone checked for missing ground hits; the stopping distance at full speed.
 - `unknown_stop_zone_lethal` [*bool*, default: **false**]: Whether a cell in the stop zone with no ground hits is written as LETHAL. If `false`, it is written as unknown. Open decision: to be tested on the `bez_odbic` recording.
 
 Output:
 
-- `edge_margin` [*float*, default: **0.30**, slider: **0.0–0.6**]: Margin in **[m]** added as LETHAL on the robot's side of an edge. It is here and not in the inflation layer, because it applies only to drops.
+- `drop_margin` [*float*, default: **0.30**, slider: **0.0–0.6**]: Margin in **[m]** added as LETHAL on the robot's side of a drop. It is here and not in the inflation layer, because it applies only to drops.
 - `publish_debug` [*bool*, default: **true**]: Publish the debug topics.
 
 ## Configuration Files
@@ -216,13 +217,13 @@ local_costmap:
         max_step_down: 0.10
         max_slope: 20.0
         range_noise: 0.02
-        edge_margin: 0.30
+        drop_margin: 0.30
         memory_distance: 1.0
 ```
 
 ## Tuning with Sliders
 
-Tunable parameters are declared with ranges, so `rqt_reconfigure` shows them as sliders. A new value applies to the next frame, without rebuilding or restarting. During development the recording keeps playing in a loop and the effect shows up in RViz right away:
+Tunable parameters are declared with ranges, so `rqt_reconfigure` shows them as sliders. A new value applies to the next point cloud, without rebuilding or restarting. During development the recording keeps playing in a loop and the effect shows up in RViz right away:
 
 ```bash
 just bag <path_to_rosbag>                              # recording in a loop, with its own clock

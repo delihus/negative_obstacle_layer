@@ -26,15 +26,16 @@ namespace negative_obstacle_layer
 {
 
 /**
- * @brief How one frame changes the drop score of a cell of DropGrid.
+ * @brief How one point cloud changes the drop score of a cell of DropGrid.
  */
 struct DropGridParams
 {
-  double evidence_step;   // Added for a frame with evidence in the cell
-  double ground_step;     // Taken away for a frame with ground in the cell and no evidence
+  double evidence_step;   // Added for a point cloud with evidence in the cell
+  double ground_step;     // Taken away for a point cloud with ground in the cell and no evidence
   double drop_threshold;  // The cell is a drop above this score
-  double max_score;       // With ground_step it sets how many ground frames clear a drop
+  double max_score;       // With ground_step it sets how many ground point clouds clear a drop
   double min_score;
+  double memory_distance;  // Distance driven after which a cell not seen again is unknown [m]
 };
 
 /**
@@ -47,14 +48,17 @@ enum class CellState {
 };
 
 /**
- * @brief Grid in the costmap frame that gathers drop evidence over frames.
+ * @brief Grid in the costmap frame that gathers drop evidence over point clouds.
  *
- * Every cell holds a drop score: the log-odds that it is a drop, 0 when nothing is known. A frame
- * changes a cell at most once, however many rays end in it: up by evidence_step with evidence,
- * otherwise down by ground_step with a ground point. A single frame of evidence is not yet a drop;
- * with the default values two frames are. Time alone never clears a cell, only ground seen there
- * again. A cell that was seen stays known even when its score comes back to 0, so a cleared
- * drop is not mistaken for a cell nobody has looked at.
+ * Every cell holds a drop score: the log-odds that it is a drop, 0 when nothing is known. A point
+ * cloud changes a cell at most once, however many rays end in it: up by evidence_step with
+ * evidence, otherwise down by ground_step with a ground point. A single point cloud with evidence
+ * is not yet a drop; with the default values two point clouds are. Time alone never clears a cell,
+ * only ground seen there again. A cell that was seen stays known even when its score comes back to
+ * 0, so a cleared drop is not mistaken for a cell nobody has looked at.
+ *
+ * A cell not seen again while the robot drives memory_distance becomes unknown. Odometry drifts on
+ * slopes, so an old drop would end up in the wrong place. Standing still never forgets anything.
  *
  * The grid moves with the robot like a rolling local costmap: cells that stay inside keep their
  * values, cells that come in are unknown.
@@ -76,9 +80,11 @@ public:
   void MoveTo(const Eigen::Vector2d & origin);
 
   /**
-   * @brief Adds one frame of drop detection.
+   * @brief Adds the drop detection of one point cloud and forgets the cells not seen for too long.
+   * @param detection Drop detection of the point cloud.
+   * @param distance_driven Total distance the robot has driven so far, from odometry [m].
    */
-  void Fuse(const DropDetection & detection);
+  void Fuse(const DropDetection & detection, double distance_driven);
 
   /**
    * @return Drop score of the cell under position, or nothing outside the grid.
@@ -98,7 +104,7 @@ public:
   const Eigen::ArrayXX<bool> & KnownGrid() const { return known_grid_; }
 
 private:
-  // Grid of what one frame saw in each cell. Higher values win, so evidence wins over ground.
+  // Grid of what one point cloud saw in each cell. Higher values win, so evidence wins over ground.
   using MarkGrid = Eigen::Array<std::uint8_t, Eigen::Dynamic, Eigen::Dynamic>;
   static constexpr std::uint8_t kSawNothing = 0;
   static constexpr std::uint8_t kSawGround = 1;
@@ -107,18 +113,23 @@ private:
   /**
    * @brief Marks the cell that contains position, unless it already has a higher mark.
    */
-  void MarkCell(const Eigen::Vector2d & position, std::uint8_t seen, MarkGrid & frame_marks) const;
+  void MarkCell(const Eigen::Vector2d & position, std::uint8_t seen, MarkGrid & cloud_marks) const;
 
   /**
    * @brief Marks every cell an evidence segment crosses.
    */
-  void MarkCellsAlong(const EvidenceSegment & segment, MarkGrid & frame_marks) const;
+  void MarkCellsAlong(const EvidenceSegment & segment, MarkGrid & cloud_marks) const;
 
   /**
    * @brief Changes the scores of the marked cells, keeps them between the limits and remembers
-   * the cells as known.
+   * the cells as known, seen at distance_driven.
    */
-  void UpdateScores(const MarkGrid & frame_marks);
+  void UpdateScores(const MarkGrid & cloud_marks, double distance_driven);
+
+  /**
+   * @brief Makes the cells not seen in the last memory_distance driven unknown again.
+   */
+  void ForgetCellsNotSeenSince(double distance_driven);
 
   /**
    * @return Index (i, j) of the cell that contains position, or nothing outside the grid.
@@ -129,7 +140,9 @@ private:
   const double resolution_;
   Eigen::Vector2d origin_;
   Eigen::ArrayXXd score_grid_;
-  Eigen::ArrayXX<bool> known_grid_;  // Seen in at least one frame since the cell came into the grid
+  Eigen::ArrayXX<bool>
+    known_grid_;  // Seen in at least one point cloud since the cell came into the grid
+  Eigen::ArrayXXd seen_at_grid_;  // Distance driven when the cell was last seen [m]
 };
 
 }  // namespace negative_obstacle_layer

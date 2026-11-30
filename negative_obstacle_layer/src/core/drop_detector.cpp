@@ -60,7 +60,7 @@ DropDetection DropDetector::Detect(
     if (column.points.empty()) {
       continue;
     }
-    const std::optional<ColumnPoint> start_lip = dead_zone.Edge(column.azimuth);
+    const std::optional<ColumnPoint> start_lip = dead_zone.StartLip(column.azimuth);
     if (!start_lip) {
       continue;
     }

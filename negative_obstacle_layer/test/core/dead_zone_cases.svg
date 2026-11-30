@@ -4,7 +4,7 @@
 <text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">DeadZone on the simple robot (test_dead_zone.cpp, side view through the lidar, metres)</text>
 <text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Lilac: the steepest ray of the lidar in that direction. Thick red: the dead zone, ground no ray reaches. Red ring: its edge, the start lip of the column.</text>
 <rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LevelLidarOnLevelGroundGivesTheSameEdgeAllAround</text>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LevelLidarOnLevelGroundGivesTheSameStartLipAllAround</text>
 <text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ground 4 m below; the steepest ray goes 4 m down over 3 m (53.1°)</text>
 <line x1="58.0" y1="220.0" x2="602.0" y2="220.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
 <text x="598.0" y="214.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
@@ -43,7 +43,7 @@
 <text x="778.0" y="372.0" font-size="13" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">behind: no start lip</text>
 <circle cx="970.0" cy="220.0" r="7" fill="#201F24"/>
 <rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OnADownhillTheEdgeInFrontIsFurtherAndLower</text>
+<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OnADownhillTheStartLipInFrontIsFurtherAndLower</text>
 <text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The robot stands on ground falling 1 m in 2 m: z = −4 − x/2; steepest ray 45°</text>
 <line x1="58.0" y1="740.0" x2="602.0" y2="740.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
 <text x="598.0" y="734.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
@@ -71,7 +71,7 @@
 <text x="980.0" y="892.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">(0, −4): start lip right under the lidar</text>
 <circle cx="970.0" cy="740.0" r="7" fill="#201F24"/>
 <rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OnAnUphillTheEdgeInFrontIsNearerAndHigher</text>
+<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OnAnUphillTheStartLipInFrontIsNearerAndHigher</text>
 <text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The robot stands on ground rising 1 m in 3 m ahead: z = −4 + x/3; steepest ray 45°</text>
 <line x1="58.0" y1="1260.0" x2="602.0" y2="1260.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
 <text x="598.0" y="1254.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
@@ -90,7 +90,7 @@
 <text x="362.0" y="1228.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">z = −x meets z = −4 + x/3 at x = 3.</text>
 <text x="362.0" y="1247.2" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Behind the same plane falls away: 6 m.</text>
 <rect x="676" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="690.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LidarThatSeesNothingBelowTheHorizonHasNoEdge</text>
+<text x="690.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LidarThatSeesNothingBelowTheHorizonHasNoStartLip</text>
 <text x="690.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The field of view starts at 0°: the lowest ray is level</text>
 <line x1="698.0" y1="1260.0" x2="1242.0" y2="1260.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
 <text x="1238.0" y="1254.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
