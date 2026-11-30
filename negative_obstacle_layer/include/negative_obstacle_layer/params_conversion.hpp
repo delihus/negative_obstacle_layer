@@ -37,6 +37,13 @@ DropEvidenceFinderParams ToDropEvidenceFinderParams(const Params & params);
  */
 double ToColumnWidth(const Params & params);
 
+/**
+ * @brief Reads the lower edge of the lidar field of view for DeadZone.
+ * @param params Parameters read by the listener.
+ * @return Lower edge of the field of view [rad].
+ */
+double ToLidarMinVerticalAngle(const Params & params);
+
 }  // namespace negative_obstacle_layer
 
 #endif  // NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_PARAMS_CONVERSION_HPP_

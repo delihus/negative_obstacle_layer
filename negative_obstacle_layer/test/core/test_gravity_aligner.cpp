@@ -183,6 +183,49 @@ TEST(TestGravityAligner, WedgeTurnsTheLidarButDoesNotMoveIt)
   ExpectPointNear(Eigen::Vector3d(0.0, 0.0, kSensorHeight), aligner.SensorPosition());
 }
 
+TEST(TestGravityAligner, LevelRobotStandsOnTheGroundBelowTheLidar)
+{
+  const Eigen::Vector3d footprint_on_the_base = Eigen::Vector3d::Zero();
+
+  const GravityAligner aligner(Mount(kNoRotation), kNoRotation, kNorthOfCostmap);
+  const Eigen::Hyperplane<double, 3> plane = aligner.RobotPlane(footprint_on_the_base);
+
+  ExpectPointNear(Eigen::Vector3d::UnitZ(), plane.normal());
+  EXPECT_NEAR(kSensorHeight, plane.signedDistance(Eigen::Vector3d::Zero()), kRoundingTolerance);
+}
+
+TEST(TestGravityAligner, FootprintBelowTheBaseIsTheGround)
+{
+  // Like base_footprint, a wheel radius below base_link: the lidar 3 m above the base, the ground
+  // 1 m below it
+  const Eigen::Vector3d footprint_below_the_base(0.0, 0.0, -1.0);
+
+  const GravityAligner aligner(
+    Mount(kNoRotation, Eigen::Vector3d(0.0, 0.0, 3.0)), kNoRotation, kNorthOfCostmap);
+
+  EXPECT_NEAR(
+    kSensorHeight,
+    aligner.RobotPlane(footprint_below_the_base).signedDistance(Eigen::Vector3d::Zero()),
+    kRoundingTolerance);
+}
+
+TEST(TestGravityAligner, TiltedRobotPlaneLeansWithTheRobot)
+{
+  // The mast stays square to the robot plane, so the lidar is still 5 m above it
+  const GravityAligner aligner(Mount(kNoRotation, kMastTop), Pitch(kTilt), kNorthOfCostmap);
+  const Eigen::Hyperplane<double, 3> plane = aligner.RobotPlane(Eigen::Vector3d::Zero());
+
+  ExpectPointNear(Eigen::Vector3d(0.6, 0.0, 0.8), plane.normal());
+  EXPECT_NEAR(5.0, plane.signedDistance(Eigen::Vector3d::Zero()), kRoundingTolerance);
+}
+
+TEST(TestGravityAligner, WedgeTiltsTheLidarAxis)
+{
+  const GravityAligner aligner(Mount(Pitch(kTilt)), kNoRotation, kNorthOfCostmap);
+
+  ExpectPointNear(Eigen::Vector3d(0.6, 0.0, 0.8), aligner.LidarAxis());
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

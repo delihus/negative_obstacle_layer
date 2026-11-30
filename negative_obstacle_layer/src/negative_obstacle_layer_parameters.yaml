@@ -29,7 +29,14 @@ negative_obstacle_layer:
     type: double
     default_value: 1.0
     description: "Width in [deg] of an azimuth column. Points are tested in order of distance inside each column."
-    validation: { bounds<>: [0.25, 3.0] }
+    validation: { bounds<>: [0.5, 2.0] }
+
+  lidar_min_vertical_angle:
+    type: double
+    default_value: -7.0
+    description: "Lower edge in [deg] of the vertical field of view of the lidar, in its own frame, negative below the plane across its up axis. Sets the dead zone around the robot. From the lidar datasheet: -7 for the Livox MID-360."
+    read_only: true
+    validation: { bounds<>: [-90.0, 0.0] }
 
   min_evidence_length:
     type: double

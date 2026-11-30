@@ -14,9 +14,13 @@ endforeach()
 # Core library: the detection algorithm without ROS
 add_library(
   ${PROJECT_NAME}_core SHARED
-  src/core/column_point.cpp src/core/column_scanner.cpp
-  src/core/column_splitter.cpp src/core/drop_evidence_finder.cpp
-  src/core/gravity_aligner.cpp src/core/passability_floor.cpp)
+  src/core/column_point.cpp
+  src/core/column_scanner.cpp
+  src/core/column_splitter.cpp
+  src/core/dead_zone.cpp
+  src/core/drop_evidence_finder.cpp
+  src/core/gravity_aligner.cpp
+  src/core/passability_floor.cpp)
 target_compile_features(${PROJECT_NAME}_core PUBLIC cxx_std_17)
 target_link_libraries(${PROJECT_NAME}_core PUBLIC Eigen3::Eigen)
 target_include_directories(
@@ -74,6 +78,10 @@ if(BUILD_TESTING)
   target_link_libraries(${PROJECT_NAME}_test_column_scanner
                         ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_column_scanner PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_dead_zone test/core/test_dead_zone.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_dead_zone ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_dead_zone PRIVATE test)
 
   ament_add_gtest(${PROJECT_NAME}_test_gravity_aligner
                   test/core/test_gravity_aligner.cpp)
