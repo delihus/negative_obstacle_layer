@@ -7,8 +7,8 @@
 <text x="36.0" y="106.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TestColumnSplitter: which column</text>
 <text x="36.0" y="126.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">every point lands in its quarter, sorted by distance</text>
 <rect x="584.0" y="80" width="544.0" height="594.0" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
-<text x="600.0" y="106.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">TestCropWindow and PointsOutsideTheCostmapAreDropped</text>
-<text x="600.0" y="126.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">only points above the window go on</text>
+<text x="600.0" y="106.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">PointsOutsideTheCostmapAreDropped</text>
+<text x="600.0" y="126.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">only points above the costmap window (Eigen::AlignedBox2d) go on</text>
 <rect x="40.0" y="402.0" width="252.0" height="252.0" fill="#EFEFEF"/>
 <rect x="292.0" y="402.0" width="252.0" height="252.0" fill="#FFFFFF"/>
 <rect x="292.0" y="150.0" width="252.0" height="252.0" fill="#EFEFEF"/>
