@@ -95,6 +95,31 @@ TEST(TestDeadZone, OnADownhillTheEdgeInFrontIsFurtherAndLower)
   ExpectLipNear({4.0, -4.0}, dead_zone.Edge(kLeft));
 }
 
+TEST(TestDeadZone, OnAnUphillTheEdgeInFrontIsNearerAndHigher)
+{
+  // The robot stands on ground that rises 1 m in 3 m ahead: z = -4 + x / 3
+  const Eigen::Hyperplane<double, 3> uphill(
+    Eigen::Vector3d(-1.0, 0.0, 3.0).normalized(), Eigen::Vector3d(0.0, 0.0, -kSensorHeight));
+  const double ray_at_45_deg = -M_PI / 4.0;
+
+  const DeadZone dead_zone(uphill, kLevelLidar, ray_at_45_deg);
+
+  // Ahead the 45 deg ray z = -x meets the rising ground at x = 3; behind the same plane falls
+  // away and the ray meets it at 6 m
+  ExpectLipNear({3.0, -3.0}, dead_zone.Edge(kAhead));
+  ExpectLipNear({6.0, -6.0}, dead_zone.Edge(kBehind));
+}
+
+TEST(TestDeadZone, LidarThatSeesNothingBelowTheHorizonHasNoEdge)
+{
+  // The lowest ray is level, so it runs along the level ground and never meets it
+  const double horizon = 0.0;
+
+  const DeadZone dead_zone(kLevelGround, kLevelLidar, horizon);
+
+  EXPECT_FALSE(dead_zone.Edge(kAhead).has_value());
+}
+
 TEST(TestDeadZone, LidarThatSeesStraightDownHasNoDeadZone)
 {
   const double straight_down = -M_PI / 2.0;

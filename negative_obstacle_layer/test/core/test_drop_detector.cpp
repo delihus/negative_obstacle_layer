@@ -200,6 +200,29 @@ TEST(TestDropDetector, EmptyColumnsGiveNothing)
   EXPECT_EQ(8u, detection.ground.size());
 }
 
+TEST(TestDropDetector, ColumnWithoutAStartLipGivesNothing)
+{
+  // The lidar leans 36.9 deg forward on a wedge and its view starts 16.3 deg below the plane
+  // across its axis, so behind the robot its lowest ray points 20.6 deg up and never reaches the
+  // ground (TestDeadZone). The column behind can still have points above that ray, e.g. on a wall
+  // 4 m behind and 2 m above the lidar (26.6 deg up). They have no start lip to be tested against.
+  const double tilt = std::atan2(3.0, 4.0);
+  const Eigen::Quaterniond wedge(Eigen::AngleAxisd(tilt, Eigen::Vector3d::UnitY()));
+  Eigen::Isometry3d mount = Eigen::Isometry3d::Identity();
+  mount.translate(Eigen::Vector3d(0.0, 0.0, kSensorHeight));
+  mount.rotate(wedge);
+  const GravityAligner aligner(mount, Eigen::Quaterniond::Identity(), kNorthOfCostmap);
+  const DropDetector detector(
+    DropDetectorParams{IdealLidarParams(), kColumnWidth, tilt + kSteepestRay});
+  const Eigen::Vector3d wall_behind_in_lidar = wedge.inverse() * OnTheColumn(kBehind, 4.0, 2.0);
+
+  const DropDetection detection = detector.Detect(
+    {wall_behind_in_lidar}, aligner, kFootprintOnTheBase, kBase, kLargeCostmap);
+
+  EXPECT_TRUE(detection.evidence.empty());
+  EXPECT_TRUE(detection.ground.empty());
+}
+
 TEST(TestDropDetector, HeadingTurnsTheDetectionIntoTheCostmapAxes)
 {
   // The robot faces the y axis of the costmap, so the column at 1 deg of the lidar is at 91 deg

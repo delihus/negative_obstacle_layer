@@ -49,3 +49,33 @@ negative_obstacle_layer:
     default_value: 0.03
     description: "Smallest depth in [m] of the ray end below the passability floor."
     validation: { bounds<>: [0.0, 0.3] }
+
+  drop_score_evidence:
+    type: double
+    default_value: 1.95
+    description: "Added to the drop score of a cell for a frame with evidence in it. The score is the log-odds that the cell is a drop, 0 when nothing is known; 1.95 is ln 7."
+    validation: { bounds<>: [0.5, 4.0] }
+
+  drop_score_ground:
+    type: double
+    default_value: 1.10
+    description: "Taken from the drop score of a cell for a frame with ground hits and no evidence in it (ln 3)."
+    validation: { bounds<>: [0.2, 4.0] }
+
+  drop_score_threshold:
+    type: double
+    default_value: 2.20
+    description: "A cell is a drop above this score (ln 9). With the defaults, two frames with evidence make a drop."
+    validation: { bounds<>: [0.5, 6.0] }
+
+  drop_score_max:
+    type: double
+    default_value: 3.90
+    description: "Highest drop score of a cell. Together with drop_score_ground it sets how many ground frames clear a drop."
+    validation: { bounds<>: [1.0, 8.0] }
+
+  drop_score_min:
+    type: double
+    default_value: -2.0
+    description: "Lowest drop score of a cell."
+    validation: { bounds<>: [-6.0, 0.0] }

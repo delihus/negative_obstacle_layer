@@ -105,6 +105,19 @@ TEST_F(TestParamsConversion, DropDetectorGetsAllSettings)
   EXPECT_DOUBLE_EQ(-M_PI / 4.0, params.lidar_min_vertical_angle);
 }
 
+TEST_F(TestParamsConversion, DropGridGetsTheDropScoreDefaults)
+{
+  // Defaults from the YAML: ln 7, ln 3, ln 9 and the two limits
+  const negative_obstacle_layer::DropGridParams grid =
+    negative_obstacle_layer::ToDropGridParams(param_listener_->get_params());
+
+  EXPECT_DOUBLE_EQ(1.95, grid.evidence_step);
+  EXPECT_DOUBLE_EQ(1.10, grid.ground_step);
+  EXPECT_DOUBLE_EQ(2.20, grid.drop_threshold);
+  EXPECT_DOUBLE_EQ(3.90, grid.max_score);
+  EXPECT_DOUBLE_EQ(-2.0, grid.min_score);
+}
+
 TEST_F(TestParamsConversion, TunableParametersHaveSliderRanges)
 {
   // bounds<> of min_evidence_depth in the YAML; rqt_reconfigure draws a slider over this range
