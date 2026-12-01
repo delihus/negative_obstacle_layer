@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <iostream>
 #include <memory>
+#include <stdexcept>
 
 #include "rclcpp/rclcpp.hpp"
 
@@ -21,7 +23,17 @@
 int main(int argc, char ** argv)
 {
   rclcpp::init(argc, argv);
-  rclcpp::spin(std::make_shared<negative_obstacle_layer::NegativeObstacleNode>());
+
+  auto negative_obstacle_node = std::make_shared<negative_obstacle_layer::NegativeObstacleNode>();
+
+  try {
+    rclcpp::spin(negative_obstacle_node);
+  } catch (const std::runtime_error & e) {
+    std::cerr << "[" << negative_obstacle_node->get_name() << "] Caught exception: " << e.what()
+              << std::endl;
+  }
+
+  std::cout << "[" << negative_obstacle_node->get_name() << "] Shutting down" << std::endl;
   rclcpp::shutdown();
   return 0;
 }
