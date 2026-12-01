@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="1660" viewBox="0 0 1310 1660" font-family="Barlow, Arial, sans-serif" font-size="14" fill="#201F24">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
+<rect width="1310" height="1660" fill="#FFFFFF"/>
+<text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">DeadZone on the simple robot (test_dead_zone.cpp, side view through the lidar, metres)</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Lilac: the steepest ray of the lidar in that direction. Thick red: the dead zone, ground no ray reaches. Red ring: its edge, the start lip of the column.</text>
+<rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LevelLidarOnLevelGroundGivesTheSameStartLipAllAround</text>
+<text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ground 4 m below; the steepest ray goes 4 m down over 3 m (53.1°)</text>
+<line x1="58.0" y1="220.0" x2="602.0" y2="220.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="598.0" y="214.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
+<polygon points="58.0,348.0 602.0,348.0 602.0,540.0 58.0,540.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="58.0,348.0 602.0,348.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<line x1="234.0" y1="348.0" x2="426.0" y2="348.0" stroke="#D0112B" stroke-width="8"/>
+<line x1="330.0" y1="220.0" x2="426.0" y2="348.0" stroke="#718CFD" stroke-width="2"/>
+<line x1="330.0" y1="220.0" x2="234.0" y2="348.0" stroke="#718CFD" stroke-width="2"/>
+<line x1="330.0" y1="220.0" x2="522.0" y2="476.0" stroke="#718CFD" stroke-width="2"/>
+<text x="518.0" y="494.0" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">steepest ray, 53.1° down</text>
+<circle cx="426.0" cy="348.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="434.0" y="372.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">(3, −4)</text>
+<circle cx="234.0" cy="348.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="226.0" y="372.0" font-size="13" fill="#D0112B" text-anchor="end" font-weight="bold" font-style="normal">(3, −4) behind too</text>
+<circle cx="330.0" cy="220.0" r="7" fill="#201F24"/>
+<text x="340.0" y="212.0" font-size="13" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">lidar</text>
+<text x="67.6" y="418.4" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The same edge in every azimuth:</text>
+<text x="67.6" y="437.6" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">ahead, to the left and at −135°.</text>
+<rect x="676" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LidarTiltedForward: SeesSteeperInFront, SeesNoGroundBehind</text>
+<text x="690.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Lidar axis leans 36.9° forward; its view starts 16.3° below the plane across the axis</text>
+<line x1="698.0" y1="220.0" x2="1242.0" y2="220.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="1238.0" y="214.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
+<polygon points="698.0,348.0 1242.0,348.0 1242.0,540.0 698.0,540.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="698.0,348.0 1242.0,348.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<line x1="698.0" y1="348.0" x2="1066.0" y2="348.0" stroke="#D0112B" stroke-width="8"/>
+<line x1="970.0" y1="220.0" x2="1019.9" y2="153.4" stroke="#2F303B" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1027.9" y="153.4" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">lidar axis</text>
+<line x1="970.0" y1="220.0" x2="1066.0" y2="348.0" stroke="#718CFD" stroke-width="2"/>
+<line x1="970.0" y1="220.0" x2="1162.0" y2="476.0" stroke="#718CFD" stroke-width="2"/>
+<text x="1158.0" y="494.0" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">53.1° down in front</text>
+<line x1="970.0" y1="220.0" x2="778.0" y2="147.8" stroke="#718CFD" stroke-width="2"/>
+<text x="778.0" y="167.8" font-size="12" fill="#718CFD" text-anchor="start" font-weight="bold" font-style="normal">20.6° up behind</text>
+<circle cx="1066.0" cy="348.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="1074.0" y="372.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">(3, −4)</text>
+<text x="778.0" y="372.0" font-size="13" fill="#D0112B" text-anchor="middle" font-weight="normal" font-style="normal">behind: no start lip</text>
+<circle cx="970.0" cy="220.0" r="7" fill="#201F24"/>
+<rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OnADownhillTheStartLipInFrontIsFurtherAndLower</text>
+<text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The robot stands on ground falling 1 m in 2 m: z = −4 − x/2; steepest ray 45°</text>
+<line x1="58.0" y1="740.0" x2="602.0" y2="740.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="598.0" y="734.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
+<polygon points="58.0,732.0 602.0,1004.0 602.0,1060.0 58.0,1060.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="58.0,732.0 602.0,1004.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<line x1="330.0" y1="868.0" x2="586.0" y2="996.0" stroke="#D0112B" stroke-width="8"/>
+<line x1="330.0" y1="740.0" x2="586.0" y2="996.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="586.0" cy="996.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="578.0" y="1024.0" font-size="13" fill="#D0112B" text-anchor="end" font-weight="bold" font-style="normal">(8, −8)</text>
+<circle cx="330.0" cy="868.0" r="5" fill="#2F303B"/>
+<text x="320.0" y="860.0" font-size="12" fill="#201F24" text-anchor="end" font-weight="normal" font-style="normal">ground under the lidar</text>
+<circle cx="330.0" cy="740.0" r="7" fill="#201F24"/>
+<text x="362.0" y="688.8" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ground falling away ahead takes the edge further:</text>
+<text x="362.0" y="708.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">the 45° ray z = −x meets z = −4 − x/2 at x = 8.</text>
+<text x="362.0" y="727.2" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">To the left the ground is level: (4, −4).</text>
+<rect x="676" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LidarThatSeesStraightDownHasNoDeadZone</text>
+<text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The field of view reaches −90°</text>
+<line x1="698.0" y1="740.0" x2="1242.0" y2="740.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="1238.0" y="734.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
+<polygon points="698.0,868.0 1242.0,868.0 1242.0,1060.0 698.0,1060.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="698.0,868.0 1242.0,868.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<line x1="970.0" y1="740.0" x2="970.0" y2="868.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="970.0" cy="868.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="980.0" y="892.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">(0, −4): start lip right under the lidar</text>
+<circle cx="970.0" cy="740.0" r="7" fill="#201F24"/>
+<rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">OnAnUphillTheStartLipInFrontIsNearerAndHigher</text>
+<text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The robot stands on ground rising 1 m in 3 m ahead: z = −4 + x/3; steepest ray 45°</text>
+<line x1="58.0" y1="1260.0" x2="602.0" y2="1260.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="598.0" y="1254.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
+<polygon points="58.0,1478.7 602.0,1297.3 602.0,1580.0 58.0,1580.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="58.0,1478.7 602.0,1297.3" fill="none" stroke="#201F24" stroke-width="3"/>
+<line x1="138.0" y1="1452.0" x2="426.0" y2="1356.0" stroke="#D0112B" stroke-width="8"/>
+<line x1="330.0" y1="1260.0" x2="426.0" y2="1356.0" stroke="#718CFD" stroke-width="2"/>
+<line x1="330.0" y1="1260.0" x2="138.0" y2="1452.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="426.0" cy="1356.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="436.0" y="1346.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">(3, −3) ahead</text>
+<circle cx="138.0" cy="1452.0" r="7" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
+<text x="128.0" y="1442.0" font-size="13" fill="#D0112B" text-anchor="end" font-weight="bold" font-style="normal">(6, −6) behind</text>
+<circle cx="330.0" cy="1388.0" r="5" fill="#2F303B"/>
+<circle cx="330.0" cy="1260.0" r="7" fill="#201F24"/>
+<text x="362.0" y="1208.8" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ground rising ahead meets the ray sooner:</text>
+<text x="362.0" y="1228.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">z = −x meets z = −4 + x/3 at x = 3.</text>
+<text x="362.0" y="1247.2" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Behind the same plane falls away: 6 m.</text>
+<rect x="676" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
+<text x="690.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">LidarThatSeesNothingBelowTheHorizonHasNoStartLip</text>
+<text x="690.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The field of view starts at 0°: the lowest ray is level</text>
+<line x1="698.0" y1="1260.0" x2="1242.0" y2="1260.0" stroke="#969696" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="1238.0" y="1254.0" font-size="12" fill="#969696" text-anchor="end" font-weight="normal" font-style="normal">x</text>
+<polygon points="698.0,1388.0 1242.0,1388.0 1242.0,1580.0 698.0,1580.0" fill="#AEB5C3" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<polyline points="698.0,1388.0 1242.0,1388.0" fill="none" stroke="#201F24" stroke-width="3"/>
+<line x1="698.0" y1="1388.0" x2="1242.0" y2="1388.0" stroke="#D0112B" stroke-width="8"/>
+<line x1="970.0" y1="1260.0" x2="1235.6" y2="1260.0" stroke="#718CFD" stroke-width="2"/>
+<text x="1231.6" y="1250.0" font-size="12" fill="#718CFD" text-anchor="end" font-weight="bold" font-style="normal">lowest ray, level</text>
+<line x1="970.0" y1="1260.0" x2="704.4" y2="1260.0" stroke="#718CFD" stroke-width="2"/>
+<circle cx="970.0" cy="1260.0" r="7" fill="#201F24"/>
+<text x="970.0" y="1414.0" font-size="13" fill="#D0112B" text-anchor="middle" font-weight="bold" font-style="normal">no ray reaches the ground: no start lip</text>
+</svg>

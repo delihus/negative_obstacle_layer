@@ -1,0 +1,42 @@
+---
+name: Run unit tests
+
+on:
+  push:
+    branches:
+      - main
+      - devel
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Run unit tests
+    runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy-ros-base
+
+    steps:
+      - name: Install ROS development tools
+        run: |
+          apt-get update && apt-get install -y \
+            ros-dev-tools \
+            python3-colcon-coveragepy-result \
+            python3-colcon-lcov-result
+
+      - name: Build and test
+        uses: ros-tooling/action-ros-ci@v0.3
+        with:
+          target-ros2-distro: jazzy
+          import-token: ${{ secrets.GITHUB_TOKEN }}
+          colcon-defaults: |
+            {
+              "build": {
+                "packages-up-to": ["negative_obstacle_layer"],
+                "cmake-args": ["-DCMAKE_BUILD_TYPE=Release"]
+              },
+              "test": {
+                "packages-up-to": ["negative_obstacle_layer"]
+              }
+            }

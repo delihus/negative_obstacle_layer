@@ -1,0 +1,129 @@
+negative_obstacle_layer:
+  pointcloud_topic:
+    type: string
+    default_value: "lidar/livox/points"
+    description: "Input point cloud topic, without points on the robot itself."
+    read_only: true
+
+  imu_topic:
+    type: string
+    default_value: "imu/data"
+    description: "Input IMU topic with orientation, used to align each point cloud with gravity."
+    read_only: true
+
+  footprint_frame:
+    type: string
+    default_value: "base_footprint"
+    description: "Frame on the ground under the robot. The dead zone around the robot lies on its plane."
+    read_only: true
+
+  expected_update_rate:
+    type: double
+    default_value: 0.2
+    description: "Maximum time in [s] between point clouds. Beyond it the layer reports itself as not current and the node publishes an empty grid."
+    validation: { bounds<>: [0.05, 2.0] }
+
+  max_step_down:
+    type: double
+    default_value: 0.10
+    description: "Highest step down in [m] the robot drives over. From the robot's design, not tuned on data."
+    read_only: true
+    validation: { bounds<>: [0.0, 1.0] }
+
+  max_slope:
+    type: double
+    default_value: 20.0
+    description: "Steepest slope in [deg] the robot drives down, from the horizontal. From the robot's design, not tuned on data."
+    read_only: true
+    validation: { bounds<>: [0.0, 60.0] }
+
+  range_noise:
+    type: double
+    default_value: 0.02
+    description: "Standard deviation of the lidar range in [m]."
+    validation: { bounds<>: [0.005, 0.10] }
+
+  noise_margin:
+    type: double
+    default_value: 3.0
+    description: "How many standard deviations of noise the depth of a ray end below the passability floor must exceed to count as evidence. The noise of that depth is range_noise * sqrt(sin^2 of the ground point ray + sin^2 of the end ray)."
+    validation: { bounds<>: [1.0, 6.0] }
+
+  column_width:
+    type: double
+    default_value: 1.0
+    description: "Width in [deg] of an azimuth column. Points are tested in order of distance inside each column."
+    validation: { bounds<>: [0.5, 2.0] }
+
+  lidar_min_vertical_angle:
+    type: double
+    default_value: -7.0
+    description: "Lower edge in [deg] of the vertical field of view of the lidar, in its own frame, negative below the plane across its up axis. Sets the dead zone around the robot. From the lidar datasheet: -7 for the Livox MID-360."
+    read_only: true
+    validation: { bounds<>: [-90.0, 0.0] }
+
+  lidar_max_vertical_angle:
+    type: double
+    default_value: 52.0
+    description: "Upper edge in [deg] of the vertical field of view of the lidar, in its own frame. On a lidar mounted upside down, as on the Panther, this edge looks down and sets the dead zone. From the lidar datasheet: 52 for the Livox MID-360."
+    read_only: true
+    validation: { bounds<>: [0.0, 90.0] }
+
+  max_range:
+    type: double
+    default_value: 15.0
+    description: "Points farther than this in [m] from the lidar, along x or y, are dropped. Larger than the costmap on purpose: evidence of a wide ditch ends on its far wall, a few metres beyond the edge in the costmap."
+    validation: { bounds<>: [2.0, 40.0] }
+
+  min_evidence_length:
+    type: double
+    default_value: 0.10
+    description: "Shortest horizontal length in [m] of a ray segment below the passability floor."
+    validation: { bounds<>: [0.0, 0.5] }
+
+  min_evidence_depth:
+    type: double
+    default_value: 0.03
+    description: "Smallest depth in [m] of the ray end below the passability floor."
+    validation: { bounds<>: [0.0, 0.3] }
+
+  drop_score_evidence:
+    type: double
+    default_value: 1.95
+    description: "Added to the drop score of a cell for a point cloud with evidence in it. The score is the log-odds that the cell is a drop, 0 when nothing is known; 1.95 is ln 7."
+    validation: { bounds<>: [0.5, 4.0] }
+
+  drop_score_ground:
+    type: double
+    default_value: 1.10
+    description: "Taken from the drop score of a cell for a point cloud with ground hits and no evidence in it (ln 3)."
+    validation: { bounds<>: [0.2, 4.0] }
+
+  drop_score_threshold:
+    type: double
+    default_value: 2.20
+    description: "A cell is a drop above this score (ln 9). With the defaults, two point clouds with evidence make a drop."
+    validation: { bounds<>: [0.5, 6.0] }
+
+  drop_score_max:
+    type: double
+    default_value: 3.90
+    description: "Highest drop score of a cell. Together with drop_score_ground it sets how many ground point clouds clear a drop."
+    validation: { bounds<>: [1.0, 8.0] }
+
+  drop_score_min:
+    type: double
+    default_value: -2.0
+    description: "Lowest drop score of a cell."
+    validation: { bounds<>: [-6.0, 0.0] }
+
+  memory_distance:
+    type: double
+    default_value: 1.0
+    description: "Distance driven in [m] after which a cell that is not seen again returns to unknown. Odometry drifts on slopes, so an old drop would end up in the wrong place. Standing still never forgets."
+    validation: { bounds<>: [0.0, 5.0] }
+
+  publish_debug:
+    type: bool
+    default_value: true
+    description: "Publish the debug topics: ground and evidence of the latest point cloud, drop score of the grid."
