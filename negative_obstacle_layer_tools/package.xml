@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>negative_obstacle_layer_tools</name>
+  <version>0.0.0</version>
+  <description>Launch files, Panther configurations and RViz view for running negative_obstacle_node on recordings</description>
+  <maintainer email="jakub.delicat@husarion.com">Jakub Delicat</maintainer>
+  <license>Apache License 2.0</license>
+
+  <url type="website">https://husarion.com</url>
+
+  <author email="jakub.delicat@husarion.com">Jakub Delicat</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>negative_obstacle_layer</exec_depend>
+  <exec_depend>pointcloud_crop_box</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

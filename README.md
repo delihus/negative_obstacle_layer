@@ -5,6 +5,8 @@ A Nav2 costmap layer that marks holes, ditches and drop-offs (negative obstacles
 > [!NOTE]
 > Work in progress. The core library without ROS is written and tested: gravity alignment, azimuth columns, the start lip at the edge of the dead zone, the ray test and the drop grid with memory. The ROS adapter, the standalone node and the Nav2 layer are not written yet, so the topics and the parameters not yet in the YAML below describe the planned interface. Requirements: `zalozenia.md` (version 0.4). Method and math: `metoda.pdf` (version 0.3). Both live in `specs/2026-11-21-negatywne-przeszkody-lidar/` of the agent-space repository.
 
+The repository has two packages: `negative_obstacle_layer` with the core, the layer and the node, and [`negative_obstacle_layer_tools`](./negative_obstacle_layer_tools/README.md) with the launch file, configurations and RViz view for running the node on recordings.
+
 The package was designed for the Husarion Panther with a Livox MID-360. The layer itself is not tied to a robot: the robot and sensor enter only through parameters and TF.
 
 ## How It Works
@@ -135,13 +137,7 @@ The grid size, resolution, `global_frame` and `robot_base_frame` come from the c
 
 Standalone instance of the same core for development and tests: rosbag in, grid and debug topics out. It does not need Nav2 running. During development it runs next to a recording played in a loop (`just bag`) and RViz (`just rviz`).
 
-[`launch/negative_obstacle_node.launch.yaml`](./negative_obstacle_layer/launch/negative_obstacle_node.launch.yaml) starts it with `pointcloud_crop_box` in front, as in HONP. The `namespace` argument (default: `ROBOT_NAMESPACE`) works as in HONP launch files: both nodes run in the namespace, topics in the configuration files are relative to it, and the frames get it as a prefix (`panther/base_link`). For the Panther recordings:
-
-```bash
-ros2 launch negative_obstacle_layer negative_obstacle_node.launch.yaml namespace:=panther
-```
-
-The result is then on `/panther/negative_obstacle_node/costmap`.
+A launch file for it is in [`negative_obstacle_layer_tools`](./negative_obstacle_layer_tools/README.md).
 
 #### Subscribers
 
@@ -212,7 +208,9 @@ Output:
 
 ## Configuration Files
 
-- [`config/negative_obstacle_layer.yaml`](./config/negative_obstacle_layer.yaml): Example local costmap configuration for the Panther with a MID-360.
+- `config/negative_obstacle_layer.yaml`: Example local costmap configuration for the Panther with a MID-360 (planned, together with the layer).
+
+Configurations of the node are in [`negative_obstacle_layer_tools`](./negative_obstacle_layer_tools/README.md).
 
 The layer goes after STVL and before inflation in the local costmap:
 
@@ -238,7 +236,7 @@ Tunable parameters are declared with ranges, so `rqt_reconfigure` shows them as 
 
 ```bash
 just bag <path_to_rosbag>                              # recording in a loop, with its own clock
-ros2 launch negative_obstacle_layer negative_obstacle_node.launch.yaml namespace:=panther  # the detector
+ros2 launch negative_obstacle_layer_tools negative_obstacle_node.launch.yaml namespace:=panther  # the detector
 just rviz                                              # package view in RViz
 just sliders                                           # rqt_reconfigure; pick negative_obstacle_node on the left
 ```
@@ -254,7 +252,7 @@ Tuned values are saved with `ros2 param dump /panther/negative_obstacle_node > t
 ## Development Tools
 
 - [`justfile`](./justfile): `just build` builds the package in the surrounding colcon workspace and links `compile_commands.json` for clangd, `just test` runs the tests, `just bag <path> [rate]` plays a rosbag in a loop with its own clock, `just rviz` opens the package view, `just sliders` opens `rqt_reconfigure`.
-- [`rviz/negative_obstacle.rviz`](./rviz/negative_obstacle.rviz): RViz view with the lidar cloud coloured by height, robot model, odometry and local costmap. Frames and topics are set for the Panther (`panther/odom`, `/panther/lidar/livox/points`); change them for another robot.
+- [`negative_obstacle_layer_tools`](./negative_obstacle_layer_tools/README.md): launch file, configurations and RViz view for the node.
 
 ## Build from Source
 
@@ -271,7 +269,7 @@ rosdep install --from-paths src -y -i
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --packages-select negative_obstacle_layer --cmake-args -DCMAKE_BUILD_TYPE=Release
+colcon build --symlink-install --packages-select negative_obstacle_layer negative_obstacle_layer_tools --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
 ### Test
