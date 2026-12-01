@@ -6,6 +6,10 @@ A Nav2 costmap layer that finds holes, ditches and drop-offs (negative obstacles
 
 *The standalone node on the recording `row_zachod` from the HONP depot simulation: the robot stands about 1 m before a ditch 3 m deep. Magenta cells are drops in the grid, blue lines the drop evidence of the latest point cloud.*
 
+![The same place in Gazebo, seen from the side: the Panther (red box) stands on the bank of the ditch west of the depot, which runs to the left into the distance.](docs/gazebo_ditch.png)
+
+*The same place in the Gazebo world, seen from the side: the Panther (red box) stands on the bank of the ditch, which runs to the left. From above the lidar this is the magenta band in front of the robot.*
+
 > [!NOTE]
 > Work in progress. Written and tested: the detector, the standalone node for recordings and a first Nav2 layer. Not yet: motion correction, coverage of the stop zone and a few debug topics, marked *(planned)* in the [package reference](negative_obstacle_layer/README.md).
 
