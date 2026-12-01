@@ -34,14 +34,15 @@ namespace negative_obstacle_layer
 DropDetector::DropDetector(const DropDetectorParams & params)
 : splitter_(params.column_width),
   classifier_(params.evidence),
-  lidar_min_vertical_angle_(params.lidar_min_vertical_angle)
+  lidar_min_vertical_angle_(params.lidar_min_vertical_angle),
+  lidar_max_vertical_angle_(params.lidar_max_vertical_angle),
+  window_(Eigen::Vector2d::Constant(-params.max_range), Eigen::Vector2d::Constant(params.max_range))
 {
 }
 
 DropDetection DropDetector::Detect(
   const std::vector<Eigen::Vector3d> & points, const GravityAligner & aligner,
-  const Eigen::Vector3d & footprint_in_base, const Eigen::Vector2d & base_position,
-  const Eigen::AlignedBox2d & costmap) const
+  const Eigen::Vector3d & footprint_in_base, const Eigen::Vector2d & base_position) const
 {
   std::vector<Eigen::Vector3d> levelled;
   levelled.reserve(points.size());
@@ -49,14 +50,13 @@ DropDetection DropDetector::Detect(
     levelled.push_back(aligner.Align(point));
   }
 
-  // The columns are around the lidar, so the costmap window moves to be relative to it
   const Eigen::Vector2d lidar = base_position + aligner.SensorPosition().head<2>();
-  const Eigen::AlignedBox2d window(costmap.min() - lidar, costmap.max() - lidar);
   const DeadZone dead_zone(
-    aligner.RobotPlane(footprint_in_base), aligner.LidarAxis(), lidar_min_vertical_angle_);
+    aligner.RobotPlane(footprint_in_base), aligner.LidarAxis(), lidar_min_vertical_angle_,
+    lidar_max_vertical_angle_);
 
   DropDetection detection;
-  for (const AzimuthColumn & column : splitter_.Split(levelled, window)) {
+  for (const AzimuthColumn & column : splitter_.Split(levelled, window_)) {
     if (column.points.empty()) {
       continue;
     }

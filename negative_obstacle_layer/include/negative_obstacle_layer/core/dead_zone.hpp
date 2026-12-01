@@ -42,10 +42,12 @@ public:
    * @param lidar_axis Up axis of the lidar, from GravityAligner::LidarAxis().
    * @param min_vertical_angle Lower edge of the vertical field of view of the lidar, measured in
    * its own frame from the plane across its up axis [rad], negative below it.
+   * @param max_vertical_angle Upper edge of the vertical field of view, measured the same way
+   * [rad]. On a lidar mounted upside down, as on the Panther, this edge looks down.
    */
   DeadZone(
     const Eigen::Hyperplane<double, 3> & robot_plane, const Eigen::Vector3d & lidar_axis,
-    double min_vertical_angle);
+    double min_vertical_angle, double max_vertical_angle);
 
   /**
    * @brief Finds the start lip of a column: where the steepest ray of the lidar in its azimuth
@@ -57,9 +59,16 @@ public:
   std::optional<ColumnPoint> StartLip(double azimuth) const;
 
 private:
+  /**
+   * @return Angle above the horizontal of the lowest ray of the field of view in this azimuth
+   * [rad], or nothing when no ray of the field of view has this azimuth.
+   */
+  std::optional<double> LowestRayAngle(double azimuth) const;
+
   const Eigen::Hyperplane<double, 3> robot_plane_;
   const Eigen::Vector3d lidar_axis_;
   const double min_vertical_angle_sin_;
+  const double max_vertical_angle_sin_;
 };
 
 }  // namespace negative_obstacle_layer

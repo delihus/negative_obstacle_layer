@@ -40,10 +40,16 @@ double ToLidarMinVerticalAngle(const Params & params)
   return params.lidar_min_vertical_angle * M_PI / 180.0;
 }
 
+double ToLidarMaxVerticalAngle(const Params & params)
+{
+  return params.lidar_max_vertical_angle * M_PI / 180.0;
+}
+
 DropDetectorParams ToDropDetectorParams(const Params & params)
 {
   return DropDetectorParams{
-    ToDropEvidenceFinderParams(params), ToColumnWidth(params), ToLidarMinVerticalAngle(params)};
+    ToDropEvidenceFinderParams(params), ToColumnWidth(params), ToLidarMinVerticalAngle(params),
+    ToLidarMaxVerticalAngle(params), params.max_range};
 }
 
 DropGridParams ToDropGridParams(const Params & params)

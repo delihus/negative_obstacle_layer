@@ -103,6 +103,8 @@ TEST_F(TestParamsConversion, DropDetectorGetsAllSettings)
   EXPECT_DOUBLE_EQ(kRangeNoise, params.evidence.range_noise);
   EXPECT_DOUBLE_EQ(M_PI / 90.0, params.column_width);
   EXPECT_DOUBLE_EQ(-M_PI / 4.0, params.lidar_min_vertical_angle);
+  EXPECT_DOUBLE_EQ(52.0 * M_PI / 180.0, params.lidar_max_vertical_angle);
+  EXPECT_DOUBLE_EQ(15.0, params.max_range);
 }
 
 TEST_F(TestParamsConversion, DropGridGetsTheDropScoreDefaults)

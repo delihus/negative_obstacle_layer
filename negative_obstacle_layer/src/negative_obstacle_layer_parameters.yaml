@@ -62,6 +62,19 @@ negative_obstacle_layer:
     read_only: true
     validation: { bounds<>: [-90.0, 0.0] }
 
+  lidar_max_vertical_angle:
+    type: double
+    default_value: 52.0
+    description: "Upper edge in [deg] of the vertical field of view of the lidar, in its own frame. On a lidar mounted upside down, as on the Panther, this edge looks down and sets the dead zone. From the lidar datasheet: 52 for the Livox MID-360."
+    read_only: true
+    validation: { bounds<>: [0.0, 90.0] }
+
+  max_range:
+    type: double
+    default_value: 15.0
+    description: "Points farther than this in [m] from the lidar, along x or y, are dropped. Larger than the costmap on purpose: evidence of a wide ditch ends on its far wall, a few metres beyond the edge in the costmap."
+    validation: { bounds<>: [2.0, 40.0] }
+
   min_evidence_length:
     type: double
     default_value: 0.10
@@ -109,3 +122,8 @@ negative_obstacle_layer:
     default_value: 1.0
     description: "Distance driven in [m] after which a cell that is not seen again returns to unknown. Odometry drifts on slopes, so an old drop would end up in the wrong place. Standing still never forgets."
     validation: { bounds<>: [0.0, 5.0] }
+
+  publish_debug:
+    type: bool
+    default_value: true
+    description: "Publish the debug topics: ground and evidence of the latest point cloud, drop score of the grid."

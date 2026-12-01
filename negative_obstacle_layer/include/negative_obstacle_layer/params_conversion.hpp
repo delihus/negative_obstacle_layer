@@ -47,6 +47,13 @@ double ToColumnWidth(const Params & params);
 double ToLidarMinVerticalAngle(const Params & params);
 
 /**
+ * @brief Reads the upper edge of the lidar field of view for DeadZone.
+ * @param params Parameters read by the listener.
+ * @return Upper edge of the field of view [rad].
+ */
+double ToLidarMaxVerticalAngle(const Params & params);
+
+/**
  * @brief Collects all settings of DropDetector.
  * @param params Parameters read by the listener.
  * @return Settings of DropDetector, angles in radians.
