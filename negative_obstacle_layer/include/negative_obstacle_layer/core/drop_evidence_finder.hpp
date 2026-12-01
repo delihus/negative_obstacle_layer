@@ -37,8 +37,9 @@ struct DropEvidenceFinderParams
  */
 struct DropEvidence
 {
+  double lip_rho;      // Last ground before the drop, where the evidence starts [m]
   double descent_rho;  // Where the ray goes below the passability floor [m]
-  double end_rho;      // Ray end moved back towards the sensor by the noise margin [m]
+  double end_rho;      // Ray end [m]
   double length;       // Horizontal length from the descent to the ray end [m]
   double depth;        // Depth of the ray end below the passability floor [m]
 };
@@ -46,10 +47,15 @@ struct DropEvidence
 /**
  * @brief Checks single rays for evidence of a drop.
  *
- * Range noise moves a point along its ray. To keep noise from producing evidence, the lip is moved
- * away from the sensor and the hit towards it, both by noise_margin * range_noise. A ray gives
- * evidence when its moved end lies beyond the point where it goes below the passability floor,
- * and the part below is long enough (min_evidence_length) or deep enough (min_evidence_depth).
+ * A ray gives evidence when its end lies below the passability floor by more than the noise
+ * margin, and the part below is long enough (min_evidence_length) or deep enough
+ * (min_evidence_depth).
+ *
+ * Range noise moves a point along its ray, so it moves the height of a point at angle theta below
+ * the horizontal by range_noise * sin(theta). The depth below the floor is the difference of two
+ * measured heights, the lip and the end, so its noise is
+ * range_noise * sqrt(sin^2(theta_lip) + sin^2(theta_end)). The margin is noise_margin times that,
+ * counted once.
  */
 class DropEvidenceFinder
 {
@@ -64,7 +70,15 @@ public:
    */
   std::optional<DropEvidence> Find(const ColumnPoint & lip, const ColumnPoint & hit) const;
 
+  /**
+   * @brief Whether the hit lies below the passability floor of the lip at all, also within noise.
+   */
+  bool IsBelowFloor(const ColumnPoint & lip, const ColumnPoint & hit) const;
+
 private:
+  // Noise of the depth of hit below the floor of lip, times noise_margin [m]
+  double NoiseMargin(const ColumnPoint & lip, const ColumnPoint & hit) const;
+
   const DropEvidenceFinderParams params_;
 };
 

@@ -2,7 +2,7 @@
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F303B"/></marker></defs>
 <rect width="1310" height="1680" fill="#FFFFFF"/>
 <text x="655.0" y="34.0" font-size="20" fill="#201F24" text-anchor="middle" font-weight="bold" font-style="normal">ColumnClassifier on the simple robot (test_column_classifier.cpp, rho and z in metres)</text>
-<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Points are tested from the lidar outwards. Black point: ground, it becomes the new lip.  Red point: evidence, the lip stays.  Red dashed: passability floor behind the current lip.  Dark dashed: climbable ceiling above the last ground.</text>
+<text x="655.0" y="56.0" font-size="13" fill="#2F303B" text-anchor="middle" font-weight="normal" font-style="normal">Points are tested from the lidar outwards. Black point: ground, it becomes the new lip.  Red point: evidence, the lip stays.  Red dashed: passability floor of the ground so far.  Dark dashed: climbable ceiling above the last ground.</text>
 <rect x="36" y="70" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="96.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">Requirement04FlatGroundIsAllGround</text>
 <text x="50.0" y="116.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Points every 1 m from 4 to 8 m on flat ground</text>
@@ -161,6 +161,10 @@
 <circle cx="900.0" cy="310.0" r="6" fill="#201F24"/>
 <circle cx="940.0" cy="310.0" r="6" fill="#201F24"/>
 <circle cx="1220.0" cy="310.0" r="6" fill="#201F24"/>
+<line x1="940.0" y1="500.0" x2="1140.0" y2="500.0" stroke="#718CFD" stroke-width="5"/>
+<line x1="940.0" y1="494.0" x2="940.0" y2="506.0" stroke="#201F24" stroke-width="2"/>
+<line x1="940.0" y1="516.0" x2="1180.0" y2="516.0" stroke="#718CFD" stroke-width="5"/>
+<line x1="940.0" y1="510.0" x2="940.0" y2="522.0" stroke="#201F24" stroke-width="2"/>
 <circle cx="740.0" cy="150.0" r="6" fill="#201F24"/>
 <text x="934.0" y="298.0" font-size="13" fill="#D0112B" text-anchor="end" font-weight="bold" font-style="normal">lip (5, −4) for both</text>
 <text x="1136.0" y="494.0" font-size="12" fill="#201F24" text-anchor="end" font-weight="normal" font-style="normal">(10, −8)</text>
@@ -170,10 +174,11 @@
 <text x="720.0" y="390.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">the lip: the nearest bottom point</text>
 <text x="720.0" y="406.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">the lidar can see.</text>
 <text x="720.0" y="422.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal"></text>
-<text x="720.0" y="438.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Thick lilac: evidence from the</text>
-<text x="720.0" y="454.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">descent (ray below the floor)</text>
-<text x="720.0" y="470.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">to the hit. Step z = −5 crossed at</text>
-<text x="720.0" y="486.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">10 · 5/8 = 6.25 and 11 · 5/8 = 6.875.</text>
+<text x="720.0" y="438.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Thick lilac on the rays: below the</text>
+<text x="720.0" y="454.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">floor from the descent, z = −5 crossed</text>
+<text x="720.0" y="470.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">at 10 · 5/8 = 6.25 and 11 · 5/8 = 6.875.</text>
+<text x="720.0" y="486.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Bars under the ditch: evidence in the</text>
+<text x="720.0" y="502.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">costmap, from the lip 5 m to 10 and 11 m.</text>
 <rect x="36" y="590" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="616.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">Requirement01StartLipCatchesADropBeforeAnyGround</text>
 <text x="50.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">The first point of the column is already 4 m down</text>
@@ -245,14 +250,18 @@
 <circle cx="340.0" cy="990.0" r="6" fill="#D0112B"/>
 <text x="350.0" y="982.0" font-size="12" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">(6, −8)</text>
 <line x1="250.0" y1="1014.0" x2="340.0" y2="1014.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="295.0" y="1030.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">2.25 m of evidence</text>
+<text x="295.0" y="1030.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">2.25 m below the floor</text>
+<line x1="220.0" y1="1036.0" x2="340.0" y2="1036.0" stroke="#718CFD" stroke-width="5"/>
+<line x1="220.0" y1="1030.0" x2="220.0" y2="1042.0" stroke="#201F24" stroke-width="2"/>
+<text x="348.0" y="1040.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">evidence in the costmap: lip_rho 3 → 6</text>
 <circle cx="100.0" cy="670.0" r="6" fill="#201F24"/>
 <circle cx="220.0" cy="830.0" r="6" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
 <text x="212.0" y="856.0" font-size="13" fill="#D0112B" text-anchor="end" font-weight="bold" font-style="normal">start lip (3, −4):</text>
 <text x="212.0" y="872.0" font-size="13" fill="#D0112B" text-anchor="end" font-weight="normal" font-style="normal">edge of the dead zone</text>
 <text x="364.0" y="870.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">No ground point before the hole; the ray</text>
 <text x="364.0" y="886.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">to (6, −8) just touches the start lip.</text>
-<text x="364.0" y="902.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">It crosses z = −5 at 6 · 5/8 = 3.75.</text>
+<text x="364.0" y="902.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">It crosses z = −5 at 6 · 5/8 = 3.75; the</text>
+<text x="364.0" y="918.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">evidence starts at the start lip, 3 m.</text>
 <rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">PointsBehindAPostAreNotTested</text>
 <text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">A post 2 m tall at 4 m; the ray over its top meets the ground at 8 m</text>
@@ -411,15 +420,19 @@
 <text x="690.0" y="636.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">No points: no evidence and no ground</text>
 <text x="710" y="690" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">The rule in ColumnClassifier::Classify:</text>
 <text x="710" y="716" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24"></text>
-<text x="710" y="742" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">lip ← start lip (edge of the dead zone)</text>
+<text x="710" y="742" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">ground ← start lip (edge of the dead zone)</text>
 <text x="710" y="768" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">for each point, nearest first:</text>
 <text x="742" y="794" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">if the lip is on an obstacle:</text>
-<text x="774" y="820" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">lip ← point, not tested (shadow)</text>
-<text x="742" y="846" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if Find(lip, point) gives evidence:</text>
-<text x="774" y="872" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">keep it, the lip stays</text>
-<text x="742" y="898" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if the point rises above the</text>
-<text x="742" y="924" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">climbable ceiling of the last ground:</text>
-<text x="774" y="950" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">obstacle, not ground; lip ← point</text>
-<text x="742" y="976" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else:</text>
-<text x="774" y="1002" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">ground; lip ← point</text>
+<text x="774" y="820" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">ground ← point, not tested (shadow)</text>
+<text x="742" y="846" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if the point is below the floor</text>
+<text x="742" y="872" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">of the ground by more than the noise:</text>
+<text x="774" y="898" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">evidence from the lip, the lip stays</text>
+<text x="742" y="924" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if it rises above the climbable</text>
+<text x="742" y="950" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">ceiling of the last ground:</text>
+<text x="774" y="976" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">obstacle; ground ← point</text>
+<text x="742" y="1002" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else if it is below the floor at all:</text>
+<text x="774" y="1028" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">neither, the lip stays</text>
+<text x="742" y="1054" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">else:</text>
+<text x="774" y="1080" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">ground; it becomes the lip</text>
+<text x="710" y="1106" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#201F24">floor: the highest of all ground floors</text>
 </svg>

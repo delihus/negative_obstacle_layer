@@ -15,10 +15,13 @@
 #ifndef NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_CLASSIFIER_HPP_
 #define NEGATIVE_OBSTACLE_LAYER_NEGATIVE_OBSTACLE_LAYER_CORE_COLUMN_CLASSIFIER_HPP_
 
+#include <optional>
 #include <vector>
 
 #include "negative_obstacle_layer/core/column_point.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
+#include "negative_obstacle_layer/core/passable_ground.hpp"
+#include "negative_obstacle_layer/core/traversability_limits.hpp"
 
 namespace negative_obstacle_layer
 {
@@ -34,12 +37,17 @@ struct ClassifiedColumn
 
 /**
  * @brief Sorts the points of one azimuth column into ground and drop evidence, walking from the
- * sensor outwards and testing each point against the lip.
+ * sensor outwards and testing each point against the passable ground before it.
  *
- * The lip starts at a point given by the caller, the edge of the lidar dead zone on the plane the
- * robot stands on, so a drop right in front of the robot is tested too. A point that gives no
- * evidence is ground and becomes the new lip. A point that gives evidence leaves the lip where it
- * is, so every point at the bottom of a ditch is tested against the last ground before it.
+ * The walk starts at a lip given by the caller, the edge of the lidar dead zone on the plane the
+ * robot stands on, so a drop right in front of the robot is tested too. The passability floor
+ * comes from all the ground so far (PassableGround): one step of max_step_down, then max_slope.
+ *
+ * A point below the floor by more than the noise margin is evidence. It starts at the lip, the
+ * last ground point, because the terrain between the lip and the point lies below the ray and is
+ * not seen. A point below the floor but within the noise margin is neither: it does not move the
+ * lip and does not clear a drop. Any other point is ground and becomes the lip. Every point at the
+ * bottom of a ditch is tested against the ground before the ditch.
  *
  * A point that rises above the steepest terrain the robot could climb from the last ground (a
  * step of max_step_down, then a slope of max_slope) is a positive obstacle, e.g. a post. It is
@@ -59,9 +67,13 @@ public:
     const std::vector<ColumnPoint> & points, const ColumnPoint & start_lip) const;
 
 private:
+  std::optional<DropEvidence> FindEvidence(
+    const PassableGround & passable_ground, const ColumnPoint & point) const;
+  bool IsBelowFloor(const PassableGround & passable_ground, const ColumnPoint & point) const;
   bool RisesAboveClimbableTerrain(const ColumnPoint & last_ground, const ColumnPoint & point) const;
 
   const DropEvidenceFinder finder_;
+  const TraversabilityLimits limits_;
   const double max_step_up_;
   const double max_slope_tan_;
 };

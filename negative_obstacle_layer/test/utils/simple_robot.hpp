@@ -16,10 +16,13 @@
 #define NEGATIVE_OBSTACLE_LAYER_TEST_UTILS_SIMPLE_ROBOT_HPP_
 
 #include <cmath>
+#include <functional>
+#include <vector>
 
 #include "negative_obstacle_layer/core/column_point.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
 #include "negative_obstacle_layer/core/traversability_limits.hpp"
+#include "utils/cast_rays.hpp"
 
 // A made-up robot with round numbers, so that every expected value in the tests can be checked
 // in the head. It is not a real robot: the real ones enter through the YAML parameters. All
@@ -50,8 +53,9 @@ inline constexpr double kMinEvidenceDepth = 0.5;
 // The ideal lidar measures exact ranges, so the scene geometry alone decides
 inline constexpr double kNoRangeNoise = 0.0;
 
-// The noisy lidar has 0.1 m of range noise and a margin of 5 deviations: the lip moves 0.5 m
-// away from the sensor and the hit 0.5 m towards it. On the 5 m ray to the lip that is 10%.
+// The noisy lidar has 0.1 m of range noise and a margin of 5 deviations of the depth below the
+// passability floor. That depth is the difference of the heights of the lip and the hit, so its
+// noise is 0.1 m * sqrt(sin^2 of the lip ray + sin^2 of the hit ray).
 inline constexpr double kRangeNoise = 0.1;
 inline constexpr double kNoiseMargin = 5.0;
 
@@ -73,6 +77,20 @@ inline negative_obstacle_layer::DropEvidenceFinderParams NoisyLidarParams()
 {
   return negative_obstacle_layer::DropEvidenceFinderParams{
     SimpleLimits(), kRangeNoise, kNoiseMargin, kMinEvidenceLength, kMinEvidenceDepth};
+}
+
+// One column of the simple robot cast at a terrain profile: rays from the one to the lip (3, -4),
+// 53.1 deg down, to 5 deg every 0.25 deg, out to 40 m. The terrain is a height above the ground
+// over the distance from the lidar.
+inline std::vector<negative_obstacle_layer::ColumnPoint> SimpleRobotColumn(
+  const std::function<double(double)> & terrain_height)
+{
+  constexpr double kShallowestRayDeg = 5.0;
+  constexpr double kRaySpacingDeg = 0.25;
+  constexpr double kMaxReach = 40.0;
+  const double steepest_ray_deg = std::atan2(kSensorHeight, kLipDistance) * 180.0 / M_PI;
+  return CastRays(
+    terrain_height, kSensorHeight, steepest_ray_deg, kShallowestRayDeg, kRaySpacingDeg, kMaxReach);
 }
 
 #endif  // NEGATIVE_OBSTACLE_LAYER_TEST_UTILS_SIMPLE_ROBOT_HPP_
