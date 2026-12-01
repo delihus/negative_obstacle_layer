@@ -33,6 +33,8 @@ struct DropDetectorParams
   DropEvidenceFinderParams evidence;
   double column_width;              // [rad]
   double lidar_min_vertical_angle;  // Lower edge of the lidar field of view in its own frame [rad]
+  double lidar_max_vertical_angle;  // Upper edge of the lidar field of view in its own frame [rad]
+  double max_range;                 // Points farther from the lidar along x or y are dropped [m]
 };
 
 /**
@@ -54,8 +56,12 @@ struct DropDetection
 };
 
 /**
- * @brief Detects drops in one point cloud: gravity alignment, crop to the costmap, azimuth
+ * @brief Detects drops in one point cloud: gravity alignment, crop to max_range, azimuth
  * columns, the start lip at the edge of the dead zone and the walk along each column.
+ *
+ * The crop is wider than the costmap on purpose. Evidence of a wide ditch ends on its far wall,
+ * often a few metres beyond the edge; the part of the evidence inside the costmap is what the
+ * grid keeps.
  *
  * Positions are put on the middle line of their column, so they can be off sideways by up to half
  * a column: 3.5 cm at 4 m for columns of 1 deg. A column without a start lip, e.g. behind a lidar
@@ -71,17 +77,17 @@ public:
    * @param aligner Rotation and lidar position for this point cloud.
    * @param footprint_in_base Position of base_footprint in the robot base frame [m].
    * @param base_position Position of the robot base in the costmap frame [m].
-   * @param costmap Area of the local costmap in the costmap frame [m].
    */
   DropDetection Detect(
     const std::vector<Eigen::Vector3d> & points, const GravityAligner & aligner,
-    const Eigen::Vector3d & footprint_in_base, const Eigen::Vector2d & base_position,
-    const Eigen::AlignedBox2d & costmap) const;
+    const Eigen::Vector3d & footprint_in_base, const Eigen::Vector2d & base_position) const;
 
 private:
   const ColumnSplitter splitter_;
   const ColumnClassifier classifier_;
   const double lidar_min_vertical_angle_;
+  const double lidar_max_vertical_angle_;
+  const Eigen::AlignedBox2d window_;  // Square of max_range around the lidar
 };
 
 }  // namespace negative_obstacle_layer

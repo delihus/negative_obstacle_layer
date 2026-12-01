@@ -1,0 +1,61 @@
+launch:
+
+  - arg:
+      name: "namespace"
+      default: "$(env ROBOT_NAMESPACE '')"
+      description: "Namespace of the robot. Topics are relative to it and frames get it as a prefix, as in HONP."
+
+  - arg:
+      name: "params_file"
+      default: "$(find-pkg-share negative_obstacle_layer_tools)/config/negative_obstacle_node.yaml"
+      description: "Parameters of the node."
+
+  - arg:
+      name: "crop_box_params_file"
+      default: "$(find-pkg-share negative_obstacle_layer_tools)/config/pointcloud_crop_box_panther.yaml"
+      description: "Boxes of the robot for pointcloud_crop_box."
+
+  - arg:
+      name: "use_crop_box"
+      default: "true"
+      description: "Run pointcloud_crop_box in front of the node, as in HONP, to remove the points on the robot itself. Set false when the input already comes filtered."
+
+  - arg:
+      name: "use_sim_time"
+      default: "true"
+      description: "Use the clock of a recording or a simulation."
+
+  - let:
+      name: "frame_prefix"
+      value: "$(eval '\"$(var namespace)\" + \"/\" if \"$(var namespace)\" else \"\"')"
+
+  - node:
+      pkg: "pointcloud_crop_box"
+      exec: "pointcloud_crop_box_node"
+      name: "pointcloud_crop_box"
+      namespace: "$(var namespace)"
+      if: "$(var use_crop_box)"
+      output: "screen"
+      param:
+        - name: "target_frame"
+          value: "$(var frame_prefix)base_link"
+        - from: "$(var crop_box_params_file)"
+        - name: "use_sim_time"
+          value: "$(var use_sim_time)"
+
+  - node:
+      pkg: "negative_obstacle_layer"
+      exec: "negative_obstacle_node"
+      name: "negative_obstacle_node"
+      namespace: "$(var namespace)"
+      output: "screen"
+      param:
+        - name: "footprint_frame"
+          value: "$(var frame_prefix)base_footprint"
+        - name: "global_frame"
+          value: "$(var frame_prefix)odom"
+        - name: "robot_base_frame"
+          value: "$(var frame_prefix)base_link"
+        - from: "$(var params_file)"
+        - name: "use_sim_time"
+          value: "$(var use_sim_time)"

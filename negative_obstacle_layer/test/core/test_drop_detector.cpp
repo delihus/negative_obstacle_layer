@@ -38,8 +38,10 @@ using negative_obstacle_layer::GravityAligner;
 // the lidar 4 m above it. The steepest ray goes 4 m down over 3 m, so every start lip is (3, -4).
 const Eigen::Vector2d kBase(10.0, 20.0);
 const Eigen::Vector3d kFootprintOnTheBase = Eigen::Vector3d::Zero();
-const Eigen::AlignedBox2d kLargeCostmap(kBase.array() - 15.0, kBase.array() + 15.0);
+// Points up to 15 m from the lidar along x or y are tested
+constexpr double kMaxRange = 15.0;
 const double kSteepestRay = -std::atan2(4.0, 3.0);
+const double kNoUpperEdge = M_PI / 2.0;
 
 // Columns of 2 deg around the robot, starting at -180 deg. The middle lines are at odd degrees,
 // so points put on them come out at exact positions.
@@ -53,7 +55,8 @@ constexpr double kNorthOfCostmap = 0.0;
 
 DropDetector SimpleDropDetector()
 {
-  return DropDetector(DropDetectorParams{IdealLidarParams(), kColumnWidth, kSteepestRay});
+  return DropDetector(
+    DropDetectorParams{IdealLidarParams(), kColumnWidth, kSteepestRay, kNoUpperEdge, kMaxRange});
 }
 
 GravityAligner LevelRobot(
@@ -132,7 +135,7 @@ std::vector<Eigen::Vector3d> FourColumnsAroundTheRobot()
 DropDetection DetectAroundTheRobot()
 {
   return SimpleDropDetector().Detect(
-    FourColumnsAroundTheRobot(), LevelRobot(), kFootprintOnTheBase, kBase, kLargeCostmap);
+    FourColumnsAroundTheRobot(), LevelRobot(), kFootprintOnTheBase, kBase);
 }
 
 void ExpectNear(const Eigen::Vector2d & expected, const Eigen::Vector2d & actual)
@@ -212,12 +215,12 @@ TEST(TestDropDetector, ColumnWithoutAStartLipGivesNothing)
   mount.translate(Eigen::Vector3d(0.0, 0.0, kSensorHeight));
   mount.rotate(wedge);
   const GravityAligner aligner(mount, Eigen::Quaterniond::Identity(), kNorthOfCostmap);
-  const DropDetector detector(
-    DropDetectorParams{IdealLidarParams(), kColumnWidth, tilt + kSteepestRay});
+  const DropDetector detector(DropDetectorParams{
+    IdealLidarParams(), kColumnWidth, tilt + kSteepestRay, kNoUpperEdge, kMaxRange});
   const Eigen::Vector3d wall_behind_in_lidar = wedge.inverse() * OnTheColumn(kBehind, 4.0, 2.0);
 
   const DropDetection detection = detector.Detect(
-    {wall_behind_in_lidar}, aligner, kFootprintOnTheBase, kBase, kLargeCostmap);
+    {wall_behind_in_lidar}, aligner, kFootprintOnTheBase, kBase);
 
   EXPECT_TRUE(detection.evidence.empty());
   EXPECT_TRUE(detection.ground.empty());
@@ -231,7 +234,7 @@ TEST(TestDropDetector, HeadingTurnsTheDetectionIntoTheCostmapAxes)
   const DropDetection detection = SimpleDropDetector().Detect(
     {OnTheColumn(kAhead, 4.0, -kSensorHeight)},
     LevelRobot(Eigen::Vector3d(0.0, 0.0, kSensorHeight), west_of_costmap), kFootprintOnTheBase,
-    kBase, kLargeCostmap);
+    kBase);
 
   ASSERT_EQ(1u, detection.ground.size());
   ExpectNear(InTheCostmap(kLeft, 4.0), detection.ground[0]);
@@ -243,21 +246,23 @@ TEST(TestDropDetector, LidarAheadOfTheBaseMovesTheDetection)
 
   const DropDetection detection = SimpleDropDetector().Detect(
     {OnTheColumn(kAhead, 4.0, -kSensorHeight)}, LevelRobot(lidar_1_m_ahead), kFootprintOnTheBase,
-    kBase, kLargeCostmap);
+    kBase);
 
   ASSERT_EQ(1u, detection.ground.size());
   ExpectNear(Eigen::Vector2d(1.0, 0.0) + InTheCostmap(kAhead, 4.0), detection.ground[0]);
 }
 
-TEST(TestDropDetector, PointsOutsideTheCostmapAreIgnored)
+TEST(TestDropDetector, PointsBeyondTheMaxRangeAreIgnored)
 {
-  // A costmap of 10 x 10 m around the robot: the point at 6 m is beyond its edge
-  const Eigen::AlignedBox2d small_costmap(kBase.array() - 5.0, kBase.array() + 5.0);
+  // With a range of 5 m the point at 6 m is dropped before it reaches the columns
+  const double range_of_5_m = 5.0;
+  const DropDetector short_range(
+    DropDetectorParams{IdealLidarParams(), kColumnWidth, kSteepestRay, kNoUpperEdge, range_of_5_m});
   const std::vector<Eigen::Vector3d> points = {
     OnTheColumn(kAhead, 4.0, -kSensorHeight), OnTheColumn(kAhead, 6.0, -kSensorHeight)};
 
-  const DropDetection detection = SimpleDropDetector().Detect(
-    points, LevelRobot(), kFootprintOnTheBase, kBase, small_costmap);
+  const DropDetection detection = short_range.Detect(
+    points, LevelRobot(), kFootprintOnTheBase, kBase);
 
   ASSERT_EQ(1u, detection.ground.size());
   ExpectNear(InTheCostmap(kAhead, 4.0), detection.ground[0]);

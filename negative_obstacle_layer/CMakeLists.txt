@@ -13,7 +13,10 @@ set(PACKAGE_DEPENDENCIES
     nav_msgs
     rclcpp
     sensor_msgs
-    std_msgs)
+    std_msgs
+    tf2
+    tf2_eigen
+    tf2_ros)
 
 foreach(PACKAGE IN ITEMS ${PACKAGE_DEPENDENCIES})
   find_package(${PACKAGE} REQUIRED)
@@ -49,12 +52,38 @@ target_link_libraries(${PROJECT_NAME}_ros ${PROJECT_NAME}_core
 ament_target_dependencies(${PROJECT_NAME}_ros geometry_msgs nav_msgs rclcpp
                           sensor_msgs std_msgs)
 
+# Standalone node for development on recordings
+generate_parameter_library(negative_obstacle_node_parameters
+                           src/negative_obstacle_node_parameters.yaml)
+
+add_library(negative_obstacle_node SHARED src/negative_obstacle_node.cpp)
+target_link_libraries(negative_obstacle_node ${PROJECT_NAME}_ros
+                      negative_obstacle_node_parameters)
+ament_target_dependencies(
+  negative_obstacle_node
+  nav_msgs
+  rclcpp
+  sensor_msgs
+  std_msgs
+  tf2
+  tf2_eigen
+  tf2_ros)
+
+add_executable(negative_obstacle_node_main src/negative_obstacle_node_main.cpp)
+target_link_libraries(negative_obstacle_node_main negative_obstacle_node)
+set_target_properties(negative_obstacle_node_main
+                      PROPERTIES OUTPUT_NAME negative_obstacle_node)
+
 install(
   TARGETS ${PROJECT_NAME}_core ${PROJECT_NAME}_parameters ${PROJECT_NAME}_ros
+          negative_obstacle_node_parameters negative_obstacle_node
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin)
+
+install(TARGETS negative_obstacle_node_main
+        RUNTIME DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY include/ DESTINATION include)
 

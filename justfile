@@ -13,7 +13,7 @@ build:
     set -e
     source {{ros_setup}}
     cd "{{workspace}}"
-    colcon build --packages-select negative_obstacle_layer \
+    colcon build --packages-select negative_obstacle_layer negative_obstacle_layer_tools \
         --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
     ln -sfn ../../build/negative_obstacle_layer/compile_commands.json \
         "{{justfile_directory()}}/compile_commands.json"
@@ -36,7 +36,7 @@ bag path rate="1.0":
 rviz:
     #!/usr/bin/env bash
     source {{ros_setup}}
-    rviz2 -d "{{justfile_directory()}}/rviz/negative_obstacle.rviz" --ros-args -p use_sim_time:=true
+    rviz2 -d "{{justfile_directory()}}/negative_obstacle_layer_tools/rviz/negative_obstacle.rviz" --ros-args -p use_sim_time:=true
 
 # Parameter sliders (rqt_reconfigure); pick the node in the list on the left
 sliders:

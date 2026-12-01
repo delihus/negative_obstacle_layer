@@ -165,7 +165,7 @@ std::vector<Eigen::Vector2d> PointsAlong(
   for (const EvidenceSegment & segment : segments) {
     const Eigen::Vector2d along = segment.to - segment.from;
     const int steps = std::max(1, static_cast<int>(std::ceil(along.norm() / spacing)));
-    
+
     for (int step = 0; step <= steps; ++step) {
       points.push_back(segment.from + along * step / steps);
     }

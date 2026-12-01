@@ -38,6 +38,9 @@ const Eigen::Vector3d kLevelLidar = Eigen::Vector3d::UnitZ();
 // robot, (3, -4)
 const double kSteepestRay = -std::atan2(4.0, 3.0);
 
+// Most cases need only the lower edge of the field of view; this upper edge never limits it
+const double kNoUpperEdge = M_PI / 2.0;
+
 constexpr double kAhead = 0.0;
 const double kLeft = M_PI / 2.0;
 const double kBehind = M_PI;
@@ -51,7 +54,7 @@ void ExpectLipNear(const ColumnPoint & expected, const std::optional<ColumnPoint
 
 TEST(TestDeadZone, LevelLidarOnLevelGroundGivesTheSameStartLipAllAround)
 {
-  const DeadZone dead_zone(kLevelGround, kLevelLidar, kSteepestRay);
+  const DeadZone dead_zone(kLevelGround, kLevelLidar, kSteepestRay, kNoUpperEdge);
 
   ExpectLipNear(kLip, dead_zone.StartLip(kAhead));
   ExpectLipNear(kLip, dead_zone.StartLip(kLeft));
@@ -65,7 +68,7 @@ TEST(TestDeadZone, LidarTiltedForwardSeesSteeperInFront)
   const Eigen::Vector3d tilted_lidar(0.6, 0.0, 0.8);
   const double min_vertical_angle = std::atan2(3.0, 4.0) + kSteepestRay;
 
-  const DeadZone dead_zone(kLevelGround, tilted_lidar, min_vertical_angle);
+  const DeadZone dead_zone(kLevelGround, tilted_lidar, min_vertical_angle, kNoUpperEdge);
 
   ExpectLipNear(kLip, dead_zone.StartLip(kAhead));
 }
@@ -76,7 +79,7 @@ TEST(TestDeadZone, LidarTiltedForwardSeesNoGroundBehind)
   const Eigen::Vector3d tilted_lidar(0.6, 0.0, 0.8);
   const double min_vertical_angle = std::atan2(3.0, 4.0) + kSteepestRay;
 
-  const DeadZone dead_zone(kLevelGround, tilted_lidar, min_vertical_angle);
+  const DeadZone dead_zone(kLevelGround, tilted_lidar, min_vertical_angle, kNoUpperEdge);
 
   EXPECT_FALSE(dead_zone.StartLip(kBehind).has_value());
 }
@@ -88,7 +91,7 @@ TEST(TestDeadZone, OnADownhillTheStartLipInFrontIsFurtherAndLower)
     Eigen::Vector3d(0.5, 0.0, 1.0).normalized(), Eigen::Vector3d(0.0, 0.0, -kSensorHeight));
   const double ray_at_45_deg = -M_PI / 4.0;
 
-  const DeadZone dead_zone(downhill, kLevelLidar, ray_at_45_deg);
+  const DeadZone dead_zone(downhill, kLevelLidar, ray_at_45_deg, kNoUpperEdge);
 
   // The 45 deg ray z = -x meets z = -4 - x / 2 at x = 8; to the side the ground is level
   ExpectLipNear({8.0, -8.0}, dead_zone.StartLip(kAhead));
@@ -102,7 +105,7 @@ TEST(TestDeadZone, OnAnUphillTheStartLipInFrontIsNearerAndHigher)
     Eigen::Vector3d(-1.0, 0.0, 3.0).normalized(), Eigen::Vector3d(0.0, 0.0, -kSensorHeight));
   const double ray_at_45_deg = -M_PI / 4.0;
 
-  const DeadZone dead_zone(uphill, kLevelLidar, ray_at_45_deg);
+  const DeadZone dead_zone(uphill, kLevelLidar, ray_at_45_deg, kNoUpperEdge);
 
   // Ahead the 45 deg ray z = -x meets the rising ground at x = 3; behind the same plane falls
   // away and the ray meets it at 6 m
@@ -115,7 +118,7 @@ TEST(TestDeadZone, LidarThatSeesNothingBelowTheHorizonHasNoStartLip)
   // The lowest ray is level, so it runs along the level ground and never meets it
   const double horizon = 0.0;
 
-  const DeadZone dead_zone(kLevelGround, kLevelLidar, horizon);
+  const DeadZone dead_zone(kLevelGround, kLevelLidar, horizon, kNoUpperEdge);
 
   EXPECT_FALSE(dead_zone.StartLip(kAhead).has_value());
 }
@@ -124,9 +127,33 @@ TEST(TestDeadZone, LidarThatSeesStraightDownHasNoDeadZone)
 {
   const double straight_down = -M_PI / 2.0;
 
-  const DeadZone dead_zone(kLevelGround, kLevelLidar, straight_down);
+  const DeadZone dead_zone(kLevelGround, kLevelLidar, straight_down, kNoUpperEdge);
 
   ExpectLipNear({0.0, -kSensorHeight}, dead_zone.StartLip(kAhead));
+}
+
+TEST(TestDeadZone, LidarUpsideDownLooksDownWithTheUpperEdgeOfItsView)
+{
+  // Mounted upside down, as on the Panther: its up axis points down, so the upper edge of its
+  // field of view, 53.1 deg above the plane across the axis, is the steepest ray down
+  const Eigen::Vector3d upside_down = -Eigen::Vector3d::UnitZ();
+  const double lower_edge = -7.0 * M_PI / 180.0;
+  const double upper_edge = -kSteepestRay;
+
+  const DeadZone dead_zone(kLevelGround, upside_down, lower_edge, upper_edge);
+
+  ExpectLipNear(kLip, dead_zone.StartLip(kAhead));
+  ExpectLipNear(kLip, dead_zone.StartLip(kBehind));
+}
+
+TEST(TestDeadZone, UpperEdgeOfTheViewDoesNotChangeALevelLidar)
+{
+  // A level lidar looks down with its lower edge; the upper edge only cuts rays going up
+  const double upper_edge = 52.0 * M_PI / 180.0;
+
+  const DeadZone dead_zone(kLevelGround, kLevelLidar, kSteepestRay, upper_edge);
+
+  ExpectLipNear(kLip, dead_zone.StartLip(kAhead));
 }
 
 int main(int argc, char ** argv)
