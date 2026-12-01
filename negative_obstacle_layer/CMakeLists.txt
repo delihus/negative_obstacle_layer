@@ -35,6 +35,7 @@ add_library(
   src/core/drop_evidence_finder.cpp
   src/core/drop_detector.cpp
   src/core/drop_grid.cpp
+  src/core/footprint.cpp
   src/core/gravity_aligner.cpp
   src/core/passability_floor.cpp
   src/core/passable_ground.cpp)
@@ -157,6 +158,9 @@ if(BUILD_TESTING)
                   test/core/test_drop_detector.cpp)
   target_link_libraries(${PROJECT_NAME}_test_drop_detector ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_drop_detector PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_footprint test/core/test_footprint.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_footprint ${PROJECT_NAME}_core)
 
   ament_add_gtest(${PROJECT_NAME}_test_drop_grid test/core/test_drop_grid.cpp)
   target_link_libraries(${PROJECT_NAME}_test_drop_grid ${PROJECT_NAME}_core)
