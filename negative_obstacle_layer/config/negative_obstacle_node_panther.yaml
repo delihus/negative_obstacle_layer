@@ -1,8 +1,0 @@
-/**:
-  negative_obstacle_node:
-    ros__parameters:
-      pointcloud_topic: /panther/points/filtered
-      imu_topic: /panther/imu/data
-      footprint_frame: panther/base_footprint
-      global_frame: panther/odom
-      robot_base_frame: panther/base_link

@@ -1,0 +1,7 @@
+# Topics are relative, so the namespace given to the launch file applies to them.
+# Frames get the namespace as a prefix in the launch file; set them here to override.
+/**:
+  negative_obstacle_node:
+    ros__parameters:
+      pointcloud_topic: points/filtered
+      imu_topic: imu/data

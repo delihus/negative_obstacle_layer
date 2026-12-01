@@ -1,11 +1,10 @@
 /**:
   pointcloud_crop_box:
     ros__parameters:
-      target_frame: panther/base_link
       negative: true
       message_type: pointcloud
-      input_topic: /panther/lidar/livox/points
-      output_topic: /panther/points/filtered
+      input_topic: lidar/livox/points
+      output_topic: points/filtered
       crop_boxes_names: ["robot_box", "front_structure", "top_structure", "top_sensors", "wire_sensor"]
       crop_boxes:
         robot_box:

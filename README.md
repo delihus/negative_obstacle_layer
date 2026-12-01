@@ -135,6 +135,14 @@ The grid size, resolution, `global_frame` and `robot_base_frame` come from the c
 
 Standalone instance of the same core for development and tests: rosbag in, grid and debug topics out. It does not need Nav2 running. During development it runs next to a recording played in a loop (`just bag`) and RViz (`just rviz`).
 
+[`launch/negative_obstacle_node.launch.yaml`](./negative_obstacle_layer/launch/negative_obstacle_node.launch.yaml) starts it with `pointcloud_crop_box` in front, as in HONP. The `namespace` argument (default: `ROBOT_NAMESPACE`) works as in HONP launch files: both nodes run in the namespace, topics in the configuration files are relative to it, and the frames get it as a prefix (`panther/base_link`). For the Panther recordings:
+
+```bash
+ros2 launch negative_obstacle_layer negative_obstacle_node.launch.yaml namespace:=panther
+```
+
+The result is then on `/panther/negative_obstacle_node/costmap`.
+
 #### Subscribers
 
 - `<pointcloud_topic>` [*sensor_msgs/PointCloud2*]: As in the layer.
@@ -151,7 +159,7 @@ Algorithm parameters: see [Shared Parameters](#shared-parameters), without a pre
 
 - `global_frame` [*string*, default: **odom**]: Frame of the grid.
 - `robot_base_frame` [*string*, default: **base_link**]: Robot frame.
-- `grid_size` [*float*, default: **6.0**]: Side in **[m]** of the square grid centred on the robot. Points outside the grid are dropped, as the layer drops points outside the costmap.
+- `grid_size` [*float*, default: **6.0**]: Side in **[m]** of the square grid centred on the robot.
 - `resolution` [*float*, default: **0.05**]: Cell size in **[m]**.
 - `publish_rate` [*float*, default: **5.0**]: Rate in **[Hz]** of `~/costmap`, the same as the local costmap update rate in HONP.
 
@@ -230,7 +238,7 @@ Tunable parameters are declared with ranges, so `rqt_reconfigure` shows them as 
 
 ```bash
 just bag <path_to_rosbag>                              # recording in a loop, with its own clock
-ros2 run negative_obstacle_layer negative_obstacle_node  # the detector (planned)
+ros2 launch negative_obstacle_layer negative_obstacle_node.launch.yaml namespace:=panther  # the detector
 just rviz                                              # package view in RViz
 just sliders                                           # rqt_reconfigure; pick negative_obstacle_node on the left
 ```
@@ -238,10 +246,10 @@ just sliders                                           # rqt_reconfigure; pick n
 Without the `just` recipes, run `ros2 run rqt_reconfigure rqt_reconfigure` directly. A value can also be set from the terminal:
 
 ```bash
-ros2 param set /negative_obstacle_node min_evidence_depth 0.05
+ros2 param set /panther/negative_obstacle_node min_evidence_depth 0.05
 ```
 
-Tuned values are saved with `ros2 param dump /negative_obstacle_node > tuned.yaml` and moved to the configuration file by hand. In Nav2 the same parameters carry the layer prefix, e.g. `negative_obstacle_layer.min_evidence_depth` on `/local_costmap/local_costmap`. `max_step_down` and `max_slope` have no sliders on purpose: they describe the robot, not the data.
+Tuned values are saved with `ros2 param dump /panther/negative_obstacle_node > tuned.yaml` and moved to the configuration file by hand. In Nav2 the same parameters carry the layer prefix, e.g. `negative_obstacle_layer.min_evidence_depth` on `/local_costmap/local_costmap`. `max_step_down` and `max_slope` have no sliders on purpose: they describe the robot, not the data.
 
 ## Development Tools
 
