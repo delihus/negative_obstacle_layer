@@ -1,0 +1,42 @@
+launch:
+
+  - arg:
+      name: "params_file"
+      default: "$(find-pkg-share negative_obstacle_layer)/config/negative_obstacle_node_panther.yaml"
+      description: "Parameters of the node."
+
+  - arg:
+      name: "crop_box_params_file"
+      default: "$(find-pkg-share negative_obstacle_layer)/config/pointcloud_crop_box_panther.yaml"
+      description: "Boxes of the robot for pointcloud_crop_box."
+
+  - arg:
+      name: "use_crop_box"
+      default: "true"
+      description: "Run pointcloud_crop_box in front of the node, as in HONP, to remove the points on the robot itself. Set false when the input already comes filtered."
+
+  - arg:
+      name: "use_sim_time"
+      default: "true"
+      description: "Use the clock of a recording or a simulation."
+
+  - node:
+      pkg: "pointcloud_crop_box"
+      exec: "pointcloud_crop_box_node"
+      name: "pointcloud_crop_box"
+      if: "$(var use_crop_box)"
+      output: "screen"
+      param:
+        - from: "$(var crop_box_params_file)"
+        - name: "use_sim_time"
+          value: "$(var use_sim_time)"
+
+  - node:
+      pkg: "negative_obstacle_layer"
+      exec: "negative_obstacle_node"
+      name: "negative_obstacle_node"
+      output: "screen"
+      param:
+        - from: "$(var params_file)"
+        - name: "use_sim_time"
+          value: "$(var use_sim_time)"

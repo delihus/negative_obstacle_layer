@@ -1,0 +1,33 @@
+negative_obstacle_node:
+  global_frame:
+    type: string
+    default_value: "odom"
+    description: "Frame of the grid."
+    read_only: true
+
+  robot_base_frame:
+    type: string
+    default_value: "base_link"
+    description: "Robot base frame. Localization gives its x and y, and the lidar leans around it."
+    read_only: true
+
+  grid_size:
+    type: double
+    default_value: 6.0
+    description: "Side in [m] of the square grid centred on the robot. Points outside the grid are dropped, as the layer drops points outside the costmap."
+    read_only: true
+    validation: { bounds<>: [1.0, 50.0] }
+
+  resolution:
+    type: double
+    default_value: 0.05
+    description: "Cell size in [m]."
+    read_only: true
+    validation: { bounds<>: [0.01, 1.0] }
+
+  publish_rate:
+    type: double
+    default_value: 5.0
+    description: "Rate in [Hz] of ~/costmap and ~/drop_score, the same as the local costmap update rate in HONP."
+    read_only: true
+    validation: { bounds<>: [0.1, 50.0] }

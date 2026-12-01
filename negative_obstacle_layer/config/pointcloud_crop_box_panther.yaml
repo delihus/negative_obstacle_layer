@@ -1,0 +1,46 @@
+/**:
+  pointcloud_crop_box:
+    ros__parameters:
+      target_frame: panther/base_link
+      negative: true
+      message_type: pointcloud
+      input_topic: /panther/lidar/livox/points
+      output_topic: /panther/points/filtered
+      crop_boxes_names: ["robot_box", "front_structure", "top_structure", "top_sensors", "wire_sensor"]
+      crop_boxes:
+        robot_box:
+          min_x: -0.41
+          min_y: -0.43
+          min_z: -0.1825
+          max_x: 0.41
+          max_y: 0.43
+          max_z: 0.3175
+        front_structure:
+          min_x: 0.285
+          max_x: 0.445
+          min_y: -0.27
+          max_y: 0.27
+          min_z: 0.18
+          max_z: 0.58
+        top_structure:
+          min_x: 0.285
+          max_x: 0.445
+          min_y: -0.45
+          max_y: 0.45
+          min_z: 0.58
+          max_z: 0.724
+        top_sensors:
+          min_x: 0.18
+          max_x: 0.54
+          min_y: -0.45
+          max_y: 0.45
+          min_z: 0.724
+          max_z: 0.87
+        wire_sensor:
+          min_x: 0.440
+          max_x: 0.540
+          min_y: -0.27
+          max_y: -0.06
+          min_z: 0.36
+          max_z: 0.78
+      visualize_crop_boxes: false
