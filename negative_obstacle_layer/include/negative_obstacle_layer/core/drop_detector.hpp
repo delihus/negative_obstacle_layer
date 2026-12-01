@@ -42,8 +42,8 @@ struct DropDetectorParams
  */
 struct EvidenceSegment
 {
-  Eigen::Vector2d from;  // Where the ray goes below the floor [m]
-  Eigen::Vector2d to;    // Ray end moved back by the noise margin [m]
+  Eigen::Vector2d from;  // Lip, the last ground before the drop [m]
+  Eigen::Vector2d to;    // Ray end [m]
 };
 
 /**

@@ -10,8 +10,11 @@ set(PACKAGE_DEPENDENCIES
     Eigen3
     generate_parameter_library
     geometry_msgs
+    nav2_costmap_2d
     nav_msgs
+    pluginlib
     rclcpp
+    rclcpp_lifecycle
     sensor_msgs
     std_msgs
     tf2
@@ -33,7 +36,8 @@ add_library(
   src/core/drop_detector.cpp
   src/core/drop_grid.cpp
   src/core/gravity_aligner.cpp
-  src/core/passability_floor.cpp)
+  src/core/passability_floor.cpp
+  src/core/passable_ground.cpp)
 target_compile_features(${PROJECT_NAME}_core PUBLIC cxx_std_17)
 target_link_libraries(${PROJECT_NAME}_core PUBLIC Eigen3::Eigen)
 target_include_directories(
@@ -51,6 +55,23 @@ target_link_libraries(${PROJECT_NAME}_ros ${PROJECT_NAME}_core
                       ${PROJECT_NAME}_parameters)
 ament_target_dependencies(${PROJECT_NAME}_ros geometry_msgs nav_msgs rclcpp
                           sensor_msgs std_msgs)
+
+# Nav2 costmap layer
+add_library(${PROJECT_NAME} SHARED src/negative_obstacle_layer.cpp)
+target_link_libraries(${PROJECT_NAME} ${PROJECT_NAME}_ros)
+ament_target_dependencies(
+  ${PROJECT_NAME}
+  nav2_costmap_2d
+  pluginlib
+  rclcpp
+  rclcpp_lifecycle
+  sensor_msgs
+  std_msgs
+  tf2
+  tf2_eigen
+  tf2_ros)
+pluginlib_export_plugin_description_file(nav2_costmap_2d
+                                         negative_obstacle_layer_plugins.xml)
 
 # Standalone node for development on recordings
 generate_parameter_library(negative_obstacle_node_parameters
@@ -76,7 +97,8 @@ set_target_properties(negative_obstacle_node_main
 
 install(
   TARGETS ${PROJECT_NAME}_core ${PROJECT_NAME}_parameters ${PROJECT_NAME}_ros
-          negative_obstacle_node_parameters negative_obstacle_node
+          ${PROJECT_NAME} negative_obstacle_node_parameters
+          negative_obstacle_node
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
@@ -113,6 +135,12 @@ if(BUILD_TESTING)
   target_link_libraries(${PROJECT_NAME}_test_column_splitter
                         ${PROJECT_NAME}_core)
   target_include_directories(${PROJECT_NAME}_test_column_splitter PRIVATE test)
+
+  ament_add_gtest(${PROJECT_NAME}_test_passable_ground
+                  test/core/test_passable_ground.cpp)
+  target_link_libraries(${PROJECT_NAME}_test_passable_ground
+                        ${PROJECT_NAME}_core)
+  target_include_directories(${PROJECT_NAME}_test_passable_ground PRIVATE test)
 
   ament_add_gtest(${PROJECT_NAME}_test_column_classifier
                   test/core/test_column_classifier.cpp)

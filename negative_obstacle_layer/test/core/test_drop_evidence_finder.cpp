@@ -112,6 +112,7 @@ TEST(TestDropEvidenceFinder, Requirement01DitchFloorGivesEvidence)
   const std::optional<negative_obstacle_layer::DropEvidence> evidence = finder.Find(kLip, hit);
 
   ASSERT_TRUE(evidence.has_value());
+  EXPECT_DOUBLE_EQ(kLipDistance, evidence.value().lip_rho);
   EXPECT_NEAR(expected_descent, evidence.value().descent_rho, kRoundingTolerance);
   EXPECT_DOUBLE_EQ(hit.rho, evidence.value().end_rho);
   EXPECT_NEAR(expected_length_below_passability_floor, evidence.value().length, kRoundingTolerance);
@@ -152,10 +153,10 @@ TEST(TestDropEvidenceFinder, ShallowRayFarFromTheRobotPassesOnLengthAlone)
 
 TEST(TestDropEvidenceFinder, NoiseMarginCancelsWeakEvidence)
 {
-  // The same hit as above gives the ideal lidar evidence 2 m long and 0.5 m deep. The noisy lidar
-  // moves the lip 0.5 m out along its 5 m ray to (3.3, -4.4) and the hit 0.5 m in along its 15 m
-  // ray to (11.6, -8.7). The ray now goes below the passability floor at 11 m, so the evidence is
-  // only 0.6 m long and 0.15 m deep, under both thresholds.
+  // The same hit as above gives the ideal lidar evidence 2 m long and 0.5 m deep. The depth is the
+  // difference of two measured heights, the lip seen at sin 0.8 below the horizontal and the hit at
+  // sin 0.6, so with 0.1 m of range noise its noise is 0.1 m * sqrt(0.8^2 + 0.6^2) = 0.1 m. The
+  // margin of 5 deviations is 0.5 m, and the hit is not deeper than that.
   const negative_obstacle_layer::ColumnPoint hit{12.0, -9.0};
 
   EXPECT_TRUE(

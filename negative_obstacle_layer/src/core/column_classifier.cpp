@@ -21,12 +21,14 @@
 
 #include "negative_obstacle_layer/core/column_point.hpp"
 #include "negative_obstacle_layer/core/drop_evidence_finder.hpp"
+#include "negative_obstacle_layer/core/passable_ground.hpp"
 
 namespace negative_obstacle_layer
 {
 
 ColumnClassifier::ColumnClassifier(const DropEvidenceFinderParams & params)
 : finder_(params),
+  limits_(params.limits),
   max_step_up_(params.limits.max_step_down),
   max_slope_tan_(std::tan(params.limits.max_slope))
 {
@@ -36,29 +38,55 @@ ClassifiedColumn ColumnClassifier::Classify(
   const std::vector<ColumnPoint> & points, const ColumnPoint & start_lip) const
 {
   ClassifiedColumn classified;
-  ColumnPoint lip = start_lip;
+  PassableGround passable_ground(start_lip, limits_);
   ColumnPoint last_ground = start_lip;
   bool lip_on_obstacle = false;
   for (const ColumnPoint & point : points) {
     if (lip_on_obstacle) {
-      lip = point;
+      passable_ground.RestartFrom(point);
       lip_on_obstacle = RisesAboveClimbableTerrain(last_ground, point);
       continue;
     }
 
-    const std::optional<DropEvidence> evidence = finder_.Find(lip, point);
+    const std::optional<DropEvidence> evidence = FindEvidence(passable_ground, point);
     if (evidence) {
       classified.evidence.push_back(*evidence);
     } else if (RisesAboveClimbableTerrain(last_ground, point)) {
-      lip = point;
+      passable_ground.RestartFrom(point);
       lip_on_obstacle = true;
-    } else {
+    } else if (!IsBelowFloor(passable_ground, point)) {
       classified.ground.push_back(point);
+      passable_ground.Add(point);
       last_ground = point;
-      lip = point;
     }
   }
   return classified;
+}
+
+std::optional<DropEvidence> ColumnClassifier::FindEvidence(
+  const PassableGround & passable_ground, const ColumnPoint & point) const
+{
+  // The floor that the ray goes below first is the one that proves the drop
+  std::optional<DropEvidence> earliest;
+  for (const ColumnPoint & ground : passable_ground.FloorSettingGround()) {
+    const std::optional<DropEvidence> evidence = finder_.Find(ground, point);
+    if (evidence && (!earliest || evidence->descent_rho < earliest->descent_rho)) {
+      earliest = evidence;
+    }
+  }
+  if (earliest) {
+    earliest->lip_rho = passable_ground.Lip().rho;
+  }
+  return earliest;
+}
+
+bool ColumnClassifier::IsBelowFloor(
+  const PassableGround & passable_ground, const ColumnPoint & point) const
+{
+  const std::vector<ColumnPoint> floor_setting = passable_ground.FloorSettingGround();
+  return std::any_of(
+    floor_setting.begin(), floor_setting.end(),
+    [this, &point](const ColumnPoint & ground) { return finder_.IsBelowFloor(ground, point); });
 }
 
 bool ColumnClassifier::RisesAboveClimbableTerrain(

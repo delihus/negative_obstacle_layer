@@ -69,7 +69,7 @@ DropDetection DropDetector::Detect(
     const Eigen::Vector2d direction(std::cos(column.azimuth), std::sin(column.azimuth));
     for (const DropEvidence & evidence : classified.evidence) {
       detection.evidence.push_back(
-        {lidar + evidence.descent_rho * direction, lidar + evidence.end_rho * direction});
+        {lidar + evidence.lip_rho * direction, lidar + evidence.end_rho * direction});
     }
     for (const ColumnPoint & ground : classified.ground) {
       detection.ground.push_back(lidar + ground.rho * direction);

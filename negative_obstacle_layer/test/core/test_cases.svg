@@ -321,17 +321,11 @@
 <circle cx="740.0" cy="670.0" r="6" fill="#201F24"/>
 <circle cx="860.0" cy="830.0" r="5" fill="#D0112B"/>
 <text x="868.0" y="822.0" font-size="13" fill="#D0112B" text-anchor="start" font-weight="bold" font-style="normal">lip (3, −4)</text>
-<polyline points="872.0,846.0 872.0,886.0 952.0,886.0 1244.0,1032.0" fill="none" stroke="#ED3B42" stroke-width="1.5" stroke-dasharray="2 4"/>
-<circle cx="872.0" cy="846.0" r="5" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
-<text x="880.0" y="862.0" font-size="12" fill="#D0112B" text-anchor="start" font-weight="normal" font-style="normal">noisy lip</text>
 <line x1="1160.0" y1="1030.0" x2="1244.0" y2="1030.0" stroke="#201F24" stroke-width="2"/>
 <line x1="740.0" y1="670.0" x2="1220.0" y2="1030.0" stroke="#718CFD" stroke-width="2"/>
 <circle cx="1140.0" cy="970.0" r="5" fill="#718CFD"/>
 <text x="1148.0" y="962.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">10</text>
-<circle cx="1180.0" cy="1000.0" r="5" fill="#FFFFFF" stroke="#718CFD" stroke-width="2"/>
-<text x="1172.0" y="1016.0" font-size="12" fill="#2F303B" text-anchor="end" font-weight="normal" font-style="normal">11</text>
 <circle cx="1220.0" cy="1030.0" r="5" fill="#D0112B"/>
-<circle cx="1204.0" cy="1018.0" r="5" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
 <line x1="1140.0" y1="1046.0" x2="1220.0" y2="1046.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 <text x="1180.0" y="1062.0" font-size="12" fill="#201F24" text-anchor="middle" font-weight="normal" font-style="normal">2 m</text>
 <line x1="1234.0" y1="1010.0" x2="1234.0" y2="1030.0" stroke="#2F303B" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
@@ -339,9 +333,10 @@
 <text x="924.0" y="710.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ideal lidar: below at 10, end (12, −9)</text>
 <text x="924.0" y="726.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 2 m long, 0.5 m deep → evidence</text>
 <text x="924.0" y="742.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal"></text>
-<text x="924.0" y="758.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Noisy lidar: lip moves to (3.3, −4.4),</text>
-<text x="924.0" y="774.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">end to (11.6, −8.7), below at 11</text>
-<text x="924.0" y="790.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 0.6 m long, 0.15 m deep → none</text>
+<text x="924.0" y="758.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Noisy lidar: the depth is the difference of the</text>
+<text x="924.0" y="774.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">heights of the lip (sin 0.8) and the end (sin 0.6),</text>
+<text x="924.0" y="790.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">noise 0.1 m · √(0.8² + 0.6²) = 0.1 m, margin 0.5 m</text>
+<text x="924.0" y="806.0" font-size="12" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">→ 0.5 m deep is not more than it → none</text>
 <rect x="36" y="1110" width="616" height="504" fill="none" stroke="#EFEFEF" stroke-width="2" rx="6"/>
 <text x="50.0" y="1136.0" font-size="16" fill="#201F24" text-anchor="start" font-weight="bold" font-style="normal">SteepRayNearTheRobotPassesOnDepthAlone</text>
 <text x="50.0" y="1156.0" font-size="13" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Lip 1 m ahead, wall 2 m down; short below the floor but deep</text>
@@ -435,19 +430,16 @@
 <text x="690.0" y="1280.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">step 1 m, slope 1 in 2 (26.6°).</text>
 <text x="690.0" y="1302.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Evidence: ≥ 1 m long below the floor or end ≥ 0.5 m deep.</text>
 <text x="690.0" y="1324.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Ideal lidar: no range noise (geometry tests).</text>
-<text x="690.0" y="1346.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Noisy lidar: 0.1 m × 5 = 0.5 m margin along each ray.</text>
+<text x="690.0" y="1346.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">Noisy lidar: 0.1 m range noise, margin of 5 deviations</text>
+<text x="690.0" y="1368.0" font-size="14" fill="#2F303B" text-anchor="start" font-weight="normal" font-style="normal">of the depth below the floor, counted once.</text>
 <line x1="710" y1="1400" x2="754" y2="1400" stroke="#D0112B" stroke-width="2.5" stroke-dasharray="9 6"/>
 <text x="770.0" y="1405.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">passability floor</text>
-<line x1="710" y1="1426" x2="754" y2="1426" stroke="#ED3B42" stroke-width="2.5" stroke-dasharray="2 4"/>
-<text x="770.0" y="1431.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">floor behind the noisy lip (thin)</text>
-<line x1="710" y1="1452" x2="754" y2="1452" stroke="#201F24" stroke-width="2.5"/>
-<text x="770.0" y="1457.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">terrain</text>
-<line x1="710" y1="1478" x2="754" y2="1478" stroke="#718CFD" stroke-width="2.5"/>
-<text x="770.0" y="1483.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">ray from the lidar</text>
-<circle cx="732" cy="1504" r="5" fill="#718CFD"/>
-<text x="770.0" y="1509.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">where the ray goes below the floor</text>
-<circle cx="732" cy="1530" r="5" fill="#D0112B"/>
-<text x="770.0" y="1535.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">hit (end of the ray)</text>
-<circle cx="732" cy="1556" r="5" fill="#FFFFFF" stroke="#D0112B" stroke-width="2"/>
-<text x="770.0" y="1561.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">point moved by the noise margin</text>
+<line x1="710" y1="1426" x2="754" y2="1426" stroke="#201F24" stroke-width="2.5"/>
+<text x="770.0" y="1431.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">terrain</text>
+<line x1="710" y1="1452" x2="754" y2="1452" stroke="#718CFD" stroke-width="2.5"/>
+<text x="770.0" y="1457.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">ray from the lidar</text>
+<circle cx="732" cy="1478" r="5" fill="#718CFD"/>
+<text x="770.0" y="1483.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">where the ray goes below the floor</text>
+<circle cx="732" cy="1504" r="5" fill="#D0112B"/>
+<text x="770.0" y="1509.0" font-size="14" fill="#201F24" text-anchor="start" font-weight="normal" font-style="normal">hit (end of the ray)</text>
 </svg>

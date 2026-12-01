@@ -144,16 +144,17 @@ void ExpectNear(const Eigen::Vector2d & expected, const Eigen::Vector2d & actual
   EXPECT_NEAR(expected.y(), actual.y(), kRoundingTolerance);
 }
 
-TEST(TestDropDetector, DitchAheadGivesEvidenceFromTheDescentToTheHit)
+TEST(TestDropDetector, DitchAheadGivesEvidenceFromTheLipToTheHit)
 {
-  // The rays to the ditch bottom cross the step below the lip at 6.25 and 6.875 m
+  // The rays to the ditch bottom cross the step below the lip at 6.25 and 6.875 m, but the terrain
+  // between the lip at 5 m and there lies below them unseen, so the evidence starts at the lip
   const DropDetection detection = DetectAroundTheRobot();
 
   const std::vector<EvidenceSegment> evidence = EvidenceInColumn(detection, kAhead);
   ASSERT_EQ(2u, evidence.size());
-  ExpectNear(InTheCostmap(kAhead, 6.25), evidence[0].from);
+  ExpectNear(InTheCostmap(kAhead, 5.0), evidence[0].from);
   ExpectNear(InTheCostmap(kAhead, 10.0), evidence[0].to);
-  ExpectNear(InTheCostmap(kAhead, 6.875), evidence[1].from);
+  ExpectNear(InTheCostmap(kAhead, 5.0), evidence[1].from);
   ExpectNear(InTheCostmap(kAhead, 11.0), evidence[1].to);
   EXPECT_EQ(3u, GroundInColumn(detection, kAhead).size());
 }
@@ -172,12 +173,13 @@ TEST(TestDropDetector, FlatGroundOnTheLeftIsGround)
 
 TEST(TestDropDetector, DropBehindRightAfterTheDeadZoneGivesEvidence)
 {
-  // Tested against the start lip at 3 m: the ray to (6, -8) crosses the step at 3.75 m
+  // Tested against the start lip at 3 m: the ray to (6, -8) crosses the step at 3.75 m, and the
+  // evidence starts at the start lip
   const DropDetection detection = DetectAroundTheRobot();
 
   const std::vector<EvidenceSegment> evidence = EvidenceInColumn(detection, kBehind);
   ASSERT_EQ(1u, evidence.size());
-  ExpectNear(InTheCostmap(kBehind, 3.75), evidence[0].from);
+  ExpectNear(InTheCostmap(kBehind, 3.0), evidence[0].from);
   ExpectNear(InTheCostmap(kBehind, 6.0), evidence[0].to);
   EXPECT_TRUE(GroundInColumn(detection, kBehind).empty());
 }

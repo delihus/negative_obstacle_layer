@@ -46,7 +46,7 @@ negative_obstacle_layer:
   noise_margin:
     type: double
     default_value: 3.0
-    description: "How many standard deviations a ray must exceed the expected range to count as evidence."
+    description: "How many standard deviations of noise the depth of a ray end below the passability floor must exceed to count as evidence. The noise of that depth is range_noise * sqrt(sin^2 of the ground point ray + sin^2 of the end ray)."
     validation: { bounds<>: [1.0, 6.0] }
 
   column_width:

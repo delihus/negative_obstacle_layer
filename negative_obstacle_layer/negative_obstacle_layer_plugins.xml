@@ -1,0 +1,5 @@
+<library path="negative_obstacle_layer">
+  <class type="negative_obstacle_layer::NegativeObstacleLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Marks holes, ditches and drop-offs seen by a 3D lidar as LETHAL in a local costmap.</description>
+  </class>
+</library>
