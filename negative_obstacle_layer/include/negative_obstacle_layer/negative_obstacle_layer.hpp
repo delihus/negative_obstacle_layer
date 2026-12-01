@@ -47,6 +47,12 @@ namespace negative_obstacle_layer
  * DropGrid of the size and position of the costmap. The costmap update only moves the grid with
  * the rolling window and copies the drop cells. Cells the layer knows nothing about are left as
  * they are, so other layers decide them.
+ *
+ * With clear_footprint, the cells under the robot footprint are passable: the robot stands on them.
+ * The layer marks them so in its grid and never writes LETHAL there, also not from the margin of a
+ * drop next to the robot. Close to an edge, drops start at the edge of the lidar dead zone, which
+ * moves with the robot; without this the margin and the inflation reached under the robot and the
+ * controller saw the robot itself in collision.
  */
 class NegativeObstacleLayer : public nav2_costmap_2d::Layer
 {
@@ -86,6 +92,8 @@ private:
   std::string global_frame_;
   std::string robot_base_frame_;
   double drop_margin_ = 0.0;
+  bool clear_footprint_ = true;
+  std::vector<Eigen::Vector2d> footprint_;  // Robot footprint in the costmap frame, this update
 
   std::mutex mutex_;  // Guards the grid, the detector and the IMU between callbacks and updates
   std::unique_ptr<DropDetector> detector_;

@@ -18,11 +18,13 @@
 #include <cmath>
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 
 #include "negative_obstacle_layer/core/drop_detector.hpp"
+#include "negative_obstacle_layer/core/footprint.hpp"
 
 namespace negative_obstacle_layer
 {
@@ -87,6 +89,21 @@ void DropGrid::Fuse(const DropDetection & detection, const double distance_drive
 
   UpdateScores(cloud_marks, distance_driven);
   ForgetCellsNotSeenSince(distance_driven);
+}
+
+void DropGrid::MarkPassable(
+  const std::vector<Eigen::Vector2d> & footprint, const double distance_driven)
+{
+  for (int j = 0; j < score_grid_.cols(); ++j) {
+    for (int i = 0; i < score_grid_.rows(); ++i) {
+      const Eigen::Vector2d centre = origin_ + resolution_ * Eigen::Vector2d(i + 0.5, j + 0.5);
+      if (InsideFootprint(footprint, centre)) {
+        score_grid_(i, j) = params_.min_score;
+        known_grid_(i, j) = true;
+        seen_at_grid_(i, j) = distance_driven;
+      }
+    }
+  }
 }
 
 void DropGrid::MarkCell(

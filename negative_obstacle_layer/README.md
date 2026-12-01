@@ -35,6 +35,7 @@ All parameters are prefixed with the layer name from the costmap `plugins` list,
 
 - `enabled` [*bool*, default: **true**]: Whether the layer writes to the costmap.
 - `drop_margin` [*float*, default: **0.30**]: Radius in **[m]** around every drop cell that also becomes LETHAL. Read once at start.
+- `clear_footprint` [*bool*, default: **true**]: Cells under the robot footprint are passable, because the robot stands on them. The layer marks them so in its grid and never writes LETHAL there, also not from the margin of a drop next to the robot. Close to an edge the drops start at the edge of the lidar dead zone, which moves with the robot; without this the margin and the inflation reached under the robot and the controller saw the robot itself in collision. Read once at start.
 
 The grid size, resolution, `global_frame` and `robot_base_frame` come from the costmap.
 

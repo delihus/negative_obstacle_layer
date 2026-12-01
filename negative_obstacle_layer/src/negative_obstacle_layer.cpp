@@ -25,6 +25,7 @@
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 
+#include "geometry_msgs/msg/point.hpp"
 #include "nav2_costmap_2d/cost_values.hpp"
 #include "nav2_costmap_2d/costmap_2d.hpp"
 #include "nav2_costmap_2d/layered_costmap.hpp"
@@ -39,6 +40,7 @@
 
 #include "negative_obstacle_layer/core/drop_detector.hpp"
 #include "negative_obstacle_layer/core/drop_grid.hpp"
+#include "negative_obstacle_layer/core/footprint.hpp"
 #include "negative_obstacle_layer/core/gravity_aligner.hpp"
 #include "negative_obstacle_layer/params_conversion.hpp"
 #include "negative_obstacle_layer/ros/conversions.hpp"
@@ -68,8 +70,10 @@ void NegativeObstacleLayer::onInitialize()
 
   declareParameter("enabled", rclcpp::ParameterValue(true));
   declareParameter("drop_margin", rclcpp::ParameterValue(kDefaultDropMargin));
+  declareParameter("clear_footprint", rclcpp::ParameterValue(true));
   node->get_parameter(name_ + ".enabled", enabled_);
   node->get_parameter(name_ + ".drop_margin", drop_margin_);
+  node->get_parameter(name_ + ".clear_footprint", clear_footprint_);
 
   param_listener_ = std::make_shared<ParamListener>(
     node->get_node_parameters_interface(), logger_, name_);
@@ -92,8 +96,9 @@ void NegativeObstacleLayer::onInitialize()
 
   current_ = false;
   RCLCPP_INFO(
-    logger_, "%s: drops from %s into %s, drop margin %.2f m", name_.c_str(),
-    params_.pointcloud_topic.c_str(), global_frame_.c_str(), drop_margin_);
+    logger_, "%s: drops from %s into %s, drop margin %.2f m, footprint %s", name_.c_str(),
+    params_.pointcloud_topic.c_str(), global_frame_.c_str(), drop_margin_,
+    clear_footprint_ ? "cleared" : "not cleared");
 }
 
 void NegativeObstacleLayer::activate()
@@ -230,8 +235,8 @@ void NegativeObstacleLayer::RefreshParams()
 }
 
 void NegativeObstacleLayer::updateBounds(
-  double /*robot_x*/, double /*robot_y*/, double /*robot_yaw*/, double * min_x, double * min_y,
-  double * max_x, double * max_y)
+  double robot_x, double robot_y, double robot_yaw, double * min_x, double * min_y, double * max_x,
+  double * max_y)
 {
   const std::lock_guard<std::mutex> lock(mutex_);
   const nav2_costmap_2d::Costmap2D * master = layered_costmap_->getCostmap();
@@ -241,6 +246,16 @@ void NegativeObstacleLayer::updateBounds(
     MakeGrid();
   }
   grid_->MoveTo(Eigen::Vector2d(master->getOriginX(), master->getOriginY()));
+
+  footprint_.clear();
+  if (clear_footprint_) {
+    const Eigen::Rotation2Dd rotation(robot_yaw);
+    for (const geometry_msgs::msg::Point & corner : layered_costmap_->getFootprint()) {
+      footprint_.push_back(
+        Eigen::Vector2d(robot_x, robot_y) + rotation * Eigen::Vector2d(corner.x, corner.y));
+    }
+    grid_->MarkPassable(footprint_, distance_driven_);
+  }
 
   current_ = last_cloud_time_ &&
              (clock_->now() - *last_cloud_time_).seconds() <= params_.expected_update_rate;
@@ -273,7 +288,14 @@ void NegativeObstacleLayer::updateCosts(
       for (const Eigen::Array2i & offset : margin_offsets_) {
         const int mi = i + offset.x();
         const int mj = j + offset.y();
-        if (mi >= min_i && mi < max_i && mj >= min_j && mj < max_j) {
+        if (mi < min_i || mi >= max_i || mj < min_j || mj >= max_j) {
+          continue;
+        }
+        double wx = 0.0;
+        double wy = 0.0;
+        master_grid.mapToWorld(
+          static_cast<unsigned int>(mi), static_cast<unsigned int>(mj), wx, wy);
+        if (!InsideFootprint(footprint_, Eigen::Vector2d(wx, wy))) {
           master_grid.setCost(
             static_cast<unsigned int>(mi), static_cast<unsigned int>(mj),
             nav2_costmap_2d::LETHAL_OBSTACLE);

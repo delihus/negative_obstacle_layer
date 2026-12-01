@@ -17,6 +17,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 #include <Eigen/Core>
 
@@ -107,6 +108,14 @@ public:
    * @brief Takes new score steps, limits and memory, e.g. from sliders. The cells keep what they
    * know; the new values apply from the next point cloud.
    */
+  /**
+   * @brief Marks the cells under the robot footprint as passable: the robot stands on them. Their
+   * drop score drops to min_score, as after much ground, and they count as seen now.
+   * @param footprint Corners of the footprint in the grid frame [m].
+   * @param distance_driven Distance driven so far [m], as in Fuse.
+   */
+  void MarkPassable(const std::vector<Eigen::Vector2d> & footprint, double distance_driven);
+
   void SetParams(const DropGridParams & params) { params_ = params; }
 
   const DropGridParams & Params() const { return params_; }

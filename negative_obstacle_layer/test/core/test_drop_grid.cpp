@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <optional>
+#include <vector>
 
 #include <Eigen/Core>
 
@@ -274,6 +275,26 @@ TEST(TestDropGrid, AForgottenCellStartsFromNothing)
 
   EXPECT_DOUBLE_EQ(2.0, *grid.Score(kInTheMiddleCell));
   EXPECT_EQ(CellState::kNoDrop, grid.State(kInTheMiddleCell));
+}
+
+TEST(TestDropGrid, CellsUnderTheRobotArePassable)
+{
+  // A drop over x from 2 to 5 in row 5, then the robot stands on x from 3 to 5, rows 5 and 6 (drawn
+  // in footprint_cases.svg). The robot stands there, so the two drop cells under it drop to the
+  // lower limit and the unseen cells in row 6 become known ground. The drop cell at x = 2 to 3 is
+  // not under the robot and stays.
+  DropGrid grid = SimpleGrid();
+  grid.Fuse(kEvidenceAcrossThreeCells, kStandingStill);
+  grid.Fuse(kEvidenceAcrossThreeCells, kStandingStill);
+  const std::vector<Eigen::Vector2d> footprint = {{3.0, 5.0}, {5.0, 5.0}, {5.0, 7.0}, {3.0, 7.0}};
+
+  grid.MarkPassable(footprint, kStandingStill);
+
+  EXPECT_EQ(CellState::kDrop, grid.State({2.5, 5.5}));
+  EXPECT_EQ(CellState::kNoDrop, grid.State({3.5, 5.5}));
+  EXPECT_DOUBLE_EQ(kSimpleGrid.min_score, *grid.Score({4.5, 5.5}));
+  EXPECT_EQ(CellState::kNoDrop, grid.State({3.5, 6.5}));
+  EXPECT_EQ(CellState::kUnknown, grid.State({5.5, 6.5}));
 }
 
 TEST(TestDropGrid, NewParamsKeepWhatTheGridKnows)

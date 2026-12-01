@@ -24,7 +24,7 @@ The layer looks at the lidar cloud as rays, not as points. It splits the cloud i
 1. **Passability floor.** The robot can drive down a step of `max_step_down` and a slope of `max_slope`. From every ground point seen so far in the column the layer draws the lowest terrain the robot could still reach from there: one step down, then the slope. The highest of these lines is the passability floor. A steep wall sampled in many small steps therefore cannot pass as stairs: the step is used once.
 2. **Ray test.** A point above the floor is ground. A ray that ends below the floor by more than the range noise went over terrain that is lower than the robot can drive: that is evidence of a drop. It starts at the *lip*, the last ground point before it, because the terrain between the lip and the ray end lies in the shadow of the edge. A point below the floor but within the noise is neither ground nor evidence.
 3. **Over time.** Every cell of a grid keeps a drop score (log-odds). Evidence raises it and ground lowers it. A cell becomes a drop after two point clouds with evidence, and only ground seen there again clears it. A cell the lidar no longer sees is forgotten after the robot has driven `memory_distance`.
-4. **Costmap.** The layer writes LETHAL into every drop cell and into a margin of `drop_margin` around it, and leaves every other cell to the other layers.
+4. **Costmap.** The layer writes LETHAL into every drop cell and into a margin of `drop_margin` around it, and leaves every other cell to the other layers. Cells under the robot footprint are never LETHAL (`clear_footprint`): the robot stands on them, and close to an edge it must still be able to back away.
 
 ![One azimuth column from the side, at the real scale: on the left the bank of the ditch west of the depot, on the right a step of 0.15 m. Green points are ground, the red dashed line is the passability floor, the blue bar is the evidence from the lip to the ray end.](docs/column_test.png)
 
@@ -63,6 +63,7 @@ local_costmap:
         max_step_down: 0.10        # highest step the robot drives down [m]
         max_slope: 20.0            # steepest slope it drives down [deg]
         drop_margin: 0.30          # LETHAL margin around every drop [m]
+        clear_footprint: true      # never LETHAL under the robot, so it can back away
         expected_update_rate: 1.0  # not current without a point cloud for this long [s]
         publish_debug: true        # ground and evidence of the latest point cloud
 ```
